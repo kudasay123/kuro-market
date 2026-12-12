@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -7,84 +8,63 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#0b0b10;color:white;
- font-family:Arial,sans-serif;padding:20px;
-}
+body{margin:0;background:#090909;color:#eee;font-family:Arial,sans-serif;padding:20px 16px 90px}
 header{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:900;letter-spacing:2px}
-.logo span{color:#a855f7}
-.profile{background:#1b1824;padding:10px 14px;border-radius:14px}
-.hero{
- margin-top:25px;padding:23px;border-radius:22px;
- background:linear-gradient(135deg,#54258a,#211331);
-}
-.hero h1{font-size:27px;margin:0 0 10px}
-.hero p{color:#e0c9f7;font-size:14px}
-.search{
- width:100%;padding:16px;border:1px solid #292331;
- border-radius:14px;background:#17151d;color:white;
- margin:22px 0;font-size:15px;
-}
-h2{font-size:19px}
-.categories{
- display:grid;grid-template-columns:1fr 1fr;gap:12px;
-}
-.category{
- background:#17151d;border:1px solid #292331;
- padding:20px 14px;border-radius:18px;
- min-height:110px;cursor:pointer;
-}
-.category .emoji{font-size:28px}
-.category h3{margin:12px 0 0;font-size:15px}
-.category p{color:#888;margin:6px 0 0;font-size:12px}
-.bottom{
- position:fixed;bottom:0;left:0;right:0;
- background:#121117;border-top:1px solid #292331;
- display:flex;justify-content:space-around;padding:16px 5px;
- color:#aaa;font-size:12px;
-}
-.bottom div{text-align:center}
+.logo{font-size:22px;font-weight:900;letter-spacing:1px}
+.logo span{color:#c6283d}
+.profile{background:#191919;border:1px solid #333;padding:11px 14px;border-radius:13px;color:#eee}
+.hero{margin-top:25px;padding:23px;border-radius:20px;background:linear-gradient(135deg,#48121d,#171717);border:1px solid #68202d}
+.hero h1{font-size:26px;margin:0 0 9px}
+.hero p{color:#c5aeb1;font-size:13px;line-height:1.5}
+.search{width:100%;padding:15px;border:1px solid #333;border-radius:13px;background:#171717;color:white;margin:22px 0;font-size:15px;outline:none}
+h2{font-size:19px;margin:20px 0 14px}
+.categories{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.category{background:#151515;border:1px solid #303030;padding:16px 12px;border-radius:16px;cursor:pointer}
+.category.active{border-color:#b52b40;background:#211316}
+.emoji{font-size:25px}
+.category h3{margin:10px 0 0;font-size:14px}
+.category p{color:#888;margin:5px 0 0;font-size:11px}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.product{background:#151515;border:1px solid #303030;border-radius:15px;padding:13px;min-width:0}
+.product h3{font-size:14px;overflow-wrap:anywhere;margin:8px 0}
+.product p{font-size:12px;color:#999;overflow-wrap:anywhere}
+.price{color:#e34b60;font-weight:bold;font-size:15px;margin:12px 0}
+.product button{width:100%;padding:11px;background:#8f1f32;color:white;border:0;border-radius:10px;font-weight:bold}
+.muted{color:#888;font-size:13px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid #292929;display:flex;justify-content:space-around;padding:13px 4px;color:#aaa;font-size:11px}
+.bottom div{text-align:center;cursor:pointer}
 </style>
 </head>
 <body>
 <header>
  <div class="logo">KURO<span>.</span>MARKET</div>
- <div class="profile">👤 Профиль</div>
+ <button class="profile" onclick="showProfile()">♙ Профиль</button>
 </header>
 
 <section class="hero">
- <h1>Цифровой маркетплейс</h1>
- <p>Stars, NFT, юзернеймы и цифровые товары — в одном месте.</p>
+ <h1>KURO MARKET</h1>
+ <p>PREMIUM DIGITAL MARKETPLACE<br>Цифровые товары в одном месте.</p>
 </section>
 
-<input class="search" placeholder="⌕  Поиск товаров...">
+<input class="search" id="search" placeholder="⌕ Поиск товаров..." oninput="renderProducts()">
 
 <h2>Категории</h2>
 <section class="categories">
- <div class="category" onclick="openCategory('stars')">
-  <div class="emoji">⭐</div><h3>Telegram Stars</h3>
-  <p>Звёзды Telegram</p>
- </div>
- <div class="category" onclick="openCategory('nft')">
-  <div class="emoji">💎</div><h3>NFT</h3>
-  <p>Коллекционные предметы</p>
- </div>
- <div class="category" onclick="openCategory('usernames')">
-  <div class="emoji">🏷️</div><h3>Юзернеймы</h3>
-  <p>Имена Telegram</p>
- </div>
- <div class="category" onclick="openCategory('numbers')">
-  <div class="emoji">📱</div><h3>Номера</h3>
-  <p>Цифровые номера</p>
- </div>
+ <div class="category active" onclick="setCategory('all',this)"><div class="emoji">◈</div><h3>Все товары</h3><p>Полный каталог</p></div>
+ <div class="category" onclick="setCategory('stars',this)"><div class="emoji">⭐</div><h3>Stars</h3><p>Telegram Stars</p></div>
+ <div class="category" onclick="setCategory('nft',this)"><div class="emoji">💎</div><h3>NFT</h3><p>Коллекционные предметы</p></div>
+ <div class="category" onclick="setCategory('usernames',this)"><div class="emoji">⌁</div><h3>Юзернеймы</h3><p>Имена Telegram</p></div>
+ <div class="category" onclick="setCategory('numbers',this)"><div class="emoji">▣</div><h3>Номера</h3><p>Цифровые номера</p></div>
 </section>
 
+<h2>Каталог товаров</h2>
+<div id="products" class="products"><p class="muted">Загрузка каталога...</p></div>
+
 <div class="bottom">
- <div>⌂<br>Главная</div>
- <div>▦<br>Каталог</div>
- <div>♡<br>Избранное</div>
- <div>♙<br>Профиль</div>
+ <div onclick="setCategory('all',document.querySelector('.category'))">⌂<br>Главная</div>
+ <div onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">▦<br>Каталог</div>
+ <div onclick="showFavorites()">♡<br>Избранное</div>
+ <div onclick="showProfile()">♙<br>Профиль</div>
 </div>
 
 <script>
@@ -92,9 +72,73 @@ const tg=window.Telegram.WebApp;
 tg.ready();
 tg.expand();
 
-function openCategory(category){
- tg.showAlert("Категория: "+category);
+const API="https://kuro-market-backend.onrender.com/api/listings";
+let listings=[];
+let selectedCategory="all";
+
+async function loadListings(){
+ const container=document.getElementById("products");
+ try{
+  const response=await fetch(API);
+  if(!response.ok)throw new Error("API error");
+  listings=await response.json();
+  renderProducts();
+ }catch(error){
+  container.innerHTML='<p class="muted">Не удалось загрузить каталог. Попробуйте позже.</p>';
+ }
 }
+
+function setCategory(category,element){
+ selectedCategory=category;
+ document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));
+ if(element)element.classList.add("active");
+ renderProducts();
+}
+
+function renderProducts(){
+ const query=document.getElementById("search").value.toLowerCase();
+ const filtered=listings.filter(item=>{
+  const categoryMatch=selectedCategory==="all"||item.category===selectedCategory;
+  const searchMatch=(item.title+" "+item.description).toLowerCase().includes(query);
+  return categoryMatch&&searchMatch;
+ });
+ const container=document.getElementById("products");
+ if(!filtered.length){
+  container.innerHTML='<p class="muted">В этой категории пока нет объявлений.</p>';
+  return;
+ }
+ container.innerHTML=filtered.map(item=>`
+  <article class="product">
+   <small class="muted">ЛОТ #${item.id}</small>
+   <h3>${escapeHTML(item.title)}</h3>
+   <p>${escapeHTML(item.description)}</p>
+   <div class="price">${escapeHTML(item.price)}</div>
+   <button onclick="showProduct(${item.id})">Подробнее</button>
+  </article>
+ `).join("");
+}
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function showProduct(id){
+ const item=listings.find(x=>x.id===id);
+ if(!item)return;
+ tg.showAlert("KURO MARKET\n\n"+item.title+"\n\n"+item.description+"\n\nЦена: "+item.price+"\n\nДля оформления заказа используйте бота.");
+}
+
+function showProfile(){
+ const user=tg.initDataUnsafe?.user;
+ tg.showAlert(user?"Профиль: "+(user.first_name||"Пользователь")+"\nID: "+user.id:"Откройте Mini App через Telegram.");
+}
+
+function showFavorites(){
+ tg.showAlert("Раздел избранного скоро появится.");
+}
+
+loadListings();
 </script>
 </body>
 </html>
+

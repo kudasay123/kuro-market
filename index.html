@@ -134,12 +134,24 @@ function showProfile(){
   <button class="profile" onclick="goHome()">← Назад</button>
  </header>
 
- <section style="margin-top:30px;text-align:center;background:#171717;border:1px solid #333;border-radius:22px;padding:28px 18px">
-  <div style="width:85px;height:85px;border-radius:50%;background:#551c29;margin:auto;display:grid;place-items:center;font-size:36px">♛</div>
-  <h2 style="font-size:22px;margin-bottom:5px">${escapeHTML(name)}</h2>
+ <section style="margin-top:30px;text-align:center;background:#171717;border:1px solid #3a2028;border-radius:18px;padding:25px 15px">
+
+  <div style="width:85px;height:85px;border-radius:50%;overflow:hidden;background:#551c29;margin:0 auto 15px;border:2px solid #c94a60;display:flex;align-items:center;justify-content:center">
+
+    ${user?.photo_url
+      ? `<img src="${escapeHTML(user.photo_url)}" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none';this.parentElement.innerHTML='♛'">`
+      : `<span style="font-size:36px;color:#fff">♛</span>`
+    }
+
+  </div>
+
+  <h2 style="font-size:22px;margin-bottom:5px;color:#fff">${escapeHTML(name)}</h2>
+
   <p style="color:#c94a60;margin:5px">${escapeHTML(username)}</p>
+
   <p style="color:#888;font-size:12px">ID: ${id}</p>
- </section>
+
+</section>
 
  <h2>Мой аккаунт</h2>
  <section style="display:grid;gap:12px">

@@ -122,17 +122,53 @@ function escapeHTML(value){
  return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
-function showProduct(id){
- const item=listings.find(x=>x.id===id);
- if(!item)return;
- tg.showAlert("KURO MARKET\n\n"+item.title+"\n\n"+item.description+"\n\nЦена: "+item.price+"\n\nДля оформления заказа используйте бота.");
-}
-
 function showProfile(){
  const user=tg.initDataUnsafe?.user;
- tg.showAlert(user?"Профиль: "+(user.first_name||"Пользователь")+"\nID: "+user.id:"Откройте Mini App через Telegram.");
+ const name=user?.first_name||"Пользователь";
+ const username=user?.username?"@"+user.username:"Не указан";
+ const id=user?.id||"Недоступен";
+
+ document.body.innerHTML=`
+ <header>
+  <div class="logo">KURO<span>.</span>MARKET</div>
+  <button class="profile" onclick="goHome()">← Назад</button>
+ </header>
+
+ <section style="margin-top:30px;text-align:center;background:#171717;border:1px solid #333;border-radius:22px;padding:28px 18px">
+  <div style="width:85px;height:85px;border-radius:50%;background:#551c29;margin:auto;display:grid;place-items:center;font-size:36px">♛</div>
+  <h2 style="font-size:22px;margin-bottom:5px">${escapeHTML(name)}</h2>
+  <p style="color:#c94a60;margin:5px">${escapeHTML(username)}</p>
+  <p style="color:#888;font-size:12px">ID: ${id}</p>
+ </section>
+
+ <h2>Мой аккаунт</h2>
+ <section style="display:grid;gap:12px">
+  <div class="category" onclick="showMyListings()">▣ Мои объявления</div>
+  <div class="category" onclick="showMyOrders()">◈ Мои заказы</div>
+  <div class="category" onclick="showFavorites()">♡ Избранное</div>
+ </section>
+
+ <p style="text-align:center;color:#777;font-size:11px;margin-top:30px">KURO MARKET PREMIUM</p>
+
+ <div class="bottom">
+  <div onclick="goHome()">⌂<br>Главная</div>
+  <div onclick="goHome()">▦<br>Каталог</div>
+  <div onclick="showFavorites()">♡<br>Избранное</div>
+  <div onclick="showProfile()">♙<br>Профиль</div>
+ </div>
+ `;
+}
+function goHome(){
+ location.reload();
 }
 
+function showMyListings(){
+ tg.showAlert("Раздел моих объявлений скоро появится.");
+}
+
+function showMyOrders(){
+ tg.showAlert("Раздел заказов скоро появится.");
+}
 function showFavorites(){
  tg.showAlert("Раздел избранного скоро появится.");
 }

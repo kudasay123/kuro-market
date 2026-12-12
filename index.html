@@ -75,6 +75,7 @@ tg.expand();
 const API="https://kuro-market-backend.onrender.com/api/listings";
 let listings=[];
 let selectedCategory="all";
+let favorites=JSON.parse(localStorage.getItem("kuro_favorites")||"[]");
 
 async function loadListings(){
  const container=document.getElementById("products");
@@ -92,6 +93,17 @@ function setCategory(category,element){
  selectedCategory=category;
  document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));
  if(element)element.classList.add("active");
+ renderProducts();
+}
+
+function toggleFavorite(id){
+ id=Number(id);
+ if(favorites.includes(id)){
+  favorites=favorites.filter(x=>x!==id);
+ }else{
+  favorites.push(id);
+ }
+ localStorage.setItem("kuro_favorites",JSON.stringify(favorites));
  renderProducts();
 }
 
@@ -113,6 +125,9 @@ function renderProducts(){
    <h3>${escapeHTML(item.title)}</h3>
    <p>${escapeHTML(item.description)}</p>
    <div class="price">${escapeHTML(item.price)}</div>
+   <button onclick="toggleFavorite(${item.id})" style="margin-bottom:8px;background:#292929">
+    ${favorites.includes(Number(item.id))?"❤️ В избранном":"♡ В избранное"}
+   </button>
    <button onclick="showProduct(${item.id})">Подробнее</button>
   </article>
  `).join("");
@@ -170,6 +185,63 @@ function showProfile(){
  </div>
  `;
 }
+
+function showProduct(id){
+ const item=listings.find(x=>Number(x.id)===Number(id));
+
+ if(!item){
+  tg.showAlert("Товар не найден.");
+  return;
+ }
+
+ document.body.innerHTML=`
+ <header>
+  <div class="logo">KURO<span>.</span>MARKET</div>
+  <button class="profile" onclick="goHome()">← Назад</button>
+ </header>
+
+ <section style="margin-top:25px;background:#171717;border:1px solid #3a2028;border-radius:20px;padding:22px">
+
+  <small style="color:#c94a60;font-weight:bold">
+   ЛОТ #${item.id}
+  </small>
+
+  <h1 style="font-size:24px;margin:15px 0;color:#fff">
+   ${escapeHTML(item.title)}
+  </h1>
+
+  <div style="display:inline-block;background:#29151a;color:#e34b60;padding:7px 12px;border-radius:9px;font-size:12px">
+   ${escapeHTML(item.category)}
+  </div>
+
+  <div style="margin-top:25px;color:#999;font-size:13px">
+   ОПИСАНИЕ ТОВАРА
+  </div>
+
+  <p style="color:#ddd;line-height:1.7;overflow-wrap:anywhere">
+   ${escapeHTML(item.description)}
+  </p>
+
+  <div style="border-top:1px solid #333;margin-top:25px;padding-top:20px">
+   <small style="color:#888">СТОИМОСТЬ</small>
+   <div style="font-size:27px;font-weight:bold;color:#e34b60;margin-top:8px">
+    ${escapeHTML(item.price)}
+   </div>
+  </div>
+
+  <button onclick="tg.showAlert('Оформление заказа скоро появится.')" 
+   style="width:100%;margin-top:25px;padding:16px;background:#a32239;color:white;border:0;border-radius:12px;font-weight:bold;font-size:15px">
+   Оформить заказ
+  </button>
+
+ </section>
+
+ <p style="text-align:center;color:#666;font-size:11px;margin-top:25px">
+  KURO MARKET PREMIUM
+ </p>
+ `;
+}
+
 function goHome(){
  location.reload();
 }
@@ -182,7 +254,22 @@ function showMyOrders(){
  tg.showAlert("Раздел заказов скоро появится.");
 }
 function showFavorites(){
- tg.showAlert("Раздел избранного скоро появится.");
+ const saved=listings.filter(item=>favorites.includes(Number(item.id)));
+ document.body.innerHTML=`
+ <header><div class="logo">KURO<span>.</span>MARKET</div></header>
+ <h2>♡ Избранное</h2>
+ <div class="products">
+ ${saved.length?saved.map(item=>`<article class="product">
+ <small class="muted">ЛОТ #${item.id}</small>
+ <h3>${escapeHTML(item.title)}</h3>
+ <p>${escapeHTML(item.description)}</p>
+ <div class="price">${escapeHTML(item.price)}</div>
+ <button onclick="showProduct(${item.id})">Подробнее</button>
+ <button onclick="toggleFavorite(${item.id});showFavorites()" style="margin-top:8px;background:#292929">Убрать из избранного</button>
+ </article>`).join(""):"<p class=muted>Здесь пока пусто.</p>"}
+ </div>
+ <button onclick="location.reload()" style="margin-top:25px;padding:13px;background:#8f1f32;color:white;border:0;border-radius:10px">← Назад в каталог</button>
+ `;
 }
 
 loadListings();

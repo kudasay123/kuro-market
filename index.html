@@ -316,6 +316,10 @@ async function showMyListings(){
     <p style="color:#ddd">${escapeHTML(item.description)}</p>
     <p style="color:#e34b60;font-weight:bold">${escapeHTML(item.price)}</p>
     <small style="color:#aaa">Статус: ${escapeHTML(item.status)}</small>
+    <button onclick="deleteMyListing(${Number(item.id)})"
+     style="display:block;width:100%;margin-top:14px;padding:12px;background:#8b2638;color:white;border:0;border-radius:9px;font-weight:bold">
+     Удалить объявление
+    </button>
    </section>
   `).join("");
 
@@ -323,6 +327,36 @@ async function showMyListings(){
   const container=document.getElementById("myListingsList");
   if(container) container.textContent="Ошибка соединения с сервером.";
  }
+}
+
+
+async function deleteMyListing(id){
+ tg.showConfirm("Удалить это объявление?", async confirmed => {
+  if(!confirmed) return;
+
+  try{
+   const response = await fetch(
+    `https://kuro-market-backend.onrender.com/api/my-listings/${Number(id)}`,
+    {
+     method:"DELETE",
+     headers:{"X-Telegram-Init-Data":tg.initData}
+    }
+   );
+
+   const result = await response.json();
+
+   if(!response.ok){
+    tg.showAlert(result.error || "Не удалось удалить объявление.");
+    return;
+   }
+
+   tg.showAlert("Объявление удалено.");
+   showMyListings();
+
+  }catch(error){
+   tg.showAlert("Ошибка соединения с сервером.");
+  }
+ });
 }
 
 async function showMyOrders(){

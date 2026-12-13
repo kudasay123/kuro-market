@@ -275,8 +275,54 @@ function goHome(){
  location.reload();
 }
 
-function showMyListings(){
- tg.showAlert("Раздел моих объявлений скоро появится.");
+async function showMyListings(){
+ if(!tg.initData){
+  tg.showAlert("Откройте приложение через Telegram.");
+  return;
+ }
+
+ document.body.innerHTML=`
+  <header>
+   <div class="logo">KURO<span>.</span>MARKET</div>
+   <button class="profile" onclick="showProfile()">← Назад</button>
+  </header>
+  <h2>▣ Мои объявления</h2>
+  <div id="myListingsList" style="margin-top:20px;color:#aaa">Загрузка объявлений...</div>
+ `;
+
+ try{
+  const response=await fetch("https://kuro-market-backend.onrender.com/api/my-listings",{
+   headers:{"X-Telegram-Init-Data":tg.initData}
+  });
+
+  const result=await response.json();
+  const container=document.getElementById("myListingsList");
+
+  if(!response.ok){
+   container.textContent=result.error||"Не удалось загрузить объявления.";
+   return;
+  }
+
+  if(!result.length){
+   container.textContent="У вас пока нет объявлений.";
+   return;
+  }
+
+  container.innerHTML=result.map(item=>`
+   <section style="background:#171717;border:1px solid #3a2028;border-radius:15px;padding:17px;margin-bottom:12px">
+    <small style="color:#c94a60">ЛОТ #${Number(item.id)}</small>
+    <h3 style="color:#fff">${escapeHTML(item.title)}</h3>
+    <p style="color:#aaa">${escapeHTML(item.category)}</p>
+    <p style="color:#ddd">${escapeHTML(item.description)}</p>
+    <p style="color:#e34b60;font-weight:bold">${escapeHTML(item.price)}</p>
+    <small style="color:#aaa">Статус: ${escapeHTML(item.status)}</small>
+   </section>
+  `).join("");
+
+ }catch(error){
+  const container=document.getElementById("myListingsList");
+  if(container) container.textContent="Ошибка соединения с сервером.";
+ }
 }
 
 async function showMyOrders(){

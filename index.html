@@ -242,7 +242,7 @@ function showProduct(id){
   </h1>
 
   <div style="display:inline-block;background:#29151a;color:#e34b60;padding:7px 12px;border-radius:9px;font-size:12px">
-   ${escapeHTML(item.category)}
+   ${escapeHTML(getSellCategoryLabel(item.category))}
   </div>
 
   <div style="margin-top:25px;color:#999;font-size:13px">
@@ -450,7 +450,7 @@ function collectListingData(){
   }
 
   title=amount+" Telegram Stars";
-  description="Количество Stars в одном лоте: "+amount+". Доступно лотов: "+quantity+".";
+  description="Цифровой товар Telegram Stars.";
   details={stars_amount:amount};
 
  }else if(category==="nft"){
@@ -463,7 +463,7 @@ function collectListingData(){
   }
 
   title=item+" — "+collection;
-  description="Коллекция: "+collection+". NFT: "+item+".";
+  description="Цифровой коллекционный предмет.";
   details={collection,item};
 
  }else if(category==="usernames"){
@@ -475,7 +475,7 @@ function collectListingData(){
   }
 
   title="Юзернейм @"+username;
-  description="Предлагается юзернейм @"+username+".";
+  description="Юзернейм для законной передачи.";
   details={username:"@"+username};
 
  }else if(category==="numbers"){

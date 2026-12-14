@@ -152,7 +152,7 @@ function renderProducts(){
   <article class="product">
    <small class="muted">ЛОТ #${item.id}</small>
    <h3>${escapeHTML(item.title)}</h3>
-   <p>${escapeHTML(item.description)}</p>
+   ${item.category!=="stars"?`<p>${escapeHTML(item.description)}</p>`:""}
    ${getListingDetailsHTML(item)}
    <div class="price">${escapeHTML(item.price)}</div>
    <button onclick="toggleFavorite(${item.id})" style="margin-bottom:8px;background:#292929">
@@ -249,9 +249,7 @@ function showProduct(id){
    ОПИСАНИЕ ТОВАРА
   </div>
 
-  <p style="color:#ddd;line-height:1.7;overflow-wrap:anywhere">
-   ${escapeHTML(item.description)}
-  </p>
+  ${item.category!=="stars"?`<p style="color:#ddd;line-height:1.7;overflow-wrap:anywhere">${escapeHTML(item.description)}</p>`:""}
 
   ${getListingDetailsHTML(item)}
 

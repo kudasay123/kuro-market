@@ -167,7 +167,7 @@ function escapeHTML(value){
  return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
-function showProfile(){
+async function showProfile(){
  const user=tg.initDataUnsafe?.user;
  const name=user?.first_name||"Пользователь";
  const username=user?.username?"@"+user.username:"Не указан";
@@ -180,23 +180,26 @@ function showProfile(){
  </header>
 
  <section style="margin-top:30px;text-align:center;background:#171717;border:1px solid #3a2028;border-radius:18px;padding:25px 15px">
-
   <div style="width:85px;height:85px;border-radius:50%;overflow:hidden;background:#551c29;margin:0 auto 15px;border:2px solid #c94a60;display:flex;align-items:center;justify-content:center">
-
     ${user?.photo_url
       ? `<img src="${escapeHTML(user.photo_url)}" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none';this.parentElement.innerHTML='♛'">`
       : `<span style="font-size:36px;color:#fff">♛</span>`
     }
-
   </div>
-
   <h2 style="font-size:22px;margin-bottom:5px;color:#fff">${escapeHTML(name)}</h2>
-
   <p style="color:#c94a60;margin:5px">${escapeHTML(username)}</p>
-
   <p style="color:#888;font-size:12px">ID: ${id}</p>
+ </section>
 
-</section>
+ <h2>Репутация продавца</h2>
+ <section id="sellerStats" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+  <div class="category">Загрузка...</div>
+ </section>
+
+ <h2>Последние отзывы</h2>
+ <section id="sellerReviews">
+  <p style="color:#888">Загрузка отзывов...</p>
+ </section>
 
  <h2>Мой аккаунт</h2>
  <section style="display:grid;gap:12px">
@@ -215,6 +218,47 @@ function showProfile(){
   <div onclick="showProfile()">♙<br>Профиль</div>
  </div>
  `;
+
+ try{
+  const response=await fetch("https://kuro-market-backend.onrender.com/api/seller-profile",{
+   headers:{"X-Telegram-Init-Data":tg.initData}
+  });
+  const data=await response.json();
+  if(!response.ok) throw new Error(data.error||"Ошибка загрузки");
+
+  document.getElementById("sellerStats").innerHTML=`
+   <div class="category" style="text-align:center">
+    <strong style="font-size:23px;color:#fff">${data.completed_deals}</strong>
+    <p style="color:#aaa;margin:5px 0 0">Успешных сделок</p>
+   </div>
+   <div class="category" style="text-align:center">
+    <strong style="font-size:23px;color:#f0bd55">${data.average_rating??"—"}</strong>
+    <p style="color:#aaa;margin:5px 0 0">Средний рейтинг</p>
+   </div>
+   <div class="category" style="text-align:center">
+    <strong style="font-size:23px;color:#fff">${data.review_count}</strong>
+    <p style="color:#aaa;margin:5px 0 0">Отзывов</p>
+   </div>
+   <div class="category" style="text-align:center">
+    <strong style="font-size:23px;color:#fff">${data.active_listings}</strong>
+    <p style="color:#aaa;margin:5px 0 0">Активных объявлений</p>
+   </div>
+  `;
+
+  document.getElementById("sellerReviews").innerHTML=data.reviews.length
+   ? data.reviews.map(review=>`
+     <div class="category" style="margin-bottom:10px">
+      <div style="color:#f0bd55">${"⭐".repeat(review.rating)}</div>
+      <p style="color:#ddd;margin:7px 0">${escapeHTML(review.comment||"Без комментария")}</p>
+      <small style="color:#777">${escapeHTML(review.created_at||"")}</small>
+     </div>
+    `).join("")
+   : '<p style="color:#888">Пока нет отзывов.</p>';
+
+ }catch(error){
+  document.getElementById("sellerStats").innerHTML='<p style="color:#e34b60">Не удалось загрузить статистику.</p>';
+  document.getElementById("sellerReviews").innerHTML='<p style="color:#888">Отзывы пока недоступны.</p>';
+ }
 }
 
 function showProduct(id){

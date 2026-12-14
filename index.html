@@ -278,6 +278,25 @@ function goHome(){
 }
 
 
+function getSellCategoryLabel(value){
+ const labels={
+  stars:"⭐ Telegram Stars",
+  nft:"💎 NFT",
+  usernames:"＠ Юзернеймы",
+  numbers:"📱 Номера"
+ };
+ return labels[value]||"Категория";
+}
+
+function selectSellCategory(value){
+ document.getElementById("sellCategory").value=value;
+ document.querySelectorAll(".sell-category-card").forEach(card=>{
+  const active=card.dataset.category===value;
+  card.style.background=active?"#35151e":"#101010";
+  card.style.borderColor=active?"#c94a60":"#393939";
+ });
+}
+
 function showCreateListing(){
  if(!tg.initData){
   tg.showAlert("Откройте приложение через Telegram.");
@@ -295,13 +314,14 @@ function showCreateListing(){
    <h2 style="margin-top:8px">＋ Продать товар</h2>
    <p style="color:#888;font-size:13px">Заполните информацию для публикации объявления.</p>
 
-   <label style="display:block;margin:18px 0 7px;color:#aaa;font-size:13px">Категория</label>
-   <select id="sellCategory" style="width:100%;padding:13px;background:#101010;color:white;border:1px solid #393939;border-radius:10px">
-    <option value="stars">⭐ Telegram Stars</option>
-    <option value="nft">💎 NFT</option>
-    <option value="usernames">⌁ Юзернеймы</option>
-    <option value="numbers">▣ Номера</option>
-   </select>
+   <label style="display:block;margin:18px 0 10px;color:#aaa;font-size:13px">Выберите категорию</label>
+   <input type="hidden" id="sellCategory" value="stars">
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div class="sell-category-card" data-category="stars" onclick="selectSellCategory('stars')" style="padding:18px 8px;text-align:center;background:#35151e;border:1px solid #c94a60;border-radius:12px;color:white;font-weight:bold;cursor:pointer">⭐<br>Telegram Stars</div>
+    <div class="sell-category-card" data-category="nft" onclick="selectSellCategory('nft')" style="padding:18px 8px;text-align:center;background:#101010;border:1px solid #393939;border-radius:12px;color:white;font-weight:bold;cursor:pointer">💎<br>NFT</div>
+    <div class="sell-category-card" data-category="usernames" onclick="selectSellCategory('usernames')" style="padding:18px 8px;text-align:center;background:#101010;border:1px solid #393939;border-radius:12px;color:white;font-weight:bold;cursor:pointer">＠<br>Юзернеймы</div>
+    <div class="sell-category-card" data-category="numbers" onclick="selectSellCategory('numbers')" style="padding:18px 8px;text-align:center;background:#101010;border:1px solid #393939;border-radius:12px;color:white;font-weight:bold;cursor:pointer">📱<br>Номера</div>
+   </div>
 
    <label style="display:block;margin:18px 0 7px;color:#aaa;font-size:13px">Название</label>
    <input id="sellTitle" maxlength="100" placeholder="Например: Telegram Stars" style="width:100%;box-sizing:border-box;padding:13px;background:#101010;color:white;border:1px solid #393939;border-radius:10px">
@@ -335,7 +355,7 @@ function previewListing(){
  const preview=document.getElementById("sellPreview");
  preview.style.display="block";
  preview.innerHTML=`
-  <small style="color:#c94a60">ПРЕДПРОСМОТР · ${escapeHTML(category.options[category.selectedIndex].text)}</small>
+  <small style="color:#c94a60">ПРЕДПРОСМОТР · ${escapeHTML(getSellCategoryLabel(category.value))}</small>
   <h3 style="color:white">${escapeHTML(title)}</h3>
   <p style="color:#aaa">${escapeHTML(description)}</p>
   <strong style="color:#e34b60">${escapeHTML(price)}</strong>

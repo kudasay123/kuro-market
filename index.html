@@ -55,6 +55,10 @@ h2{font-size:19px;margin:20px 0 14px}
   <option value="expensive">Сначала дороже</option>
  </select>
 </div>
+<div style="display:flex;gap:10px;margin:0 0 20px">
+ <input id="minPrice" type="number" min="0" placeholder="Цена от" oninput="renderProducts()" style="width:50%;padding:12px;background:#171717;color:white;border:1px solid #333;border-radius:10px">
+ <input id="maxPrice" type="number" min="0" placeholder="Цена до" oninput="renderProducts()" style="width:50%;padding:12px;background:#171717;color:white;border:1px solid #333;border-radius:10px">
+</div>
 
 <h2>Категории</h2>
 <section class="categories">
@@ -149,7 +153,11 @@ function renderProducts(){
  const filtered=listings.filter(item=>{
   const categoryMatch=selectedCategory==="all"||item.category===selectedCategory;
   const searchMatch=(item.title+" "+item.description).toLowerCase().includes(query);
-  return categoryMatch&&searchMatch;
+  const priceValue=Number(String(item.price||"").replace(",",".").match(/[0-9]+(?:\.[0-9]+)?/)?.[0]||0);
+  const min=Number(document.getElementById("minPrice")?.value||0);
+  const maxInput=document.getElementById("maxPrice")?.value;
+  const priceMatch=priceValue>=min&&(!maxInput||priceValue<=Number(maxInput));
+  return categoryMatch&&searchMatch&&priceMatch;
  });
  const sort=document.getElementById("sortProducts")?.value||"newest";
  const getPrice=item=>{

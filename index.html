@@ -47,6 +47,14 @@ h2{font-size:19px;margin:20px 0 14px}
 </section>
 
 <input class="search" id="search" placeholder="⌕ Поиск товаров..." oninput="renderProducts()">
+<div style="display:flex;align-items:center;gap:10px;margin:-8px 0 20px">
+ <span style="color:#888;font-size:13px">Сортировка:</span>
+ <select id="sortProducts" onchange="renderProducts()" style="flex:1;padding:12px;background:#171717;color:white;border:1px solid #333;border-radius:10px">
+  <option value="newest">Сначала новые</option>
+  <option value="cheap">Сначала дешевле</option>
+  <option value="expensive">Сначала дороже</option>
+ </select>
+</div>
 
 <h2>Категории</h2>
 <section class="categories">
@@ -142,6 +150,16 @@ function renderProducts(){
   const categoryMatch=selectedCategory==="all"||item.category===selectedCategory;
   const searchMatch=(item.title+" "+item.description).toLowerCase().includes(query);
   return categoryMatch&&searchMatch;
+ });
+ const sort=document.getElementById("sortProducts")?.value||"newest";
+ const getPrice=item=>{
+  const value=String(item.price||"").replace(",",".").match(/[0-9]+(?:\.[0-9]+)?/);
+  return value?Number(value[0]):0;
+ };
+ filtered.sort((a,b)=>{
+  if(sort==="cheap") return getPrice(a)-getPrice(b);
+  if(sort==="expensive") return getPrice(b)-getPrice(a);
+  return Number(b.id)-Number(a.id);
  });
  const container=document.getElementById("products");
  if(!filtered.length){

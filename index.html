@@ -185,6 +185,10 @@ function renderProducts(){
       ? `⭐ ${Number(item.seller_rating).toFixed(2)} · ${item.seller_review_count} отзывов`
       : "☆ Пока без отзывов"}
    </div>
+   <div style="font-size:12px;margin:5px 0;color:#d5b56a">
+    ${Number(item.seller_rating) >= 4.5 ? "🏅 Высокий рейтинг" : ""}
+    ${Number(item.seller_completed_deals) >= 5 ? " ✓ Опытный продавец" : ""}
+   </div>
    ${item.category!=="stars"?`<p>${escapeHTML(item.description)}</p>`:""}
    ${getListingDetailsHTML(item)}
    <div class="price">${escapeHTML(item.price)}</div>

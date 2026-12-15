@@ -53,6 +53,7 @@ h2{font-size:19px;margin:20px 0 14px}
   <option value="newest">Сначала новые</option>
   <option value="cheap">Сначала дешевле</option>
   <option value="expensive">Сначала дороже</option>
+  <option value="rating">По рейтингу продавца</option>
  </select>
 </div>
 <div style="display:flex;gap:10px;margin:0 0 20px">
@@ -167,6 +168,7 @@ function renderProducts(){
  filtered.sort((a,b)=>{
   if(sort==="cheap") return getPrice(a)-getPrice(b);
   if(sort==="expensive") return getPrice(b)-getPrice(a);
+  if(sort==="rating") return (Number(b.seller_rating ?? -1)-Number(a.seller_rating ?? -1)) || Number(b.id)-Number(a.id);
   return Number(b.id)-Number(a.id);
  });
  const container=document.getElementById("products");

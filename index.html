@@ -738,7 +738,7 @@ async function showMyOrders(){
    <section style="background:#171717;border:1px solid #3a2028;border-radius:15px;padding:17px;margin-bottom:12px">
     <small style="color:#c94a60">ЗАКАЗ №${Number(order.id)}</small>
     <p style="color:#fff;font-weight:bold">${escapeHTML(order.item)}</p>
-    <p style="color:#aaa;font-size:13px">Статус: ${escapeHTML(order.status)}</p>
+    <p style="color:${({demo:"#d6a84b",accepted:"#55c98b",rejected:"#e45b68",awaiting_confirmation:"#d6a84b",completed:"#55c98b"}[order.status]||"#aaa")};font-size:13px;font-weight:bold">Статус: ${{demo:"Ожидает принятия",accepted:"Принят продавцом",rejected:"Отклонён",awaiting_confirmation:"Ожидает подтверждения",completed:"Завершён"}[order.status]||"Неизвестен"}</p>
     <small style="color:#777">${escapeHTML(order.created_at)}</small>
    </section>
   `).join("");

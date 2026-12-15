@@ -759,6 +759,11 @@ async function showMyListings(){
     <p style="color:#ddd">${escapeHTML(item.description)}</p>
     <p style="color:#e34b60;font-weight:bold">${escapeHTML(item.price)}</p>
     <small style="color:#aaa">Статус: ${escapeHTML(item.status)}</small>
+    ${["active","hidden"].includes(item.status) ? `
+    <button onclick="toggleListingVisibility(${Number(item.id)}, '${item.status === "active" ? "hidden" : "active"}')"
+     style="display:block;width:100%;margin-top:14px;padding:12px;background:#303030;color:white;border:1px solid #555;border-radius:9px;font-weight:bold">
+     ${item.status === "active" ? "Скрыть объявление" : "Опубликовать"}
+    </button>` : ""}
     <button onclick="editMyListing(${Number(item.id)})"
      style="display:block;width:100%;margin-top:14px;padding:12px;background:#49303a;color:white;border:1px solid #805060;border-radius:9px;font-weight:bold">
      Редактировать
@@ -776,6 +781,34 @@ async function showMyListings(){
  }
 }
 
+
+async function toggleListingVisibility(id, status){
+ try{
+  const response = await fetch(
+   `https://kuro-market-backend.onrender.com/api/my-listings/${Number(id)}/visibility`,
+   {
+    method:"PATCH",
+    headers:{
+     "Content-Type":"application/json",
+     "X-Telegram-Init-Data":tg.initData
+    },
+    body:JSON.stringify({status})
+   }
+  );
+
+  const result = await response.json();
+
+  if(!response.ok){
+   tg.showAlert(result.error || "Не удалось изменить статус.");
+   return;
+  }
+
+  tg.showAlert(status === "hidden" ? "Объявление скрыто." : "Объявление опубликовано!");
+  await showMyListings();
+ }catch(error){
+  tg.showAlert("Ошибка соединения с сервером.");
+ }
+}
 
 async function deleteMyListing(id){
  tg.showConfirm("Удалить это объявление?", async confirmed => {

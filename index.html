@@ -178,6 +178,11 @@ function renderProducts(){
   <article class="product">
    <small class="muted">ЛОТ #${item.id}</small>
    <h3>${escapeHTML(item.title)}</h3>
+   <div style="color:#f0bd55;font-size:13px;margin:6px 0">
+    ${item.seller_rating !== null && item.seller_rating !== undefined
+      ? `⭐ ${Number(item.seller_rating).toFixed(2)} · ${item.seller_review_count} отзывов`
+      : "☆ Пока без отзывов"}
+   </div>
    ${item.category!=="stars"?`<p>${escapeHTML(item.description)}</p>`:""}
    ${getListingDetailsHTML(item)}
    <div class="price">${escapeHTML(item.price)}</div>

@@ -1,0 +1,680 @@
+.page {
+    padding: 20px 16px 110px;
+    animation: pageIn .22s ease;
+}
+
+@keyframes pageIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.page-title {
+    margin: 8px 0 22px;
+    color: var(--text);
+    font-size: 25px;
+    font-weight: 850;
+    letter-spacing: -.7px;
+}
+
+#app > section {
+    color: var(--text);
+}
+
+#app > section h1,
+#app > section h2,
+#app > section h3 {
+    letter-spacing: -.4px;
+}
+
+#app > section[style*="background:#171717"] {
+    background: linear-gradient(145deg, #1c1921, #111116) !important;
+    border: 1px solid #49303a !important;
+    border-radius: 20px !important;
+    box-shadow: 0 12px 30px rgba(0,0,0,.22);
+}
+
+#app > section[style*="background:#171717"] h1,
+#app > section[style*="background:#171717"] h2 {
+    color: var(--text) !important;
+}
+
+#app > section button {
+    font-family: inherit;
+    font-weight: 750;
+    transition: transform .15s, filter .15s;
+}
+
+#app > section button:active {
+    transform: scale(.98);
+    filter: brightness(1.12);
+}
+
+#app > section[style*="background:#171717"] button {
+    background: linear-gradient(110deg, #b33350, #791e36) !important;
+    border: 1px solid #c44963 !important;
+    border-radius: 12px !important;
+    color: white !important;
+}
+
+#app > section[style*="background:#171717"] [style*="color:#c94a60"],
+#app > section[style*="background:#171717"] [style*="color:#e34b60"] {
+    color: var(--accent-light) !important;
+}
+
+#app > section[style*="background:#171717"] [style*="background:#29151a"] {
+    background: #321720 !important;
+    border: 1px solid #592b3a;
+    border-radius: 10px !important;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #c4bfca;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+#app input,
+#app textarea,
+#app select {
+    max-width: 100%;
+    font-family: inherit;
+    color: var(--text);
+    background: #15141b;
+    border: 1px solid #302d38;
+    border-radius: 12px;
+    outline: none;
+}
+
+#app input:focus,
+#app textarea:focus,
+#app select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(165,43,67,.13);
+}
+
+#app input::placeholder,
+#app textarea::placeholder {
+    color: #77727f;
+}
+
+.form-actions {
+    display: grid;
+    gap: 11px;
+    margin-top: 24px;
+}
+
+.product-details {
+    padding: 18px;
+    margin: 18px 0;
+    background: linear-gradient(145deg, #1c1921, #121217);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+}
+
+.product-details h3 {
+    margin-top: 0;
+    color: var(--text);
+}
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+    margin: 18px 0;
+}
+
+.stat {
+    min-width: 0;
+    padding: 17px;
+    background: linear-gradient(145deg, #1b1921, #121217);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.stat strong {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--text);
+    font-size: 22px;
+    font-weight: 850;
+}
+
+.stat span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+#app #sellerStats .category,
+#app #sellerReviews .category {
+    background: linear-gradient(145deg, #1b1920, #121217);
+    border-color: var(--border);
+    border-radius: 14px;
+}
+
+#app #sellerStats strong {
+    color: var(--text) !important;
+}
+
+#app #sellerReviews p {
+    color: #d5d1d8 !important;
+}
+
+.list-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.list-row:last-child {
+    border-bottom: 0;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 10px;
+    border: 1px solid #393440;
+    border-radius: 8px;
+    background: #22212a;
+    color: #d0cbd5;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.empty-state {
+    padding: 42px 18px;
+    text-align: center;
+    color: var(--muted);
+    background: #121117;
+    border: 1px dashed #39313b;
+    border-radius: 17px;
+}
+
+.empty-state strong {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--text);
+    font-size: 16px;
+}
+
+@media (max-width: 360px) {
+    body { padding-left: 12px; padding-right: 12px; }
+    .page { padding-left: 12px; padding-right: 12px; }
+    .products { gap: 8px; }
+    .product { padding: 11px; }
+    .hero { padding: 22px 18px; }
+}
+
+/* KURO 2.0 — product page */
+.product-page { max-width: 680px; margin: 0 auto; }
+
+.product-topline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0 16px;
+}
+
+.product-lot, .section-caption {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.product-view {
+    padding: 22px;
+    background: linear-gradient(145deg, #1c1921, #111116);
+    border: 1px solid #49303a;
+    border-radius: 20px;
+    box-shadow: 0 14px 35px rgba(0,0,0,.22);
+}
+
+.product-category {
+    display: inline-block;
+    padding: 8px 12px;
+    color: #f07891;
+    background: #321720;
+    border: 1px solid #592b3a;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.product-view-title {
+    margin: 17px 0 24px;
+    font-size: 25px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.product-description p {
+    color: #d0cbd5;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.product-extra { margin-top: 20px; }
+
+.product-price-panel {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.product-view-price {
+    margin-top: 9px;
+    color: var(--accent-light);
+    font-size: 29px;
+    font-weight: 900;
+}
+
+.product-order-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin-top: 24px;
+    padding: 16px;
+    color: white;
+    background: linear-gradient(110deg, #b33350, #791e36);
+    border: 1px solid #c44963;
+    border-radius: 13px;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.product-safe-note {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.product-footer {
+    margin: 25px 0;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-align: center;
+}
+
+/* KURO 2.0 — profile */
+.profile-page { max-width: 680px; margin: 0 auto; }
+
+.profile-hero {
+    padding: 28px 18px;
+    text-align: center;
+    background: linear-gradient(145deg, #211923, #111116);
+    border: 1px solid #49303a;
+    border-radius: 20px;
+}
+
+.profile-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 88px;
+    height: 88px;
+    margin: 0 auto 15px;
+    overflow: hidden;
+    color: white;
+    background: linear-gradient(145deg, #a52b43, #421522);
+    border: 2px solid #c44963;
+    border-radius: 50%;
+    font-size: 38px;
+    font-weight: 800;
+}
+
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-hero h1 {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 850;
+}
+
+.profile-username {
+    margin: 7px 0;
+    color: var(--accent-light);
+    font-weight: 700;
+}
+
+.profile-id {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.profile-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 25px 0 13px;
+}
+
+.profile-section-heading h2 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.profile-section-heading > span {
+    color: var(--accent-light);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.profile-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.profile-reviews {
+    display: grid;
+    gap: 10px;
+}
+
+.profile-review {
+    padding: 15px;
+    background: #17151c;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.profile-review-stars {
+    font-size: 13px;
+}
+
+.profile-review p {
+    margin: 9px 0;
+    color: #d5d1d8;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.profile-review small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.profile-menu {
+    display: grid;
+    gap: 9px;
+}
+
+.profile-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 16px;
+    background: linear-gradient(145deg, #1b1921, #121217);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.profile-menu-item > span {
+    color: var(--accent-light);
+    font-size: 20px;
+}
+
+.profile-menu-item > div { flex: 1; }
+
+.profile-menu-item b {
+    color: var(--muted);
+    font-size: 18px;
+}
+
+/* KURO 2.0 — orders and favorites */
+.page-heading {
+    margin: 28px 0 22px;
+}
+
+.page-eyebrow {
+    color: var(--accent-light);
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 2px;
+}
+
+.page-heading h2 {
+    margin: 8px 0 5px;
+    font-size: 26px;
+    font-weight: 850;
+}
+
+.page-heading p {
+    margin: 0;
+    font-size: 13px;
+}
+
+.orders-list {
+    display: grid;
+    gap: 12px;
+}
+
+.order-card {
+    padding: 17px;
+    background: linear-gradient(145deg, #1b1921, #121217);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.order-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.order-number {
+    color: var(--accent-light);
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 1px;
+}
+
+.order-status {
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.order-status.pending {
+    color: #e8bd69;
+    background: #3a3020;
+}
+
+.order-status.success {
+    color: #70d6a0;
+    background: #1c3529;
+}
+
+.order-status.danger {
+    color: #f0808b;
+    background: #3c2027;
+}
+
+.order-status.neutral {
+    color: #bbb;
+    background: #292832;
+}
+
+.order-card h3 {
+    margin: 15px 0 8px;
+    color: var(--text);
+    font-size: 16px;
+}
+
+.order-date {
+    margin: 0;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.empty-state {
+    padding: 35px 20px;
+    text-align: center;
+    background: #15141b;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+}
+
+.empty-state > span {
+    color: var(--accent-light);
+    font-size: 35px;
+}
+
+.empty-state h3 {
+    margin: 12px 0 7px;
+    color: var(--text);
+}
+
+.empty-state p {
+    margin: 0 0 18px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.empty-state button {
+    padding: 12px 18px;
+    color: white;
+    background: var(--accent);
+    border: 0;
+    border-radius: 10px;
+    font-weight: 750;
+}
+
+.favorite-remove {
+    margin-top: 8px;
+    background: #292832 !important;
+    border: 1px solid var(--border) !important;
+}
+
+/* KURO 2.0 — seller workspace */
+#app > section[style*="background:#171717"] {
+    background: linear-gradient(145deg, #1b1921, #111116) !important;
+    border: 1px solid #49303a !important;
+    border-radius: 20px !important;
+    box-shadow: 0 12px 35px #0005;
+}
+
+#app > section h2 {
+    color: var(--text);
+    font-size: 23px;
+    font-weight: 850;
+}
+
+#app > section input,
+#app > section select,
+#sellFields input,
+#sellFields select {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 14px !important;
+    color: var(--text) !important;
+    background: #0e0d12 !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 11px !important;
+    outline: none;
+}
+
+#app > section input:focus,
+#app > section select:focus,
+#sellFields input:focus,
+#sellFields select:focus {
+    border-color: var(--accent-light) !important;
+}
+
+#sellFields label {
+    color: #c8c2cc !important;
+    font-weight: 650;
+}
+
+.sell-category-card {
+    min-height: 75px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    background: #15141b !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 14px !important;
+    transition: border-color .2s, background .2s;
+}
+
+.sell-category-card[style*="#35151e"] {
+    background: #35151e !important;
+    border-color: var(--accent-light) !important;
+    box-shadow: 0 0 18px #a52b4325;
+}
+
+#sellPreview {
+    background: #17141c !important;
+    border: 1px solid #65404d !important;
+    border-radius: 14px !important;
+}
+
+#myListingsList {
+    display: grid;
+    gap: 12px;
+}
+
+#myListingsList > section {
+    margin: 0 !important;
+    padding: 18px !important;
+    background: linear-gradient(145deg, #1b1921, #121217) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 16px !important;
+}
+
+#myListingsList h3 {
+    margin: 12px 0 8px;
+    color: var(--text) !important;
+    font-size: 17px;
+}
+
+#myListingsList button {
+    min-height: 43px;
+    font-weight: 750 !important;
+    border-radius: 11px !important;
+}
+
+#myListingsList button:first-of-type {
+    margin-top: 15px !important;
+}
+
+#myListingsList button:last-child {
+    background: #51202c !important;
+    border: 1px solid #793044 !important;
+}
+
+#sellPreview h3 {
+    margin: 10px 0;
+}
+
+#sellPreview p {
+    font-size: 13px;
+    line-height: 1.5;
+}

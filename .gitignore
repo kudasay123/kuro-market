@@ -1,0 +1,8 @@
+*.backup
+*.backup_*
+*.before_*
+*.kuro2_backup
+backup_kuro2/
+backups/
+.env
+.DS_Store

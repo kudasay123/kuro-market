@@ -1,0 +1,265 @@
+.card, .product, .category {
+    background: linear-gradient(145deg, #17171e, #111116);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.card {
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.12);
+}
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    margin-top: 18px;
+    padding: 27px 23px;
+    border-radius: 22px;
+    background:
+        radial-gradient(circle at 90% 15%, rgba(222, 70, 103, .22), transparent 38%),
+        linear-gradient(135deg, #401724, #20151d 58%, #151419);
+    border: 1px solid #592738;
+    box-shadow: 0 14px 35px rgba(0,0,0,.2);
+}
+.hero h1 {
+    margin: 0 0 10px;
+    font-size: 28px;
+    font-weight: 950;
+    letter-spacing: -.7px;
+}
+.hero p {
+    margin: 0;
+    color: #c9aeb6;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.search, input, select, textarea {
+    width: 100%;
+    padding: 14px;
+    color: var(--text);
+    background: #14141a;
+    border: 1px solid #30303a;
+    border-radius: 13px;
+    outline: none;
+    transition: border-color .2s, background .2s;
+}
+.search { margin: 20px 0; font-size: 15px; }
+input:focus, select:focus, textarea:focus {
+    border-color: var(--accent-light);
+    background: #19151b;
+}
+input::placeholder, textarea::placeholder { color: #777580; }
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+}
+.category {
+    min-width: 0;
+    padding: 17px 13px;
+    cursor: pointer;
+    transition: border-color .2s, background .2s, transform .2s;
+}
+.category:active { transform: scale(.98); }
+.category.active {
+    background: linear-gradient(145deg, #321923, #21151b);
+    border-color: #a83a53;
+    box-shadow: inset 0 0 0 1px rgba(224,82,109,.12);
+}
+.category h3 { margin: 10px 0 0; font-size: 14px; font-weight: 750; }
+.category p { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+.emoji { font-size: 25px; }
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+.product {
+    min-width: 0;
+    padding: 14px;
+    background: linear-gradient(155deg, #1b1920, #111116 75%);
+    border-color: #352630;
+    box-shadow: 0 8px 22px rgba(0,0,0,.15);
+    transition: transform .2s, border-color .2s;
+}
+.product:active { transform: scale(.985); }
+.product h3 {
+    min-height: 40px;
+    margin: 10px 0;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 750;
+    line-height: 1.45;
+}
+.product p { color: var(--muted); font-size: 12px; line-height: 1.5; }
+
+.price {
+    display: inline-block;
+    margin: 10px 0;
+    padding: 8px 10px;
+    color: #ff91a5;
+    background: #321720;
+    border: 1px solid #592b3a;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+button.primary, .product button {
+    width: 100%;
+    padding: 13px;
+    color: white;
+    background: linear-gradient(110deg, #b33350, #791e36);
+    border: 1px solid #c44963;
+    border-radius: 12px;
+    font-weight: 750;
+    box-shadow: 0 5px 15px rgba(130,29,55,.18);
+}
+button.primary:active, .product button:active {
+    background: linear-gradient(110deg, #92263e, #64172c);
+}
+
+button.secondary {
+    width: 100%;
+    padding: 13px;
+    color: var(--text);
+    background: #202027;
+    border: 1px solid #3a3944;
+    border-radius: 12px;
+    font-weight: 650;
+}
+button.danger {
+    width: 100%;
+    padding: 13px;
+    color: white;
+    background: #84263a;
+    border: 1px solid #a33a50;
+    border-radius: 12px;
+    font-weight: 700;
+}
+
+button:disabled { opacity: .55; }
+
+/* KURO 2.0 — sell category cards */
+.sell-category-card {
+    padding: 18px 10px !important;
+    text-align: center;
+    background: linear-gradient(145deg, #1b1920, #121217) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 15px !important;
+    color: var(--text) !important;
+    font-weight: 750 !important;
+    cursor: pointer;
+    transition: .2s ease;
+}
+.sell-category-card:active {
+    transform: scale(.97);
+}
+
+/* KURO MARKET 2.0 — shared screen components */
+.page section,
+#app > section:not(.hero),
+#app .product-details {
+    border-color: var(--border);
+}
+
+.page button,
+#app button {
+    transition: background .2s, border-color .2s, transform .18s;
+}
+
+.page input,
+.page select,
+.page textarea {
+    margin-top: 4px;
+}
+
+.page h1,
+.page h2,
+.page h3 {
+    letter-spacing: -.3px;
+}
+
+.page small {
+    letter-spacing: .35px;
+}
+
+.page [style*="background:#171717"],
+#app [style*="background:#171717"] {
+    background: linear-gradient(145deg, #1b1920, #121217) !important;
+    border-color: #392832 !important;
+    border-radius: 17px !important;
+}
+
+.page [style*="background:#101010"],
+#app [style*="background:#101010"] {
+    background: #15151b !important;
+    border-color: #302d37 !important;
+    border-radius: 12px !important;
+}
+
+/* KURO 2.0 — action buttons */
+#app button[style*="background:#8f1f32"],
+#app button[style*="background:#a32239"],
+#app button[style*="background:#8b2638"] {
+    background: linear-gradient(110deg, #b33350, #791e36) !important;
+    border: 1px solid #c44963 !important;
+    border-radius: 12px !important;
+    color: white !important;
+    font-weight: 750 !important;
+}
+
+#app button[style*="background:#292929"],
+#app button[style*="background:#303030"] {
+    background: #22212a !important;
+    border: 1px solid #3b3945 !important;
+    border-radius: 12px !important;
+    color: var(--text) !important;
+}
+
+#app button[style*="background:#49303a"] {
+    background: #38212b !important;
+    border: 1px solid #805060 !important;
+    border-radius: 12px !important;
+}
+
+/* KURO 2.0 — catalog toolbar */
+.toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: -8px 0 20px;
+}
+
+.toolbar-label {
+    color: var(--muted);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.toolbar-select {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+}
+
+.price-filters {
+    display: flex;
+    gap: 10px;
+    margin: 0 0 20px;
+}
+
+.price-input {
+    width: 50%;
+    min-width: 0;
+    padding: 12px;
+}
+
+.sell-nav-item {
+    color: var(--accent-light) !important;
+    font-weight: 800;
+}

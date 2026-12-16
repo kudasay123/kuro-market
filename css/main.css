@@ -1,0 +1,94 @@
+:root {
+    color-scheme: dark;
+    --bg: #09090c;
+    --surface: #121217;
+    --surface-2: #1a1a22;
+    --border: #292832;
+    --accent: #a52b43;
+    --accent-light: #e0526d;
+    --text: #f5f3f5;
+    --muted: #92909b;
+    --radius: 17px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    padding: 20px 16px 110px;
+    background:
+        radial-gradient(ellipse at 50% -15%, rgba(117, 28, 49, .17), transparent 55%),
+        var(--bg);
+    color: var(--text);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; transition: .18s ease; }
+button:active { transform: scale(.98); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+
+#app { width: 100%; max-width: 720px; margin: 0 auto; }
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 0 12px;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 950;
+    letter-spacing: 1.1px;
+}
+.logo span { color: var(--accent-light); }
+
+h1, h2, h3, p { overflow-wrap: anywhere; }
+h2 {
+    margin: 27px 0 15px;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -.35px;
+}
+.muted { color: var(--muted); font-size: 13px; }
+
+.profile {
+    padding: 10px 14px;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.bottom {
+    position: fixed;
+    z-index: 20;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 4px calc(12px + env(safe-area-inset-bottom));
+    background: rgba(14, 14, 19, .94);
+    border-top: 1px solid rgba(255,255,255,.07);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.bottom div {
+    min-width: 48px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.6;
+    cursor: pointer;
+    transition: color .2s;
+}
+.bottom div:active { color: var(--accent-light); }
+
+::selection { background: #873047; color: white; }

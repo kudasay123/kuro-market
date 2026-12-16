@@ -1,63 +1,115 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090c">
 <title>KURO MARKET</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/components.css">
 <link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/layout.css">
 </head>
 <body>
+
 <div id="app">
-<header>
- <div class="logo">KURO<span>.</span>MARKET</div>
- <button class="profile" onclick="showProfile()">♙ Профиль</button>
+<header class="topbar">
+  <button class="menu-trigger" onclick="toggleMenu()">☰</button>
+  <div class="logo">KURO<span>.</span>MARKET</div>
+  <button class="top-profile" onclick="showProfile()">♙</button>
 </header>
 
-<section class="hero">
- <h1>KURO MARKET</h1>
- <p>PREMIUM DIGITAL MARKETPLACE<br>Цифровые товары в одном месте.</p>
+<section class="welcome-panel">
+  <div class="welcome-label">DIGITAL MARKETPLACE</div>
+  <h1>Твой мир<br><span>цифровых товаров.</span></h1>
+  <p>Покупай, продавай и находи редкое<br>в одном месте.</p>
+  <div class="welcome-decoration">KURO<br><span>MARKET</span></div>
+  <button onclick="showCreateListing()" class="welcome-button">＋ Разместить объявление</button>
 </section>
 
-<input class="search" id="search" placeholder="⌕ Поиск товаров..." oninput="renderProducts()">
-<div class="toolbar">
- <span class="toolbar-label">Сортировка:</span>
- <select id="sortProducts" onchange="renderProducts()" class="toolbar-select">
-  <option value="newest">Сначала новые</option>
-  <option value="cheap">Сначала дешевле</option>
-  <option value="expensive">Сначала дороже</option>
-  <option value="rating">По рейтингу продавца</option>
- </select>
-</div>
-<div class="price-filters">
- <input class="price-input" id="minPrice" type="number" min="0" placeholder="Цена от" oninput="renderProducts()" >
- <input class="price-input" id="maxPrice" type="number" min="0" placeholder="Цена до" oninput="renderProducts()" >
+<div class="section-heading">
+  <div><small>DISCOVER</small><h2>Найти товар</h2></div>
 </div>
 
-<h2>Категории</h2>
-<section class="categories">
- <div class="category active" onclick="setCategory('all',this)"><div class="emoji">◈</div><h3>Все товары</h3><p>Полный каталог</p></div>
- <div class="category" onclick="setCategory('stars',this)"><div class="emoji">⭐</div><h3>Stars</h3><p>Telegram Stars</p></div>
- <div class="category" onclick="setCategory('nft',this)"><div class="emoji">💎</div><h3>NFT</h3><p>Коллекционные предметы</p></div>
- <div class="category" onclick="setCategory('usernames',this)"><div class="emoji">⌁</div><h3>Юзернеймы</h3><p>Имена Telegram</p></div>
- <div class="category" onclick="setCategory('numbers',this)"><div class="emoji">▣</div><h3>Номера</h3><p>Цифровые номера</p></div>
+<div class="search-wrap">
+  <span>⌕</span>
+  <input id="search" placeholder="Название товара..." oninput="renderProducts()">
+</div>
+
+<div class="filter-row">
+  <input id="minPrice" type="number" min="0" placeholder="Цена от" oninput="renderProducts()">
+  <input id="maxPrice" type="number" min="0" placeholder="Цена до" oninput="renderProducts()">
+  <select id="sortProducts" onchange="renderProducts()">
+    <option value="newest">Новые</option>
+    <option value="cheap">Дешевле</option>
+    <option value="expensive">Дороже</option>
+    <option value="rating">Рейтинг</option>
+  </select>
+</div>
+
+<div class="section-heading">
+  <div><small>COLLECTION</small><h2>Категории</h2></div>
+  <span class="section-count">05</span>
+</div>
+
+<section class="category-grid">
+  <div class="category active" onclick="setCategory('all',this)">
+    <span class="category-icon">◈</span><h3>Все товары</h3><p>Весь каталог</p>
+  </div>
+  <div class="category" onclick="setCategory('stars',this)">
+    <span class="category-icon">✦</span><h3>Stars</h3><p>Telegram Stars</p>
+  </div>
+  <div class="category" onclick="setCategory('nft',this)">
+    <span class="category-icon">◇</span><h3>NFT</h3><p>Коллекции</p>
+  </div>
+  <div class="category" onclick="setCategory('usernames',this)">
+    <span class="category-icon">＠</span><h3>Юзернеймы</h3><p>Имена Telegram</p>
+  </div>
+  <div class="category" onclick="setCategory('numbers',this)">
+    <span class="category-icon">▣</span><h3>Номера</h3><p>SIM и eSIM</p>
+  </div>
 </section>
 
-<h2>Каталог товаров</h2>
-<div id="products" class="products"><p class="muted">Загрузка каталога...</p></div>
-
-<div class="bottom">
- <div onclick="setCategory('all',document.querySelector('.category'))">⌂<br>Главная</div>
- <div onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">▦<br>Каталог</div>
- <div onclick="showCreateListing()" class="sell-nav-item">＋<br>Продать</div>
- <div onclick="showFavorites()">♡<br>Избранное</div>
- <div onclick="showProfile()">♙<br>Профиль</div>
+<div class="section-heading catalog-heading">
+  <div><small>MARKETPLACE</small><h2>Свежие объявления</h2></div>
 </div>
 
+<div id="products" class="products">
+  <p class="muted">Загрузка каталога...</p>
 </div>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="goHome()"><span>⌂</span><small>Главная</small></button>
+  <button class="nav-item" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})"><span>▦</span><small>Каталог</small></button>
+  <button class="nav-sell" onclick="showCreateListing()">＋</button>
+  <button class="nav-item" onclick="showFavorites()"><span>♡</span><small>Избранное</small></button>
+  <button class="nav-item" onclick="showMyOrders()"><span>▤</span><small>Заказы</small></button>
+</nav>
+</div>
+
+<div id="menuOverlay" class="menu-overlay" onclick="closeMenu()"></div>
+<aside id="sideMenu" class="side-menu">
+  <div class="menu-top">
+    <div class="logo">KURO<span>.</span>MARKET</div>
+    <button onclick="closeMenu()">✕</button>
+  </div>
+  <div class="menu-user">
+    <div class="menu-avatar">K</div>
+    <div><strong>Мой аккаунт</strong><small>Личный кабинет</small></div>
+  </div>
+  <div class="menu-label">НАВИГАЦИЯ</div>
+  <button class="menu-link" onclick="closeMenu();goHome()">⌂ <span>Главная</span></button>
+  <button class="menu-link" onclick="closeMenu();showMyListings()">▣ <span>Мои объявления</span></button>
+  <button class="menu-link" onclick="closeMenu();showMyOrders()">▤ <span>Мои заказы</span></button>
+  <button class="menu-link" onclick="closeMenu();showFavorites()">♡ <span>Избранное</span></button>
+  <button class="menu-link" onclick="closeMenu();showProfile()">♙ <span>Мой профиль</span></button>
+  <div class="menu-divider"></div>
+  <div class="menu-label">ПРОДАЖИ</div>
+  <button class="menu-link menu-highlight" onclick="closeMenu();showCreateListing()">＋ <span>Создать объявление</span></button>
+  <div class="menu-footer">KURO MARKET <span>VERSION 2.1</span></div>
+</aside>
+
 <script src="js/core/router.js"></script>
 <script src="js/api.js"></script>
 <script src="js/app.js"></script>
@@ -66,6 +118,6 @@
 <script src="js/profile.js"></script>
 <script src="js/my-listings.js"></script>
 <script src="js/orders.js"></script>
+<script src="js/menu.js"></script>
 </body>
 </html>
-

@@ -214,3 +214,32 @@
     width: 100%;
     box-sizing: border-box;
 }
+
+/* FAVORITES — empty state redesign */
+#app .favorites-page .products {
+    display: flex !important;
+    justify-content: center;
+    width: 100%;
+}
+
+#app .favorites-page .empty-state {
+    width: 100%;
+    max-width: 520px;
+    min-height: 340px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 42px 28px;
+    margin: 0 auto;
+}
+
+#app .favorites-page .empty-state p {
+    max-width: 340px;
+}
+
+#app .favorites-page .empty-state button {
+    width: 100%;
+    max-width: 280px;
+}

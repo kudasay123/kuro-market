@@ -51,3 +51,69 @@
 .menu-footer { margin-top:auto;padding-top:20px;border-top:1px solid #302630;color:#777;font-size:10px;letter-spacing:1px; }
 .menu-footer span { float:right;color:#b34a62; }
 @media(min-width:500px) { .category-grid { grid-template-columns:repeat(2,1fr); } }
+
+/* Visual fixes */
+.welcome-decoration {
+    opacity: .12;
+    right: 12px;
+    top: 35px;
+    font-size: 34px;
+    z-index: 0;
+    pointer-events: none;
+}
+.welcome-panel h1,
+.welcome-panel p,
+.welcome-button {
+    position: relative;
+    z-index: 2;
+}
+#app .search-wrap input {
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    height: 100%;
+    min-width: 0;
+}
+
+/* KURO MARKET — Profile 2.0 */
+.profile-v2 { max-width:600px;margin:0 auto;padding:0 18px 110px; }
+.profile-topbar { display:flex;align-items:center;justify-content:space-between;padding:22px 0 30px; }
+.profile-topbar .logo { font-size:20px;font-weight:900; }
+.profile-topbar button { padding:12px 17px;border:1px solid #302832;border-radius:13px;background:#17141b;color:#eee; }
+.profile-overline { color:#d95770;font-size:10px;font-weight:800;letter-spacing:3px;margin-bottom:13px; }
+.profile-card-v2 { position:relative;overflow:hidden;text-align:center;padding:35px 15px 27px;border:1px solid #49303b;border-radius:25px;background:linear-gradient(145deg,#211720,#141219 70%,#29151e); }
+.profile-card-glow { position:absolute;width:190px;height:190px;border-radius:50%;background:#bd304e18;filter:blur(35px);top:-85px;left:50%;transform:translateX(-50%); }
+.profile-avatar-v2 { position:relative;display:grid;place-items:center;width:105px;height:105px;margin:0 auto 19px;border:3px solid #c43b5b;border-radius:50%;background:#2b1b27;color:#ed6680;font-size:42px;font-weight:900;overflow:hidden; }
+.profile-avatar-v2 img { width:100%;height:100%;object-fit:cover; }
+.profile-user-name { position:relative;color:#fff;font-size:23px;font-weight:900;overflow-wrap:anywhere; }
+.profile-user-tag { color:#df5874;font-size:15px;font-weight:700;margin-top:8px; }
+.profile-user-id { color:#8f858e;font-size:11px;margin-top:15px;letter-spacing:1px; }
+.profile-member-label { display:inline-block;margin-top:20px;padding:7px 13px;border:1px solid #693344;border-radius:20px;color:#d95b76;font-size:9px;font-weight:900;letter-spacing:2px; }
+.profile-block { margin-top:30px; }
+.profile-heading { display:flex;align-items:end;justify-content:space-between;margin-bottom:14px;gap:8px; }
+.profile-heading small { color:#d95770;font-size:9px;font-weight:800;letter-spacing:2px; }
+.profile-heading h2 { margin:5px 0 0;color:#fff;font-size:19px; }
+.profile-heading-mark { color:#c34b66;font-size:9px;font-weight:900;letter-spacing:1px; }
+.profile-stats-v2 { display:grid;grid-template-columns:1fr 1fr;gap:10px; }
+.profile-stat-v2 { min-height:115px;padding:18px 15px;border:1px solid #302832;border-radius:18px;background:linear-gradient(145deg,#1a171e,#131217); }
+.profile-stat-v2 strong { display:block;color:#fff;font-size:29px;font-weight:900; }
+.profile-stat-v2 span { display:block;margin-top:10px;color:#a69aa2;font-size:12px;line-height:1.5; }
+.profile-reviews-v2 { display:grid;gap:10px; }
+.profile-review-v2 { padding:16px;border:1px solid #302832;border-radius:16px;background:#17141b; }
+.profile-review-stars { color:#e6a34c;letter-spacing:2px; }
+.profile-review-v2 p { color:#e6dfe3;font-size:13px;line-height:1.5; }
+.profile-review-v2 small { color:#817680;font-size:10px; }
+.profile-empty-v2 { padding:20px;border:1px dashed #45303b;border-radius:15px;color:#968a92;font-size:13px;text-align:center; }
+.profile-actions-v2 { display:grid;gap:9px; }
+.profile-actions-v2 button { display:flex;align-items:center;gap:13px;width:100%;padding:15px;border:1px solid #302832;border-radius:15px;background:#17141b;color:#e8e0e5;text-align:left; }
+.profile-actions-v2 button>span { display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#2b1923;color:#e45b77;font-size:20px; }
+.profile-actions-v2 button div { flex:1; }
+.profile-actions-v2 button b,.profile-actions-v2 button small { display:block; }
+.profile-actions-v2 button b { font-size:13px; }
+.profile-actions-v2 button small { margin-top:4px;color:#93868f;font-size:10px; }
+.profile-actions-v2 button i { color:#d75a75;font-size:20px;font-style:normal; }
+.profile-bottom-note { margin-top:30px;text-align:center;color:#71656e;font-size:9px;letter-spacing:2px; }
+.profile-bottom-note span { color:#d95770; }

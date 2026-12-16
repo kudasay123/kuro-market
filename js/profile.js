@@ -5,67 +5,68 @@ async function showProfile() {
     const id = user?.id || "Недоступен";
 
     document.getElementById("app").innerHTML = `
-        <header class="page-header">
-            <div class="logo">KURO<span>.</span>MARKET</div>
-            <button class="profile" onclick="goHome()">← Назад</button>
-        </header>
+        <div class="profile-v2">
+            <header class="profile-topbar">
+                <div class="logo">KURO<span>.</span>MARKET</div>
+                <button onclick="goHome()">← Назад</button>
+            </header>
 
-        <main class="page profile-page">
-            <section class="profile-hero">
-                <div class="profile-avatar">
+            <div class="profile-overline">PERSONAL ACCOUNT</div>
+
+            <section class="profile-card-v2">
+                <div class="profile-card-glow"></div>
+                <div class="profile-avatar-v2">
                     ${user?.photo_url
-                        ? `<img src="${escapeHTML(user.photo_url)}" alt="Аватар" onerror="this.style.display='none';this.parentElement.innerHTML='♛'">`
-                        : "♛"
-                    }
+                        ? `<img src="${escapeHTML(user.photo_url)}" alt="Аватар" onerror="this.style.display='none'">`
+                        : "K"}
                 </div>
-                <h1>${escapeHTML(name)}</h1>
-                <p class="profile-username">${escapeHTML(username)}</p>
-                <span class="profile-id">ID: ${id}</span>
+                <div class="profile-user-name">${escapeHTML(name)}</div>
+                <div class="profile-user-tag">${escapeHTML(username)}</div>
+                <div class="profile-user-id">TELEGRAM ID: ${id}</div>
+                <div class="profile-member-label">KURO MEMBER</div>
             </section>
 
-            <div class="profile-section-heading">
-                <h2>Репутация продавца</h2>
-                <span>KURO RATING</span>
-            </div>
-
-            <section id="sellerStats" class="profile-stats">
-                <div class="category">Загрузка...</div>
-            </section>
-
-            <div class="profile-section-heading">
-                <h2>Последние отзывы</h2>
-            </div>
-
-            <section id="sellerReviews" class="profile-reviews">
-                <p class="muted">Загрузка отзывов...</p>
-            </section>
-
-            <div class="profile-section-heading">
-                <h2>Мой аккаунт</h2>
-            </div>
-
-            <section class="profile-menu">
-                <div class="profile-menu-item" onclick="showMyListings()">
-                    <span>▣</span><div>Мои объявления</div><b>→</b>
+            <section class="profile-block">
+                <div class="profile-heading">
+                    <div><small>REPUTATION</small><h2>Репутация продавца</h2></div>
+                    <span class="profile-heading-mark">KURO RATING</span>
                 </div>
-                <div class="profile-menu-item" onclick="showMyOrders()">
-                    <span>◈</span><div>Мои заказы</div><b>→</b>
-                </div>
-                <div class="profile-menu-item" onclick="showFavorites()">
-                    <span>♡</span><div>Избранное</div><b>→</b>
+                <div id="sellerStats" class="profile-stats-v2">
+                    <div class="profile-stat-v2">Загрузка...</div>
                 </div>
             </section>
 
-            <p class="product-footer">KURO MARKET <span>•</span> PREMIUM MARKETPLACE</p>
-        </main>
+            <section class="profile-block">
+                <div class="profile-heading">
+                    <div><small>COMMUNITY</small><h2>Последние отзывы</h2></div>
+                </div>
+                <div id="sellerReviews" class="profile-reviews-v2">
+                    <p class="muted">Загрузка отзывов...</p>
+                </div>
+            </section>
 
-        <div class="bottom">
-            <div onclick="goHome()">⌂<br>Главная</div>
-            <div onclick="goHome()">▦<br>Каталог</div>
-            <div onclick="showCreateListing()" class="sell-nav-item">＋<br>Продать</div>
-            <div onclick="showFavorites()">♡<br>Избранное</div>
-            <div onclick="showProfile()">♙<br>Профиль</div>
+            <section class="profile-block">
+                <div class="profile-heading">
+                    <div><small>WORKSPACE</small><h2>Мой аккаунт</h2></div>
+                </div>
+                <div class="profile-actions-v2">
+                    <button onclick="showMyListings()"><span>▣</span><div><b>Мои объявления</b><small>Управление товарами</small></div><i>→</i></button>
+                    <button onclick="showMyOrders()"><span>▤</span><div><b>Мои заказы</b><small>История заказов</small></div><i>→</i></button>
+                    <button onclick="showFavorites()"><span>♡</span><div><b>Избранное</b><small>Сохранённые товары</small></div><i>→</i></button>
+                    <button onclick="showCreateListing()"><span>＋</span><div><b>Новое объявление</b><small>Выставить товар</small></div><i>→</i></button>
+                </div>
+            </section>
+
+            <div class="profile-bottom-note">KURO MARKET <span>•</span> DIGITAL MARKETPLACE</div>
         </div>
+
+        <nav class="bottom-nav">
+            <button class="nav-item" onclick="goHome()"><span>⌂</span><small>Главная</small></button>
+            <button class="nav-item" onclick="goHome()"><span>▦</span><small>Каталог</small></button>
+            <button class="nav-sell" onclick="showCreateListing()">＋</button>
+            <button class="nav-item" onclick="showFavorites()"><span>♡</span><small>Избранное</small></button>
+            <button class="nav-item active" onclick="showProfile()"><span>♙</span><small>Профиль</small></button>
+        </nav>
     `;
 
     try {
@@ -76,39 +77,26 @@ async function showProfile() {
         if (!stats || !reviews) return;
 
         stats.innerHTML = `
-            <div class="stat">
-                <strong>${Number(data.completed_deals) || 0}</strong>
-                <span>Успешных сделок</span>
-            </div>
-            <div class="stat">
-                <strong>${escapeHTML(data.average_rating ?? "—")}</strong>
-                <span>Средний рейтинг</span>
-            </div>
-            <div class="stat">
-                <strong>${Number(data.review_count) || 0}</strong>
-                <span>Отзывов</span>
-            </div>
-            <div class="stat">
-                <strong>${Number(data.active_listings) || 0}</strong>
-                <span>Активных объявлений</span>
-            </div>
+            <div class="profile-stat-v2"><strong>${Number(data.completed_deals) || 0}</strong><span>Успешных сделок</span></div>
+            <div class="profile-stat-v2"><strong>${escapeHTML(data.average_rating ?? "—")}</strong><span>Средний рейтинг</span></div>
+            <div class="profile-stat-v2"><strong>${Number(data.review_count) || 0}</strong><span>Отзывов</span></div>
+            <div class="profile-stat-v2"><strong>${Number(data.active_listings) || 0}</strong><span>Активных объявлений</span></div>
         `;
 
         reviews.innerHTML = data.reviews?.length
             ? data.reviews.map(review => `
-                <div class="profile-review">
-                    <div class="profile-review-stars">${"⭐".repeat(Math.max(0, Math.min(5, Number(review.rating) || 0)))}</div>
+                <article class="profile-review-v2">
+                    <div class="profile-review-stars">${"★".repeat(Math.max(0, Math.min(5, Number(review.rating) || 0)))}</div>
                     <p>${escapeHTML(review.comment || "Без комментария")}</p>
                     <small>${escapeHTML(review.created_at || "")}</small>
-                </div>
+                </article>
             `).join("")
-            : '<p class="muted">Пока нет отзывов.</p>';
+            : '<div class="profile-empty-v2">Пока нет отзывов.</div>';
 
     } catch (error) {
         const stats = document.getElementById("sellerStats");
         const reviews = document.getElementById("sellerReviews");
-
-        if (stats) stats.innerHTML = '<p class="muted">Не удалось загрузить статистику.</p>';
-        if (reviews) reviews.innerHTML = '<p class="muted">Отзывы пока недоступны.</p>';
+        if (stats) stats.innerHTML = '<div class="profile-empty-v2">Не удалось загрузить статистику.</div>';
+        if (reviews) reviews.innerHTML = '<div class="profile-empty-v2">Отзывы пока недоступны.</div>';
     }
 }

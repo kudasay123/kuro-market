@@ -117,3 +117,73 @@
 .profile-actions-v2 button i { color:#d75a75;font-size:20px;font-style:normal; }
 .profile-bottom-note { margin-top:30px;text-align:center;color:#71656e;font-size:9px;letter-spacing:2px; }
 .profile-bottom-note span { color:#d95770; }
+
+/* PROFILE 2.0 — conflict fixes */
+#app .profile-v2 {
+    max-width: 600px;
+    padding: 0 0 110px;
+    box-sizing: border-box;
+}
+
+#app .profile-v2 .profile-card-v2 {
+    display: block;
+    text-align: center;
+}
+
+#app .profile-v2 .profile-avatar-v2 {
+    display: grid;
+    width: 105px;
+    height: 105px;
+    min-width: 105px;
+    max-width: 105px;
+    margin: 0 auto 19px;
+    overflow: hidden;
+    border-radius: 50%;
+}
+
+#app .profile-v2 .profile-avatar-v2 img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: cover;
+}
+
+#app .profile-v2 .profile-stats-v2 {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+}
+
+#app .profile-v2 .profile-stat-v2 {
+    display: block !important;
+    min-width: 0;
+    padding: 18px 15px !important;
+    background: #17141b !important;
+    border: 1px solid #302832 !important;
+    border-radius: 18px !important;
+}
+
+#app .profile-v2 .profile-stat-v2 strong,
+#app .profile-v2 .profile-stat-v2 span {
+    display: block !important;
+}
+
+#app .profile-v2 .profile-actions-v2 {
+    display: grid !important;
+    gap: 9px !important;
+}
+
+#app .profile-v2 .profile-actions-v2 button {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 68px;
+    padding: 13px 15px !important;
+    background: #17141b !important;
+    border: 1px solid #302832 !important;
+    border-radius: 15px !important;
+    color: #e8e0e5 !important;
+    text-align: left !important;
+    box-shadow: none !important;
+}

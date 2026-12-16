@@ -187,3 +187,30 @@
     text-align: left !important;
     box-shadow: none !important;
 }
+
+/* FAVORITES — full-width layout */
+#app .favorites-page {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+#app .favorites-page .products {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100%;
+    gap: 14px;
+}
+
+#app .favorites-page .empty-state {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 38px 24px;
+}
+
+#app .favorites-page .product {
+    width: 100%;
+    box-sizing: border-box;
+}

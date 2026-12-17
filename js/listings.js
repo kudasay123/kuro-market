@@ -132,10 +132,17 @@ async function payForOrder(orderId) {
                     if (status === "paid") {
                         tg.showAlert("Telegram сообщил об оплате. Ожидаем серверное подтверждение.");
                         await showMyOrders();
-                    } else if (status === "cancelled") {
-                        tg.showAlert("Оплата отменена. Заказ остался в ожидании оплаты.");
-                    } else if (status === "failed") {
-                        tg.showAlert("Платёж не прошёл. Попробуйте ещё раз.");
+                    } else if (status === "cancelled" || status === "failed") {
+                        try {
+                            await apiRequest(`/orders/${id}/cancel-checkout`, {
+                                method: "POST",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({})
+                            });
+                        } catch (_) {}
+                        tg.showAlert(status === "cancelled"
+                            ? "Оплата отменена. Заказ остался в ожидании оплаты."
+                            : "Платёж не прошёл. Попробуйте ещё раз.");
                     }
                 });
             } else if (typeof tg.openLink === "function") {

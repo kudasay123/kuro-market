@@ -88,7 +88,7 @@ function showCreateListing(){
  document.getElementById("app").innerHTML=`
   <header>
    <div class="logo">KURO<span>.</span>MARKET</div>
-   <button class="profile" onclick="showProfile()">← Назад</button>
+   <button class="profile" onclick="goHome()">← Назад</button>
   </header>
 
   <section class="kuro-sell-panel">
@@ -333,7 +333,7 @@ async function showMyListings(){
  document.getElementById("app").innerHTML=`
   <header>
    <div class="logo">KURO<span>.</span>MARKET</div>
-   <button class="profile" onclick="showProfile()">← Назад</button>
+   <button class="profile" onclick="goHome()">← Назад</button>
   </header>
   <h2>▣ Мои объявления</h2>
   <div id="myListingsList" class="kuro-my-listings">Загрузка объявлений...</div>

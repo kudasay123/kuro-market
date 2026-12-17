@@ -64,3 +64,37 @@
 .kuro-menu-15 b{font-size:11px}
 .kuro-menu-15 em{color:#c9aab8;font-size:9px;font-style:normal;line-height:1.3}
 .kuro-menu-15>strong{flex-shrink:0;color:#ff8db5;font-size:8px}
+
+
+/* KURO WALLET — topbar balance entry and wallet page */
+.kuro-wallet-top{display:grid;gap:2px;justify-items:center;min-width:72px;padding:6px 9px;border:1px solid #8d3155;border-radius:12px;background:linear-gradient(120deg,#381226,#1b0d17);color:#fff}
+.kuro-wallet-top small{color:#ff8db5;font-size:7px;font-weight:900;letter-spacing:.8px}
+.kuro-wallet-top b{font-size:12px;color:#ffd7e5}
+#sideMenu .kuro-menu-wallet{display:flex;align-items:center;gap:10px;width:100%;margin:10px 0;padding:12px;border:1px solid #a83b66;border-radius:15px;background:radial-gradient(circle at 0 50%,#7a1d4655,transparent 55%),linear-gradient(110deg,#351225,#190d16);color:#fff;text-align:left}
+#sideMenu .kuro-menu-wallet>span:first-child{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:11px;background:#64203e;font-size:18px}
+#sideMenu .kuro-menu-wallet>span:nth-child(2){display:grid;gap:3px;flex:1;min-width:0}
+#sideMenu .kuro-menu-wallet small{color:#ff8db5;font-size:8px;font-weight:900;letter-spacing:1px}
+#sideMenu .kuro-menu-wallet b{font-size:12px}
+#sideMenu .kuro-menu-wallet em{color:#c9aab8;font-size:9px;font-style:normal}
+#sideMenu .kuro-menu-wallet strong{color:#ff8db5;font-size:12px}
+.kuro-wallet-page{padding:12px 0 100px}
+.kuro-wallet-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.kuro-wallet-header button{padding:9px 12px;border:1px solid #68304a;border-radius:11px;background:#1b1019;color:#fff;font-size:10px}
+.kuro-wallet-hero{padding:22px 17px;border:1px solid #a83b66;border-radius:21px;background:radial-gradient(circle at 90% 0,#8a1d4b66,transparent 45%),linear-gradient(145deg,#321225,#110a12);box-shadow:0 12px 30px #0006}
+.kuro-wallet-hero>small,.kuro-wallet-panel>small{color:#ff83ae;font-size:8px;font-weight:900;letter-spacing:1.5px}
+.kuro-wallet-hero h1{margin:9px 0 15px;color:#fff;font-size:24px}
+.kuro-wallet-amount{font-size:39px;font-weight:950;color:#fff;letter-spacing:-1px}
+.kuro-wallet-amount span{font-size:23px}
+.kuro-wallet-status{display:inline-block;margin-top:9px;padding:7px 10px;border:1px solid #8d6539;border-radius:20px;background:#2c1c12;color:#f0ce9c;font-size:9px}
+.kuro-wallet-hero p,.kuro-wallet-panel>p{color:#c6aab7;font-size:10px;line-height:1.6}
+.kuro-wallet-panel{margin:12px 0;padding:17px 14px;border:1px solid #60253f;border-radius:17px;background:linear-gradient(145deg,#24101b,#10090f)}
+.kuro-wallet-panel h2{margin:8px 0 12px;color:#fff;font-size:17px}
+.kuro-wallet-feature{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #482236}
+.kuro-wallet-feature:last-of-type{border-bottom:0}
+.kuro-wallet-feature>span{display:grid;place-items:center;flex:0 0 32px;height:32px;border-radius:10px;background:#42172c;color:#ff8db5;font-size:17px}
+.kuro-wallet-feature>div{flex:1;min-width:0}
+.kuro-wallet-feature b{color:#fff;font-size:10px}
+.kuro-wallet-feature p{margin:4px 0 0;color:#a98d9a;font-size:9px;line-height:1.4}
+.kuro-wallet-feature em{color:#ff9fbe;font-size:8px;font-style:normal}
+.kuro-wallet-note{padding:10px;border:1px solid #6c4a2c;border-radius:10px;background:#25190f}
+@media(max-width:370px){.kuro-wallet-top{min-width:62px;padding:5px 6px}.kuro-wallet-top small{font-size:6px}.kuro-wallet-top b{font-size:11px}.kuro-wallet-hero{padding:18px 13px}}

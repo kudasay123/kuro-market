@@ -52,6 +52,7 @@ function initKuroMenu() {
         <span class="kuro-menu-arrow">›</span>
       </button>
       <button class="kuro-menu-wallet" type="button" onclick="closeMenu();showKuroWallet()"><span>⭐</span><span><small>KURO WALLET</small><b>Мой баланс</b><em>Открыть кошелёк и операции</em></span><strong>—</strong></button>
+      <button class="kuro-menu-referral" type="button" onclick="closeMenu();showKuroReferral()"><span>🎁</span><span><small>INVITE & EARN</small><b>KURO REFERRAL</b><em>Приглашай друзей и получай бонусы</em></span><strong>ОТКРЫТЬ →</strong></button>
       <button class="kuro-menu-15" type="button" onclick="closeMenu();showKuro15()"> <span class="kuro-menu-15-mark">15</span><span><small>ULTIMATE EVOLUTION</small><b>KURO MARKET 15.0</b><em>Новый центр управления маркетом</em></span><strong>ОТКРЫТЬ →</strong></button>
       <button class="kuro-menu-ultra" type="button" onclick="closeMenu();showKuroUltra()">
         <span class="kuro-menu-ultra-mark">♛</span>
@@ -68,6 +69,7 @@ function initKuroMenu() {
       </div>
       <div class="kuro-menu-section" data-menu-section>
         <div class="kuro-menu-label">ПОКУПКИ</div>
+        <button class="kuro-menu-link kuro-menu-link-featured" onclick="closeMenu();showKuroReferral()"><span class="kuro-menu-icon">🎁</span><span><b>KURO REFERRAL</b><small>Приглашения и бонусные баллы</small></span><i>›</i></button>
         <button class="kuro-menu-link" onclick="closeMenu();showFavorites()"><span class="kuro-menu-icon">♡</span><span><b>Избранное</b><small>Сохранённые товары</small></span><i>›</i></button>
         <button class="kuro-menu-link" onclick="closeMenu();showMyOrders()"><span class="kuro-menu-icon">▤</span><span><b>Мои заказы</b><small>История покупок</small></span><i>›</i></button>
         <button class="kuro-menu-link" onclick="closeMenu();showKuroSearches()"><span class="kuro-menu-icon">⌕</span><span><b>KURO SEARCH</b><small>Сохранённые поиски</small></span><i>›</i></button>

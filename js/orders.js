@@ -137,3 +137,89 @@ async function showFavorites() {
         </div>
     `;
 }
+
+async function showSellerOrders() {
+    if (!tg.initData) {
+        tg.showAlert("Откройте приложение через Telegram.");
+        return;
+    }
+
+    document.getElementById("app").innerHTML = `
+        <div class="page orders-page">
+            <header>
+                <div class="logo">KURO<span>.</span>MARKET</div>
+                <button class="profile" onclick="showProfile()">← Назад</button>
+            </header>
+            <div class="page-heading">
+                <span class="page-eyebrow">SELLER WORKSPACE</span>
+                <h2>Мои продажи</h2>
+                <p class="muted">Заказы, оформленные на ваши объявления</p>
+            </div>
+            <div id="sellerOrdersList" class="orders-list">
+                <p class="muted">Загрузка продаж...</p>
+            </div>
+        </div>
+    `;
+
+    try {
+        const result = await apiRequest("/seller-orders");
+        const container = document.getElementById("sellerOrdersList");
+        if (!container) return;
+
+        if (!Array.isArray(result) || !result.length) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <span>◈</span>
+                    <h3>Продаж пока нет</h3>
+                    <p>Новые заказы на ваши объявления появятся здесь.</p>
+                    <button onclick="showMyListings()">Мои объявления</button>
+                </div>
+            `;
+            return;
+        }
+
+        const statuses = {
+            demo: ["Ожидает принятия", "pending"],
+            accepted: ["Принят вами", "success"],
+            rejected: ["Отклонён", "danger"],
+            awaiting_confirmation: ["Ждёт подтверждения покупателя", "pending"],
+            completed: ["Завершён", "success"]
+        };
+
+        container.innerHTML = result.map(order => {
+            const [label, type] = statuses[order.status] || ["Неизвестен", "neutral"];
+            const date = order.created_at ? new Date(order.created_at) : null;
+            const dateLabel = date && !Number.isNaN(date.getTime())
+                ? date.toLocaleString("ru-RU", {
+                    day: "2-digit", month: "2-digit", year: "numeric",
+                    hour: "2-digit", minute: "2-digit"
+                })
+                : "Дата не указана";
+
+            return `
+                <article class="order-card">
+                    <div class="order-top">
+                        <span class="order-number">ЗАКАЗ №${Number(order.id)}</span>
+                        <span class="order-status ${type}">${label}</span>
+                    </div>
+                    <h3>${escapeHTML(order.item || "Товар")}</h3>
+                    <p class="order-date">${escapeHTML(dateLabel)}</p>
+                    <p class="order-date">Покупатель ID: ${Number(order.buyer_id) || "—"}</p>
+                    <p class="order-date">Оплата через KURO MARKET не проводилась.</p>
+                </article>
+            `;
+        }).join("");
+    } catch (error) {
+        const container = document.getElementById("sellerOrdersList");
+        if (container) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <h3>Не удалось загрузить продажи</h3>
+                    <p>${escapeHTML(error.message || "Проверьте соединение и попробуйте снова.")}</p>
+                    <button onclick="showSellerOrders()">Повторить</button>
+                </div>
+            `;
+        }
+    }
+}
+

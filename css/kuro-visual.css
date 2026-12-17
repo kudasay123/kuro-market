@@ -24,3 +24,42 @@ body{background:radial-gradient(ellipse at 50% 0%,#4b0928 0,transparent 42%),lin
 .profile-actions-v2 button,.profile-review-v2,.order-card{border-color:#63203a!important}.profile-actions-v2 button>span{background:#3a1025;color:#ff4c87}.product-view-price,.profile-user-tag{color:#ff4b87}
 #app input,#app textarea,#app select{background:#150b12;border-color:#542039}#app button.primary,.empty-state button,.product-order-button{background:linear-gradient(100deg,#ff075c,#b90048);border-color:#ff4b87}
 @media(max-width:390px){.kuro-hero-copy{max-width:72%}.kuro-hero-orbit{right:0;width:118px;height:118px;font-size:58px}.kuro-hero h1{font-size:39px}.product-art{height:112px}.kuro-quick-actions{gap:7px}.kuro-quick-actions button{font-size:10px}}
+
+/* KURO SELL WORKSPACE */
+.kuro-sell-panel{margin:22px 0 110px;padding:22px 18px;border:1px solid #762044;border-radius:23px;background:linear-gradient(150deg,#24101b,#10090f 78%);box-shadow:0 12px 32px #0007,inset 0 0 28px #ff075c0b}
+.kuro-sell-panel>small{display:inline-block;padding:7px 10px;border:1px solid #7e2045;border-radius:20px;background:#190a12;color:#ff5a91!important;letter-spacing:1px}
+.kuro-sell-panel h2{margin:12px 0 7px;color:#fff2f6;font-size:24px}
+.kuro-sell-panel>p{color:#b99eaa!important;line-height:1.55}
+.kuro-sell-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sell-category-card{display:flex;min-height:90px;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px 8px;border:1px solid #552039;border-radius:17px;background:linear-gradient(145deg,#1d0d17,#10090f);color:#f8eaf0;font-weight:800;text-align:center;cursor:pointer;transition:.18s ease}
+.sell-category-card:first-line{font-size:20px}
+.sell-category-card.is-active{border-color:#ff347b;background:linear-gradient(145deg,#491329,#210c18);box-shadow:0 0 22px #ff075c2b,inset 0 0 20px #ff075c13}
+.kuro-sell-panel label{color:#e5cbd5!important;font-weight:700}
+.kuro-sell-panel input,.kuro-sell-panel select{width:100%;box-sizing:border-box;padding:14px!important;border:1px solid #542039!important;border-radius:13px!important;background:#10090f!important;color:#fff!important}
+.kuro-sell-panel input:focus,.kuro-sell-panel select:focus{border-color:#ff347b!important;box-shadow:0 0 0 3px #ff075c20!important}
+.kuro-sell-panel button[onclick="previewListing()"],.kuro-sell-panel #publishListingBtn,.kuro-sell-panel #saveEditedListingBtn{width:100%;min-height:48px;margin-top:12px;padding:13px;border:1px solid #ff4a87;border-radius:14px;background:linear-gradient(100deg,#ff075c,#a90043);color:#fff;font-weight:850;box-shadow:0 7px 20px #e9005030}
+.kuro-sell-panel button[onclick="previewListing()"]{background:linear-gradient(145deg,#301321,#1a0c14);border-color:#712342;box-shadow:none}
+.kuro-listing-preview{margin-top:20px;padding:16px;border:1px solid #ff347b;border-radius:19px;background:linear-gradient(150deg,#2a101d,#10090f);box-shadow:0 0 25px #ff075c20}
+.kuro-listing-preview>small{color:#ff5b91!important;letter-spacing:1px}
+.kuro-listing-preview h3{margin:13px 0;color:#fff;font-size:19px}
+.kuro-listing-preview strong{display:block;margin:12px 0;color:#ff4c87!important;font-size:25px}
+.kuro-my-listings{display:grid;gap:13px;margin-top:18px}
+.kuro-owned-listing{padding:17px;border:1px solid #69203e;border-radius:19px;background:linear-gradient(145deg,#25101c,#10090f);box-shadow:0 9px 23px #0006}
+.kuro-owned-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kuro-owned-top small{color:#ff5b91;font-size:10px;font-weight:800;letter-spacing:1px}
+.kuro-owned-status{padding:5px 9px;border:1px solid #712442;border-radius:20px;background:#351020;color:#f6c2d4;font-size:10px}
+.kuro-owned-listing h3{margin:12px 0 6px;color:#fff;font-size:17px}
+.kuro-owned-listing p{color:#bdaab3;line-height:1.5}
+.kuro-owned-listing .kuro-owned-price{margin:13px 0;color:#ff4c87;font-size:22px;font-weight:900}
+.kuro-owned-action{width:100%;min-height:43px;margin-top:9px;padding:11px;border-radius:12px;font-weight:800}
+.kuro-owned-action.secondary{border:1px solid #752344;background:linear-gradient(145deg,#321222,#1b0c15);color:#fff}
+.kuro-owned-action.danger{border:1px solid #a52b50;background:#481225;color:#ffdce7}
+.orders-page .page-heading{padding:18px;border:1px solid #67203d;border-radius:19px;background:linear-gradient(145deg,#24101b,#10090f)}
+.orders-list{display:grid;gap:12px;margin-top:16px}
+.order-card{padding:17px;border:1px solid #67203d;border-radius:18px;background:linear-gradient(145deg,#24101b,#10090f)}
+.order-number{color:#ff5b91;font-weight:850;letter-spacing:.8px}
+.order-status{border-radius:20px}
+.order-card h3{color:#fff}
+.order-date{color:#b99eaa}
+.favorites-page .product{border:1px solid #762044;border-radius:19px;background:linear-gradient(155deg,#210e19,#0d080d)}
+@media(max-width:390px){.kuro-sell-panel{padding:18px 14px}.sell-category-card{min-height:82px}.kuro-owned-listing{padding:14px}}

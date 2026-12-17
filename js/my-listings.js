@@ -12,8 +12,7 @@ function selectSellCategory(value){
  document.getElementById("sellCategory").value=value;
  document.querySelectorAll(".sell-category-card").forEach(card=>{
   const active=card.dataset.category===value;
-  card.style.background=active?"#35151e":"#101010";
-  card.style.borderColor=active?"#c94a60":"#393939";
+  card.classList.toggle("is-active",active);
  });
  renderSellFields(value);
 }
@@ -92,23 +91,23 @@ function showCreateListing(){
    <button class="profile" onclick="showProfile()">← Назад</button>
   </header>
 
-  <section style="margin-top:22px;background:#171717;border:1px solid #3a2028;border-radius:18px;padding:20px">
+  <section class="kuro-sell-panel">
    <small style="color:#c94a60;font-weight:bold">KURO MARKET / SELL</small>
    <h2 style="margin-top:8px">＋ Продать товар</h2>
    <p style="color:#888;font-size:13px">Заполните информацию для публикации объявления.</p>
 
    <label style="display:block;margin:18px 0 10px;color:#aaa;font-size:13px">Выберите категорию</label>
    <input type="hidden" id="sellCategory" value="stars">
-   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-    <div class="sell-category-card" data-category="stars" onclick="selectSellCategory('stars')" style="padding:18px 8px;text-align:center;background:#35151e;border:1px solid #c94a60;border-radius:12px;color:white;font-weight:bold;cursor:pointer">⭐<br>Telegram Stars</div>
-    <div class="sell-category-card" data-category="nft" onclick="selectSellCategory('nft')" style="padding:18px 8px;text-align:center;background:#101010;border:1px solid #393939;border-radius:12px;color:white;font-weight:bold;cursor:pointer">💎<br>NFT</div>
-    <div class="sell-category-card" data-category="usernames" onclick="selectSellCategory('usernames')" style="padding:18px 8px;text-align:center;background:#101010;border:1px solid #393939;border-radius:12px;color:white;font-weight:bold;cursor:pointer">＠<br>Юзернеймы</div>
-    <div class="sell-category-card" data-category="numbers" onclick="selectSellCategory('numbers')" style="padding:18px 8px;text-align:center;background:#101010;border:1px solid #393939;border-radius:12px;color:white;font-weight:bold;cursor:pointer">📱<br>Номера</div>
+   <div class="kuro-sell-categories">
+    <div class="sell-category-card is-active" data-category="stars" onclick="selectSellCategory('stars')">⭐<br>Telegram Stars</div>
+    <div class="sell-category-card" data-category="nft" onclick="selectSellCategory('nft')">💎<br>NFT</div>
+    <div class="sell-category-card" data-category="usernames" onclick="selectSellCategory('usernames')">＠<br>Юзернеймы</div>
+    <div class="sell-category-card" data-category="numbers" onclick="selectSellCategory('numbers')">📱<br>Номера</div>
    </div>
 
    <div id="sellFields"></div>
 
-   <div id="sellPreview" style="display:none;margin-top:20px;padding:15px;background:#101010;border:1px solid #49303a;border-radius:12px"></div>
+   <div id="sellPreview" class="kuro-listing-preview" style="display:none"></div>
 
    <button onclick="previewListing()" style="width:100%;margin-top:20px;padding:14px;background:#292929;color:white;border:1px solid #444;border-radius:10px;font-weight:bold">Предпросмотр</button>
    <button id="publishListingBtn" onclick="publishListing()" style="width:100%;margin-top:10px;padding:14px;background:#8f1f32;color:white;border:0;border-radius:10px;font-weight:bold">Опубликовать объявление</button>
@@ -131,7 +130,7 @@ function editMyListing(id){
    <div class="logo">KURO<span>.</span>MARKET</div>
    <button class="profile" onclick="showMyListings()">← Назад</button>
   </header>
-  <section style="margin-top:22px;background:#171717;border:1px solid #3a2028;border-radius:18px;padding:20px">
+  <section class="kuro-sell-panel">
    <small style="color:#c94a60;font-weight:bold">KURO MARKET / EDIT</small>
    <h2 style="margin-top:8px">✎ Редактирование объявления</h2>
    <p style="color:#aaa;font-size:13px">${escapeHTML(getSellCategoryLabel(item.category))}</p>
@@ -337,7 +336,7 @@ async function showMyListings(){
    <button class="profile" onclick="showProfile()">← Назад</button>
   </header>
   <h2>▣ Мои объявления</h2>
-  <div id="myListingsList" style="margin-top:20px;color:#aaa">Загрузка объявлений...</div>
+  <div id="myListingsList" class="kuro-my-listings">Загрузка объявлений...</div>
  `;
 
  try{
@@ -352,24 +351,24 @@ async function showMyListings(){
   }
 
   container.innerHTML=result.map(item=>`
-   <section style="background:#171717;border:1px solid #3a2028;border-radius:15px;padding:17px;margin-bottom:12px">
-    <small style="color:#c94a60">ЛОТ #${Number(item.id)}</small>
+   <section class="kuro-owned-listing">
+    <div class="kuro-owned-top"><small>ЛОТ #${Number(item.id)}</small><span class="kuro-owned-status">${escapeHTML(item.status)}</span></div>
     <h3 style="color:#fff">${escapeHTML(item.title)}</h3>
     <p style="color:#aaa">${escapeHTML(item.category)}</p>
     <p style="color:#ddd">${escapeHTML(item.description)}</p>
-    <p style="color:#e34b60;font-weight:bold">${escapeHTML(item.price)}</p>
+    <p class="kuro-owned-price">${escapeHTML(item.price)}</p>
     <small style="color:#aaa">Статус: ${escapeHTML(item.status)}</small>
     ${["active","hidden"].includes(item.status) ? `
     <button onclick="toggleListingVisibility(${Number(item.id)}, '${item.status === "active" ? "hidden" : "active"}')"
-     style="display:block;width:100%;margin-top:14px;padding:12px;background:#303030;color:white;border:1px solid #555;border-radius:9px;font-weight:bold">
+     class="kuro-owned-action secondary">
      ${item.status === "active" ? "Скрыть объявление" : "Опубликовать"}
     </button>` : ""}
     <button onclick="editMyListing(${Number(item.id)})"
-     style="display:block;width:100%;margin-top:14px;padding:12px;background:#49303a;color:white;border:1px solid #805060;border-radius:9px;font-weight:bold">
+     class="kuro-owned-action secondary">
      Редактировать
     </button>
     <button onclick="deleteMyListing(${Number(item.id)})"
-     style="display:block;width:100%;margin-top:8px;padding:12px;background:#8b2638;color:white;border:0;border-radius:9px;font-weight:bold">
+     class="kuro-owned-action danger">
      Удалить объявление
     </button>
    </section>

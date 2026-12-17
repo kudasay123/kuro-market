@@ -94,8 +94,11 @@ function renderProducts() {
     }
 
     container.innerHTML = filtered.map(item => `
-        <article class="product">
-            <small class="muted">ЛОТ #${item.id}</small>
+        <article class="product kuro-product">
+            <div class="product-art product-art-${escapeHTML(item.category || "default")}">
+                <span>${item.category === "stars" ? "✦" : item.category === "nft" ? "◇" : item.category === "numbers" ? "▣" : item.category === "usernames" ? "＠" : "♛"}</span>
+                <small>ЛОТ #${Number(item.id)}</small>
+            </div>
             <h3>${escapeHTML(item.title)}</h3>
 
             <div style="color:#f0bd55;font-size:13px;margin:6px 0">
@@ -114,11 +117,10 @@ function renderProducts() {
 
             <div class="price">${escapeHTML(item.price)}</div>
 
-            <button onclick="toggleFavorite(${item.id})" style="margin-bottom:8px;background:#292929">
-                ${favorites.includes(Number(item.id)) ? "❤️ В избранном" : "♡ В избранное"}
-            </button>
-
-            <button onclick="showProduct(${item.id})">Подробнее</button>
+            <div class="product-card-actions">
+                <button class="product-favorite" onclick="toggleFavorite(${item.id})">${favorites.includes(Number(item.id)) ? "♥" : "♡"}</button>
+                <button class="product-open" onclick="showProduct(${item.id})">Подробнее <span>→</span></button>
+            </div>
         </article>
     `).join("");
 }

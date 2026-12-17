@@ -550,26 +550,7 @@ body.kuro-ultra-no-motion *,body.kuro-ultra-no-motion *::before,body.kuro-ultra-
 .kuro-points-card h3{color:#fff0f2}.kuro-points-card strong{color:#ff536c}.kuro-points-card button{border-color:#ff526d;background:linear-gradient(100deg,#f20d32,#7d071c);box-shadow:0 0 16px #ff173f30;}
 
 
-/* KURO INTERFACE READABILITY + MENU BANNER FRAME */
-#app { font-size: 16px; }
-#app :is(p, label, input, textarea, select) { font-size: max(14px, 1em); }
-#app :is(small, .muted, .page-eyebrow, .section-heading small) { font-size: max(11px, 1em); }
-#app button { font-size: max(13px, 1em); }
-#sideMenu .kuro-menu-account-copy b { font-size: 14px; }
-#sideMenu .kuro-menu-account-copy small { font-size: 11px; }
-#sideMenu .kuro-menu-label { font-size: 10px; }
-#sideMenu .kuro-menu-link b { font-size: 13px; }
-#sideMenu .kuro-menu-link small { font-size: 10px; }
-#sideMenu .kuro-menu-wallet b,
-#sideMenu .kuro-menu-referral b,
-#sideMenu .kuro-menu-points b,
-#sideMenu .kuro-menu-15 b,
-#sideMenu .kuro-menu-ultra b { font-size: 13px; }
-#sideMenu .kuro-menu-wallet em,
-#sideMenu .kuro-menu-referral em,
-#sideMenu .kuro-menu-points em,
-#sideMenu .kuro-menu-15 em,
-#sideMenu .kuro-menu-ultra em { font-size: 10px; }
+/* KURO MENU BANNER FRAME — preserve banner styling without global text scaling */
 .kuro-menu-banner {
   width:100%; aspect-ratio:2.25 / 1; max-height:145px; margin:0 0 13px;
   overflow:hidden; border:1px solid #a52a54; border-radius:16px;
@@ -577,7 +558,6 @@ body.kuro-ultra-no-motion *,body.kuro-ultra-no-motion *::before,body.kuro-ultra-
 }
 .kuro-menu-banner img { display:block; width:100%; height:100%; object-fit:cover; object-position:center 48%; }
 @media(max-width:390px) {
-  #app { font-size:15.5px; }
   .kuro-menu-banner { aspect-ratio:2.15 / 1; max-height:132px; }
 }
 

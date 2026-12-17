@@ -83,7 +83,7 @@ function initKuroMenu() {
         <button class="kuro-menu-link" onclick="closeMenu();showKuroActivity()"><span class="kuro-menu-icon">◷</span><span><b>KURO ACTIVITY</b><small>История действий и сделок</small></span><i>›</i></button>
         <button class="kuro-menu-link" onclick="closeMenu();showKuroTrust()"><span class="kuro-menu-icon">★</span><span><b>KURO TRUST</b><small>Рейтинг и отзывы</small></span><i>›</i></button>
       </div>
-      <div class="kuro-menu-footer"><span>KURO MARKET</span><b>MEGA UPDATE 10.0</b><small>ЦИФРОВОЙ МАРКЕТПЛЕЙС</small></div>
+      <div class="kuro-menu-footer"><span>KURO MARKET</span><b>ULTIMATE EVOLUTION 15.0</b><small>ЦИФРОВОЙ МАРКЕТПЛЕЙС</small></div>
     `;
     document.querySelector(".menu-trigger")?.setAttribute("aria-label", "Открыть меню");
     document.querySelector(".menu-trigger")?.setAttribute("aria-controls", "sideMenu");

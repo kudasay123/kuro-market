@@ -25,6 +25,7 @@ async function showKuroHub() {
                 <div class="kuro-hub-section-title"><small>YOUR SPACE</small><h2>Быстрый доступ</h2></div>
                 <div class="kuro-hub-actions">
                     <button onclick="showProfile()"><b>♙</b><span>Профиль и отзывы</span><i>→</i></button>
+                    <button onclick="showKuroTrust()"><b>★</b><span>KURO TRUST</span><i>→</i></button>
                     <button onclick="showSellerDashboard()"><b>♛</b><span>Кабинет продавца</span><i>→</i></button>
                     <button onclick="showMyOrders()"><b>▤</b><span>Мои заказы</span><i>→</i></button>
                     <button onclick="showSellerOrders()"><b>↗</b><span>Мои продажи</span><i>→</i></button>

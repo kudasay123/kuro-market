@@ -43,3 +43,16 @@
   box-shadow: none !important;
   background: transparent !important;
 }
+
+
+/* KURO MARKET 20.0 — Buyer Order Tracker additions */
+.kuro-buyer-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 4px;color:#c99aaa;font-size:9px;font-weight:900;letter-spacing:1px}
+.kuro-buyer-toolbar button{padding:7px 10px;border:1px solid #63243f;border-radius:10px;background:#1b0c15;color:#f2c4d5;font-size:10px;font-weight:800}
+.kuro-buyer-details-toggle{width:100%;margin-top:11px;padding:9px 10px;border:1px solid #5b263e;border-radius:10px;background:#180b13;color:#f1a9c2;font-size:10px;font-weight:800;text-align:left}
+.kuro-buyer-details{display:grid;gap:8px;margin-top:9px;padding:11px;border:1px solid #4b2035;border-radius:11px;background:#120910}
+.kuro-buyer-details[hidden]{display:none}
+.kuro-buyer-details>div{display:flex;justify-content:space-between;gap:10px;color:#ad91a0;font-size:9px}
+.kuro-buyer-details>div b{max-width:58%;color:#f5dce6;text-align:right;overflow-wrap:anywhere}
+.kuro-buyer-details>p{margin:3px 0 0;color:#e2bdcc;font-size:10px;line-height:1.5}
+.kuro-buyer-details>small{color:#9d8491;font-size:8px;line-height:1.5}
+.kuro-buyer-details>button{min-height:37px;padding:8px;border:1px solid #8d294e;border-radius:9px;background:#431326;color:#fff;font-size:9px;font-weight:800}

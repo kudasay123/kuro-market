@@ -450,3 +450,47 @@ body.kuro-ultra-no-motion *,body.kuro-ultra-no-motion *::before,body.kuro-ultra-
 .kuro-ultra-tools-grid button b{color:#fff;font-size:10px;overflow-wrap:anywhere}
 .kuro-ultra-tools-grid button small{color:#a98d9a;font-size:8px;line-height:1.4}
 @media(max-width:360px){#sideMenu.side-menu{width:90vw;padding-left:12px;padding-right:12px}.kuro-ultra-command-actions button{font-size:7px;padding:8px 3px}.kuro-ultra-tools-grid{gap:6px}.kuro-ultra-tools-grid button{padding:10px}}
+
+
+/* KURO MARKET 16.0 — visual experience refresh */
+.kuro-hero{position:relative;isolation:isolate;overflow:hidden}
+.kuro-hero:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,#080509 0%,#08050935 68%,transparent),radial-gradient(circle at 88% 22%,#ff176b33,transparent 36%)}
+.kuro-hero-copy{z-index:2}
+.kuro-hero .welcome-label{font-size:8px;font-weight:900;letter-spacing:1.2px}
+.kuro-hero .welcome-button{position:relative;z-index:3;box-shadow:0 8px 22px #ed075444;transition:transform .2s,filter .2s}
+.kuro-hero .welcome-button:active{transform:scale(.97);filter:brightness(1.15)}
+.kuro-launch-banner{position:relative;display:flex;align-items:center;gap:13px;overflow:hidden;margin:13px 0 16px;padding:14px 13px;border:1px solid #8f2850;border-radius:19px;background:radial-gradient(ellipse at 0 50%,#7c174055,transparent 55%),linear-gradient(115deg,#29101d,#10090f 75%);box-shadow:0 9px 26px #0006}
+.kuro-launch-banner:after{content:"";position:absolute;width:145px;height:145px;right:-54px;top:-76px;border:1px solid #ff4c8730;border-radius:50%;box-shadow:0 0 0 15px #ff4c8708,0 0 0 31px #ff4c8706}
+.kuro-launch-art{position:relative;display:grid;place-items:center;flex:0 0 64px;height:64px;border:1px solid #ff5a91;border-radius:17px;background:linear-gradient(145deg,#ff176b,#6f1238 72%);box-shadow:0 0 22px #ff075c40;transform:rotate(-5deg)}
+.kuro-launch-art span{color:#fff;font-size:9px;font-weight:1000;letter-spacing:1px}
+.kuro-launch-art b{position:absolute;right:7px;top:4px;color:#ffd4e2;font-size:13px}
+.kuro-launch-art i{position:absolute;bottom:4px;right:7px;color:#ffd4e2;font-size:9px;font-style:normal;font-weight:900}
+.kuro-launch-copy{position:relative;z-index:1;display:grid;gap:5px;min-width:0;flex:1}
+.kuro-launch-copy small{color:#ff6b9d;font-size:8px;font-weight:950;letter-spacing:1.5px}
+.kuro-launch-copy strong{color:#fff;font-size:11px;letter-spacing:.25px}
+.kuro-launch-copy p{margin:0;color:#b99eaa;font-size:9px;line-height:1.45}
+.kuro-launch-tag{position:relative;z-index:1;align-self:flex-start;padding:5px 7px;border:1px solid #8b2c50;border-radius:8px;background:#250d19;color:#ff8db5;font-size:8px;font-weight:950}
+.kuro-quick-actions{gap:9px}
+.kuro-quick-actions button{position:relative;overflow:hidden;min-height:76px;border:1px solid #5d2039;border-radius:16px;background:linear-gradient(145deg,#28101d,#120a10);box-shadow:0 7px 18px #0004;transition:transform .18s,border-color .18s,background .18s}
+.kuro-quick-actions button:active{transform:scale(.97);border-color:#ff4b87;background:linear-gradient(145deg,#401328,#180b13)}
+.kuro-quick-actions button span{filter:drop-shadow(0 0 7px #ff347b66)}
+.section-heading{margin-top:23px}
+.section-heading>div>small{color:#ff6399;letter-spacing:1.8px}
+.search-wrap{border:1px solid #63213d;border-radius:15px;background:linear-gradient(110deg,#1d0c16,#10090f);box-shadow:inset 0 1px #ffffff08}
+.search-wrap:focus-within{border-color:#ff347b;box-shadow:0 0 0 3px #ff075c1c}
+.category{border:1px solid #542039;border-radius:16px;background:linear-gradient(145deg,#21101a,#10090f);transition:transform .18s,border-color .18s}
+.category:active{transform:scale(.97);border-color:#ff347b}
+.category.active{border-color:#ff347b;box-shadow:0 0 18px #ff075c20}
+.product{border:1px solid #572039;border-radius:18px;overflow:hidden;background:linear-gradient(155deg,#21101a,#0d080d);box-shadow:0 9px 22px #0005}
+.product button,.product .product-action{border-radius:11px}
+#sideMenu.side-menu{background:radial-gradient(ellipse at 0 0,#481128 0,transparent 35%),linear-gradient(165deg,#120a10,#080509 72%);border-right:1px solid #61203b;box-shadow:18px 0 55px #000b}
+.kuro-menu-head .logo small{margin-left:5px;padding:4px 6px;border:1px solid #70203e;border-radius:7px;color:#ff8db5;font-size:8px;vertical-align:middle}
+.kuro-menu-account{box-shadow:0 8px 22px #0005}
+.kuro-menu-wallet,.kuro-menu-15,.kuro-menu-ultra{box-shadow:0 8px 22px #0005;transition:transform .18s,border-color .18s}
+.kuro-menu-wallet:active,.kuro-menu-15:active,.kuro-menu-ultra:active{transform:scale(.985);border-color:#ff5b91}
+.kuro-menu-link{transition:background .18s,border-color .18s,transform .18s}
+.kuro-menu-link:active{transform:translateX(2px)}
+.kuro-menu-search{position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.kuro-menu-footer{padding-bottom:12px}
+@media(max-width:390px){.kuro-launch-banner{gap:10px;padding:12px 10px}.kuro-launch-art{flex-basis:54px;height:54px}.kuro-launch-copy strong{font-size:10px}.kuro-launch-copy p{font-size:8px}.kuro-launch-tag{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.kuro-quick-actions button,.category,.kuro-menu-link,.kuro-menu-wallet,.kuro-menu-15,.kuro-menu-ultra{transition:none}}

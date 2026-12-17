@@ -263,3 +263,9 @@ button:disabled { opacity: .55; }
     color: var(--accent-light) !important;
     font-weight: 800;
 }
+
+
+/* KURO 3.0 component polish */
+.product { position:relative;overflow:hidden; }
+.product:before { content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(237,102,130,.22),transparent);pointer-events:none; }
+.product button { min-height:40px; }

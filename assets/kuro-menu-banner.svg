@@ -31,8 +31,7 @@
  <text x="78" y="390" fill="#f12a4d" font-size="78" font-weight="900">цифровых товаров.</text>
  <text x="82" y="458" fill="#c5b4ba" font-size="34">Покупай, продавай и находи редкое</text>
  <text x="82" y="502" fill="#c5b4ba" font-size="34">в одном месте.</text>
- <rect x="78" y="555" width="500" height="86" rx="43" fill="url(#red)" stroke="#ff526e" stroke-width="3" filter="url(#glow)"/>
- <text x="118" y="612" fill="#fff" font-size="38" font-weight="700">＋ Разместить объявление</text>
+
 </g>
 <g transform="translate(760 0) rotate(-7 400 350)" font-family="Arial Black,Arial,sans-serif" font-weight="900" text-anchor="middle">
  <text x="430" y="350" font-size="170" fill="url(#logo)" stroke="#13070b" stroke-width="8" paint-order="stroke">KURO</text>

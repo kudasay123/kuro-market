@@ -40,6 +40,13 @@ function showProduct(id) {
                 <div class="product-price-panel">
                     <span class="section-caption">СТОИМОСТЬ</span>
                     <div class="product-view-price">${escapeHTML(item.price)}</div>
+                    ${item.details?.pricing ? `
+                        <p style="color:#aaa;font-size:13px;margin-top:8px">
+                            Справочно: ${item.details.pricing.uah==null?"—":escapeHTML(String(item.details.pricing.uah)+" ₴")}
+                            · ${item.details.pricing.ton==null?"—":escapeHTML(String(item.details.pricing.ton)+" TON")}
+                        </p>
+                        <small style="color:#888">UAH и TON указаны для сравнения и не являются способами оплаты.</small>
+                    ` : ""}
                 </div>
 
                 <button class="product-order-button" onclick="createOrder(${Number(item.id)})">

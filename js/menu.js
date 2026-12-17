@@ -46,12 +46,17 @@ function initKuroMenu() {
             <button class="kuro-menu-link" type="button" onclick="closeMenu();showSellerOrders()"><span class="kuro-menu-icon">↗</span><span><b>Мои продажи</b><small>Заказы покупателей</small></span><i>›</i></button>
         </div>
 
+        <div class="kuro-menu-section">
+            <div class="kuro-menu-label">KURO EXPERIENCE</div>
+            <button class="kuro-menu-link kuro-menu-link-featured" type="button" onclick="closeMenu();showKuroHub()"><span class="kuro-menu-icon">✦</span><span><b>KURO HUB</b><small>Обзор аккаунта и достижения</small></span><i>›</i></button>
+        </div>
+
         <div class="kuro-menu-section kuro-menu-section-last">
             <div class="kuro-menu-label">АККАУНТ</div>
             <button class="kuro-menu-link" type="button" onclick="closeMenu();showProfile()"><span class="kuro-menu-icon">♙</span><span><b>Профиль и рейтинг</b><small>Отзывы и статистика</small></span><i>›</i></button>
         </div>
 
-        <div class="kuro-menu-footer"><span>KURO MARKET</span><b>3.0</b><small>ЦИФРОВОЙ МАРКЕТПЛЕЙС</small></div>
+        <div class="kuro-menu-footer"><span>KURO MARKET</span><b>5.0</b><small>ЦИФРОВОЙ МАРКЕТПЛЕЙС</small></div>
     `;
 
     document.querySelector(".menu-trigger")?.setAttribute("aria-label", "Открыть меню");

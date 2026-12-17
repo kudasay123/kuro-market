@@ -1,3 +1,48 @@
+
+function generateListingArtwork(item, large=false) {
+    const category = item.category || "default";
+    const themes = {
+        stars: { accent:"#f4c45e", soft:"#7b4b16", icon:"✦", label:"TELEGRAM STARS", detail:(item.details?.stars_amount || "STARS") + " PCS" },
+        nft: { accent:"#b58cff", soft:"#492a7a", icon:"◇", label:"DIGITAL COLLECTIBLE", detail:item.details?.collection || "NFT COLLECTION" },
+        usernames: { accent:"#ff7896", soft:"#762b45", icon:"＠", label:"TELEGRAM USERNAME", detail:item.details?.username || "UNIQUE NAME" },
+        numbers: { accent:"#72d8ce", soft:"#205b59", icon:"▣", label:"DIGITAL NUMBER", detail:item.details?.number || "NUMBER" }
+    };
+    const theme = themes[category] || { accent:"#d88aa0", soft:"#592b3b", icon:"♛", label:"KURO MARKET", detail:"PREMIUM LOT" };
+    const title = escapeHTML(item.title || "KURO MARKET");
+    const detail = escapeHTML(String(theme.detail).slice(0, 38));
+    const lot = Number(item.id) > 0 ? "LOT #" + Number(item.id) : "NEW LISTING";
+    return `
+      <svg class="kuro-generated-art" viewBox="0 0 640 280" role="img" aria-label="${title}" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="kuro-bg-${category}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#24121f"/>
+            <stop offset="1" stop-color="#09090d"/>
+          </linearGradient>
+          <radialGradient id="kuro-glow-${category}">
+            <stop offset="0" stop-color="${theme.accent}" stop-opacity=".34"/>
+            <stop offset="1" stop-color="${theme.accent}" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="640" height="280" rx="20" fill="url(#kuro-bg-${category})"/>
+        <circle cx="500" cy="125" r="190" fill="url(#kuro-glow-${category})"/>
+        <path d="M0 225 L640 40" stroke="${theme.accent}" stroke-opacity=".13" stroke-width="2"/>
+        <path d="M0 255 L640 70" stroke="${theme.accent}" stroke-opacity=".08" stroke-width="1"/>
+        <circle cx="510" cy="140" r="91" fill="${theme.soft}" fill-opacity=".34" stroke="${theme.accent}" stroke-opacity=".55" stroke-width="2"/>
+        <circle cx="510" cy="140" r="72" fill="none" stroke="${theme.accent}" stroke-opacity=".24" stroke-dasharray="3 9"/>
+        <text x="510" y="166" text-anchor="middle" font-size="88" font-family="Arial,sans-serif" fill="${theme.accent}">${theme.icon}</text>
+        <text x="38" y="53" font-size="15" letter-spacing="4" font-family="Arial,sans-serif" fill="${theme.accent}">KURO MARKET</text>
+        <text x="38" y="105" font-size="13" letter-spacing="3" font-family="Arial,sans-serif" fill="#a99ba8">${theme.label}</text>
+        <text x="38" y="157" font-size="29" font-weight="700" font-family="Arial,sans-serif" fill="#ffffff">${detail}</text>
+        <text x="38" y="225" font-size="13" letter-spacing="3" font-family="Arial,sans-serif" fill="#b7a9b4">${lot}</text>
+        <path d="M38 242 H190" stroke="${theme.accent}" stroke-width="3" stroke-linecap="round"/>
+        <text x="602" y="254" text-anchor="end" font-size="12" letter-spacing="3" font-family="Arial,sans-serif" fill="#b7a9b4">DIGITAL GOODS</text>
+      </svg>`;
+}
+
+function getListingArtworkHTML(item, large=false) {
+    return `<div class="product-art product-art-${escapeHTML(item.category || "default")}${large ? " product-art-large" : ""}">${generateListingArtwork(item, large)}</div>`;
+}
+
 function setCategory(category, element) {
     selectedCategory = category;
 
@@ -95,10 +140,7 @@ function renderProducts() {
 
     container.innerHTML = filtered.map(item => `
         <article class="product kuro-product">
-            <div class="product-art product-art-${escapeHTML(item.category || "default")}">
-                <span>${item.category === "stars" ? "✦" : item.category === "nft" ? "◇" : item.category === "numbers" ? "▣" : item.category === "usernames" ? "＠" : "♛"}</span>
-                <small>ЛОТ #${Number(item.id)}</small>
-            </div>
+            ${getListingArtworkHTML(item)}
             <h3>${escapeHTML(item.title)}</h3>
 
             <div style="color:#f0bd55;font-size:13px;margin:6px 0">

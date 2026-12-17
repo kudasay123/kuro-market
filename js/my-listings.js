@@ -182,8 +182,8 @@ function collectListingData(){
  const priceUah=uahRaw===""?null:Number(uahRaw);
  const priceTon=tonRaw===""?null:Number(tonRaw);
 
- if(!/^\\d+$/.test(starsRaw)||!Number.isSafeInteger(priceStars)||priceStars<1||priceStars>1000000000){
-  tg.showAlert("Укажите целую цену в Stars (от 1 до 1 000 000 000).");
+ if(!/^\d+$/.test(starsRaw)||!Number.isSafeInteger(priceStars)||priceStars<1||priceStars>1000000000){
+  tg.showAlert("Укажите целую цену в Stars от 1 до 1 000 000 000.");
   return null;
  }
  if((priceUah!==null&&(!Number.isFinite(priceUah)||priceUah<0))||

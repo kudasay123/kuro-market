@@ -49,11 +49,12 @@ function showProduct(id) {
                     ` : ""}
                 </div>
 
-                <button class="product-order-button" onclick="createOrder(${Number(item.id)})">
+                <button id="productOrderButton" class="product-order-button" onclick="createOrder(${Number(item.id)})">
                     Оформить заказ <span>→</span>
                 </button>
+                <div id="orderFeedback" aria-live="polite"></div>
 
-                <p class="product-safe-note">Перед оформлением заказа уточните условия сделки у продавца.</p>
+                <p class="product-safe-note">Создание заказа не означает оплату. Условия сделки согласуются с продавцом.</p>
             </section>
 
             <p class="product-footer">KURO MARKET <span>•</span> PREMIUM MARKETPLACE</p>
@@ -67,6 +68,17 @@ async function createOrder(id) {
         return;
     }
 
+    const button = document.getElementById("productOrderButton");
+    const feedback = document.getElementById("orderFeedback");
+
+    if (button?.disabled) return;
+
+    if (button) {
+        button.disabled = true;
+        button.dataset.originalText = button.textContent;
+        button.textContent = "Создаём заказ...";
+    }
+
     try {
         const result = await apiRequest("/orders", {
             method: "POST",
@@ -76,8 +88,32 @@ async function createOrder(id) {
             })
         });
 
-        tg.showAlert("Заказ №" + result.order_id + " создан! Статус: ожидает подтверждения продавца.");
+        if (button) {
+            button.textContent = "Заказ №" + result.order_id + " создан";
+        }
+
+        if (feedback) {
+            feedback.innerHTML = `
+                <div class="order-created-notice" role="status" style="margin-top:14px;padding:14px;border:1px solid rgba(120,190,150,.35);border-radius:12px">
+                    <strong>✓ Заказ №${Number(result.order_id)} создан</strong>
+                    <p style="margin:7px 0">${result.seller_notified
+                        ? "Продавец получил уведомление. Ожидайте ответа."
+                        : "Заказ сохранён, но уведомление продавцу не доставлено. Попробуйте позже связаться с ним через доступные контакты."
+                    }</p>
+                    <p style="font-size:12px;opacity:.75;margin:0">Оплата не производилась.</p>
+                    <button type="button" onclick="showMyOrders()" style="margin-top:12px">Перейти к моим заказам →</button>
+                </div>
+            `;
+        }
     } catch (error) {
-        tg.showAlert(error.message || "Ошибка соединения с сервером.");
+        if (button) {
+            button.disabled = false;
+            button.textContent = button.dataset.originalText || "Оформить заказ →";
+        }
+        if (feedback) {
+            feedback.textContent = error.message || "Не удалось создать заказ.";
+        } else {
+            tg.showAlert(error.message || "Ошибка соединения с сервером.");
+        }
     }
 }

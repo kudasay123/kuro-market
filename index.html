@@ -38,6 +38,7 @@
   <button onclick="showSellerDashboard()"><span>♛</span>Кабинет продавца</button>
   <button onclick="showKuroHub()"><span>✦</span>KURO HUB</button>
   <button onclick="showKuroActivity()"><span>◷</span>KURO ACTIVITY</button>
+  <button onclick="showKuroSearches()"><span>⌕</span>KURO SEARCH</button>
 </div>
 
 <div class="section-heading">
@@ -63,6 +64,8 @@
   <button type="button" class="is-active" data-feed="all" onclick="setCatalogFeed('all')">✨ Все</button>
   <button type="button" data-feed="favorites" onclick="setCatalogFeed('favorites')">♡ Избранное</button>
   <button type="button" data-feed="recent" onclick="setCatalogFeed('recent')">◷ Недавно смотрели</button>
+  <button type="button" onclick="toggleKuroSaveSearch()">＋ Сохранить поиск</button>
+  <button type="button" onclick="showKuroSearches()">Мои поиски</button>
   <button type="button" class="kuro-clear-filters" onclick="clearCatalogFilters()">Сбросить</button>
 </div>
 <div class="section-heading">
@@ -92,6 +95,7 @@
   <div><small>KURO DISCOVER</small><h2 id="catalogFeedTitle">Свежие объявления</h2></div>
 </div>
 
+<div id="kuroSaveSearchPanel" class="kuro-save-search-panel" hidden><input id="kuroSearchName" maxlength="40" placeholder="Название поиска, например: Stars до 500"><button type="button" onclick="saveCurrentKuroSearch()">Сохранить</button></div>
 <div id="products" class="products">
   <p class="muted">Загрузка каталога...</p>
 </div>
@@ -131,7 +135,8 @@
 <script src="js/core/router.js"></script>
 <script src="js/api.js"></script>
 <script src="js/app.js"></script>
-<script src="js/catalog.js?v=20261217-discover4"></script>
+<script src="js/catalog.js?v=20261217-search7"></script>
+<script src="js/kuro-searches.js?v=20261217-search7"></script>
 <script src="js/listings.js?v=20261217-discover4"></script>
 <script src="js/profile.js"></script>
 <script src="js/my-listings.js?v=20261217-art1"></script>

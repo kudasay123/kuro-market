@@ -39,7 +39,7 @@ async function showKuroUltraSection(section){
   const fav=typeof favorites!=="undefined"&&Array.isArray(favorites)?favorites:[];
   const recent=typeof getRecentListingIds==="function"?getRecentListingIds():[];
   const favItems=(typeof listings!=="undefined"?listings:[]).filter(x=>fav.includes(Number(x.id)));
-  const recentItems=(window.listings||[]).filter(x=>recent.includes(Number(x.id)));
+  const recentItems=(typeof listings!=="undefined"?listings:[]).filter(x=>recent.includes(Number(x.id)));
   const render=(items)=>items.length?items.map(x=>`<button class="kuro-ultra-listing" onclick="showProduct(${Number(x.id)})"><span>${escapeHTML(x.title||"Объявление")}</span><b>${escapeHTML(x.price||"Цена не указана")} →</b></button>`).join(""):'<p class="kuro-ultra-muted">Пока здесь пусто.</p>';
   root.innerHTML=`<section class="kuro-ultra-panel"><small>YOUR COLLECTIONS</small><h2>Мои подборки</h2><h3>Избранное · ${fav.length}</h3>${render(favItems)}<h3>Недавно просмотренные · ${recent.length}</h3>${render(recentItems)}<p class="kuro-ultra-muted">Список строится из объявлений, доступных в текущем каталоге.</p></section>`;return;
  }

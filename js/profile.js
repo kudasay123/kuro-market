@@ -52,6 +52,7 @@ async function showProfile() {
                 <div class="profile-actions-v2">
                     <button onclick="showMyListings()"><span>▣</span><div><b>Мои объявления</b><small>Управление товарами</small></div><i>→</i></button>
                     <button onclick="showMyOrders()"><span>▤</span><div><b>Мои заказы</b><small>История заказов</small></div><i>→</i></button>
+                    <button onclick="showSellerOrders()"><span>↗</span><div><b>Мои продажи</b><small>Заказы покупателей</small></div><i>→</i></button>
                     <button onclick="showFavorites()"><span>♡</span><div><b>Избранное</b><small>Сохранённые товары</small></div><i>→</i></button>
                     <button onclick="showCreateListing()"><span>＋</span><div><b>Новое объявление</b><small>Выставить товар</small></div><i>→</i></button>
                 </div>

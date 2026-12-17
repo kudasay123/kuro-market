@@ -11,9 +11,14 @@ function showKuroUltra(){
  app.innerHTML=`
  <main class="page kuro-ultra-page">
   <header class="kuro-ultra-hero"><div><small>KURO MARKET / MEGA EXPERIENCE</small><h1>KURO <span>ULTRA</span></h1><p>Твоя расширенная панель управления маркетплейсом.</p></div><button type="button" onclick="goHome()">← Назад</button></header>
+  <section class="kuro-ultra-command"><div><small>KURO MEGA UPDATE 10.0</small><h2>Твой цифровой штаб</h2><p>Покупки, продажи, репутация и инструменты — в одном центре.</p></div><div class="kuro-ultra-command-actions"><button onclick="showKuroUltraSection('buyer')">ПОКУПКИ</button><button onclick="showKuroUltraSection('seller')">ПРОДАЖИ</button><button onclick="showKuroUltraSection('tools')">ВСЕ ИНСТРУМЕНТЫ</button></div></section>
   <section class="kuro-ultra-member"><div class="kuro-ultra-avatar">${user.photo_url?`<img src="${escapeHTML(user.photo_url)}" alt="" onerror="this.style.display='none'">`:"♛"}</div><div><small>KURO MEMBER</small><strong>${escapeHTML(user.first_name||"Участник KURO")}</strong><span>${user.username?"@"+escapeHTML(user.username):"Личный кабинет"}</span></div><b>ULTRA</b></section>
   <section class="kuro-ultra-grid">
+   <button onclick="showKuroUltraSection('overview')"><b>⌂</b><strong>Обзор</strong><small>Сводка аккаунта</small></button>
    <button onclick="showKuroUltraSection('analytics')"><b>▥</b><strong>Аналитика</strong><small>Твои показатели</small></button>
+   <button onclick="showKuroUltraSection('buyer')"><b>♡</b><strong>Покупки</strong><small>Заказы и избранное</small></button>
+   <button onclick="showKuroUltraSection('seller')"><b>♛</b><strong>Продажи</strong><small>Объявления и заказы</small></button>
+   <button onclick="showKuroUltraSection('tools')"><b>✦</b><strong>Все инструменты</strong><small>Центры KURO</small></button>
    <button onclick="showKuroUltraSection('collections')"><b>◇</b><strong>Коллекции</strong><small>Избранное и просмотры</small></button>
    <button onclick="showKuroUltraSection('boost')"><b>↗</b><strong>BOOST CENTER</strong><small>Рост объявлений</small></button>
    <button onclick="showKuroUltraSection('wallet')"><b>◈</b><strong>История операций</strong><small>Статусы заказов</small></button>
@@ -27,6 +32,20 @@ function showKuroUltra(){
 async function showKuroUltraSection(section){
  const root=document.getElementById("kuroUltraContent");if(!root)return;
  const prefs=getKuroUltraPrefs();
+ if(section==="overview"){
+  const fav=typeof favorites!=="undefined"&&Array.isArray(favorites)?favorites.length:0;
+  const recent=typeof getRecentListingIds==="function"?getRecentListingIds().length:0;
+  root.innerHTML=`<section class="kuro-ultra-panel"><small>MEGA CONTROL CENTER</small><h2>Обзор аккаунта</h2><p>Быстрый доступ к главным действиям и разделам KURO.</p><div class="kuro-ultra-metrics"><article><small>Избранное</small><b>${fav}</b></article><article><small>Недавно просмотрено</small><b>${recent}</b></article></div><div class="kuro-ultra-shortcuts"><button onclick="showKuroUltraSection('buyer')">Покупательский центр →</button><button onclick="showKuroUltraSection('seller')">Центр продавца →</button><button onclick="showKuroUltraSection('tools')">Открыть все инструменты →</button><button onclick="showKuroUltraSection('analytics')">Моя аналитика →</button></div></section>`;return;
+ }
+ if(section==="buyer"){
+  root.innerHTML=`<section class="kuro-ultra-panel"><small>BUYER WORKSPACE</small><h2>Центр покупателя</h2><p>Всё для поиска и контроля покупок.</p><div class="kuro-ultra-tools-grid"><button onclick="goHome()">⌂<b>Открыть каталог</b><small>Найти цифровые товары</small></button><button onclick="showFavorites()">♡<b>Избранное</b><small>Сохранённые объявления</small></button><button onclick="showMyOrders()">▤<b>Мои заказы</b><small>Проверить статусы</small></button><button onclick="showKuroSearches()">⌕<b>Сохранённые поиски</b><small>Быстрые фильтры</small></button><button onclick="showKuroActivity()">◷<b>История активности</b><small>События аккаунта</small></button><button onclick="showKuroNotifications()">♧<b>Уведомления</b><small>Новые события</small></button></div></section>`;return;
+ }
+ if(section==="seller"){
+  root.innerHTML=`<section class="kuro-ultra-panel"><small>SELLER WORKSPACE</small><h2>Центр продавца</h2><p>Инструменты для управления цифровыми объявлениями и заказами.</p><div class="kuro-ultra-tools-grid"><button onclick="showSellerDashboard()">♛<b>Кабинет продавца</b><small>Показатели и управление</small></button><button onclick="showCreateListing()">＋<b>Создать объявление</b><small>Добавить новый лот</small></button><button onclick="showMyListings()">▣<b>Мои объявления</b><small>Изменить или скрыть лот</small></button><button onclick="showSellerOrders()">↗<b>Мои продажи</b><small>Заказы покупателей</small></button><button onclick="showKuroTrust()">★<b>KURO TRUST</b><small>Репутация и отзывы</small></button><button onclick="showKuroUltraSection('boost')">⚡<b>BOOST CENTER</b><small>Чек-лист качества лотов</small></button></div></section>`;return;
+ }
+ if(section==="tools"){
+  root.innerHTML=`<section class="kuro-ultra-panel"><small>KURO TOOLBOX</small><h2>Все инструменты</h2><p>Открой нужный центр KURO в одно касание.</p><div class="kuro-ultra-tools-grid"><button onclick="showKuroHub()">✦<b>KURO HUB</b><small>Профиль и достижения</small></button><button onclick="showKuroTrust()">★<b>KURO TRUST</b><small>Рейтинг и отзывы</small></button><button onclick="showKuroNotifications()">♧<b>NOTIFICATIONS</b><small>Центр уведомлений</small></button><button onclick="showKuroActivity()">◷<b>ACTIVITY</b><small>Лента событий</small></button><button onclick="showKuroSearches()">⌕<b>KURO SEARCH</b><small>Сохранённые поиски</small></button><button onclick="showKuroUltraSection('analytics')">▥<b>Аналитика</b><small>Статистика аккаунта</small></button><button onclick="showKuroUltraSection('settings')">⚙<b>Настройки</b><small>Персонализация</small></button><button onclick="showKuroUltraSection('security')">♢<b>Безопасность</b><small>Защита аккаунта</small></button></div></section>`;return;
+ }
  if(section==="settings"){
   root.innerHTML=`<section class="kuro-ultra-panel"><small>PERSONAL CONTROL</small><h2>Настройки KURO</h2><p>Предпочтения сохраняются только на этом устройстве.</p>
    <label class="kuro-ultra-setting"><span><b>Компактный интерфейс</b><small>Уменьшить визуальные отступы</small></span><input type="checkbox" ${prefs.compact?"checked":""} onchange="setKuroUltraPref('compact',this.checked)"></label>

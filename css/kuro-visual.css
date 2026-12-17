@@ -494,3 +494,45 @@ body.kuro-ultra-no-motion *,body.kuro-ultra-no-motion *::before,body.kuro-ultra-
 .kuro-menu-footer{padding-bottom:12px}
 @media(max-width:390px){.kuro-launch-banner{gap:10px;padding:12px 10px}.kuro-launch-art{flex-basis:54px;height:54px}.kuro-launch-copy strong{font-size:10px}.kuro-launch-copy p{font-size:8px}.kuro-launch-tag{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.kuro-quick-actions button,.category,.kuro-menu-link,.kuro-menu-wallet,.kuro-menu-15,.kuro-menu-ultra{transition:none}}
+
+
+/* KURO REFERRAL CENTER */
+.kuro-menu-referral{display:flex;align-items:center;gap:10px;width:100%;margin:10px 0;padding:12px;border:1px solid #a83b66;border-radius:15px;background:radial-gradient(circle at 0 50%,#7a1d4655,transparent 55%),linear-gradient(110deg,#351225,#190d16);color:#fff;text-align:left;box-shadow:0 8px 22px #0005}
+.kuro-menu-referral>span:first-child{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:11px;background:#64203e;font-size:18px}
+.kuro-menu-referral>span:nth-child(2){display:grid;gap:3px;flex:1;min-width:0}
+.kuro-menu-referral small{color:#ff8db5;font-size:8px;font-weight:900;letter-spacing:1px}
+.kuro-menu-referral b{font-size:12px}.kuro-menu-referral em{color:#c9aab8;font-size:9px;font-style:normal}
+.kuro-menu-referral strong{color:#ff8db5;font-size:9px}
+.kuro-referral-page{padding:12px 0 100px}
+.kuro-referral-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.kuro-referral-header button{padding:9px 12px;border:1px solid #68304a;border-radius:11px;background:#1b1019;color:#fff;font-size:10px}
+.kuro-referral-hero{position:relative;overflow:hidden;padding:23px 18px;border:1px solid #a83b66;border-radius:23px;background:radial-gradient(circle at 90% 5%,#9a245a77,transparent 40%),linear-gradient(145deg,#321225,#10090f);box-shadow:0 12px 30px #0006}
+.kuro-referral-orb{display:grid;place-items:center;width:48px;height:48px;margin-bottom:16px;border:1px solid #ff8db5;border-radius:15px;background:linear-gradient(145deg,#ff176b,#75133b);font-size:23px;box-shadow:0 0 22px #ff075c44}
+.kuro-referral-hero>small,.kuro-referral-panel>small{color:#ff83ae;font-size:8px;font-weight:900;letter-spacing:1.5px}
+.kuro-referral-hero h1{margin:10px 0;color:#fff;font-size:28px;line-height:1.1}.kuro-referral-hero h1 span{color:#ff6b9d}
+.kuro-referral-hero p,.kuro-referral-panel>p{color:#c6aab7;font-size:10px;line-height:1.6}
+.kuro-referral-reward{display:flex;align-items:center;gap:12px;margin-top:17px;padding:12px;border:1px solid #873254;border-radius:14px;background:#180b13}
+.kuro-referral-reward b{color:#ff75a4;font-size:31px;font-weight:950}.kuro-referral-reward span{color:#e5cbd5;font-size:9px;font-weight:850;line-height:1.5;letter-spacing:1px}
+.kuro-referral-panel{margin:12px 0;padding:17px 14px;border:1px solid #60253f;border-radius:18px;background:linear-gradient(145deg,#24101b,#10090f)}
+.kuro-referral-panel h2{margin:8px 0 12px;color:#fff;font-size:17px}
+.kuro-referral-link{overflow-wrap:anywhere;margin:11px 0;padding:12px;border:1px dashed #9b3a61;border-radius:12px;background:#10080e;color:#ffd6e4;font-size:10px;line-height:1.5;user-select:text}
+.kuro-referral-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kuro-referral-actions button,.kuro-referral-retry{min-height:43px;padding:10px;border:1px solid #ff4b87;border-radius:12px;background:linear-gradient(100deg,#c80b4c,#781034);color:#fff;font-size:10px;font-weight:850}
+.kuro-referral-actions button:disabled{opacity:.45}
+.kuro-referral-message{min-height:14px;margin:9px 0 0!important;color:#b99eaa!important;font-size:9px!important}
+.kuro-referral-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.kuro-referral-stats article{display:grid;gap:7px;min-width:0;padding:12px 9px;border:1px solid #67203d;border-radius:14px;background:linear-gradient(145deg,#26101c,#10090f)}
+.kuro-referral-stats small{color:#c5a5b3;font-size:8px}.kuro-referral-stats b{color:#fff;font-size:22px;overflow-wrap:anywhere}
+.kuro-referral-step{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid #482236}
+.kuro-referral-step:last-of-type{border-bottom:0}
+.kuro-referral-step>span{display:grid;place-items:center;flex:0 0 29px;height:29px;border-radius:9px;background:#42172c;color:#ff8db5;font-size:10px;font-weight:900}
+.kuro-referral-step>div{min-width:0}.kuro-referral-step b{color:#fff;font-size:10px}.kuro-referral-step p{margin:4px 0 0;color:#a98d9a;font-size:9px;line-height:1.45}
+.kuro-referral-note{padding:10px;border:1px solid #6c4a2c;border-radius:10px;background:#25190f;color:#e4c99e!important;font-size:9px!important}
+.kuro-referral-history{display:grid;gap:8px}
+.kuro-referral-history article{display:flex;align-items:center;gap:9px;padding:11px;border:1px solid #572039;border-radius:12px;background:#190b13}
+.kuro-referral-history article>span{display:grid;place-items:center;flex:0 0 28px;height:28px;border-radius:9px;background:#351020;color:#ff8db5}
+.kuro-referral-history article>div{display:grid;gap:4px;min-width:0;flex:1}
+.kuro-referral-history b{color:#fff;font-size:9px}.kuro-referral-history small{color:#a98d9a;font-size:8px}
+.kuro-referral-history strong{flex-shrink:0;color:#ff8db5;font-size:9px}
+.kuro-referral-empty{padding:13px;border:1px dashed #64304a;border-radius:12px;color:#a98b99;font-size:10px;text-align:center}
+@media(max-width:370px){.kuro-referral-hero{padding:19px 14px}.kuro-referral-hero h1{font-size:25px}.kuro-referral-stats{gap:5px}.kuro-referral-stats article{padding:10px 6px}.kuro-referral-stats b{font-size:19px}}

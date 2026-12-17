@@ -33,3 +33,13 @@
 .kuro-buyer-manage{width:100%;min-height:43px;margin-top:14px;border:1px solid #a42c56;border-radius:12px;background:linear-gradient(100deg,#8e123d,#4b1028);color:#fff;font-size:10px;font-weight:850}
 .kuro-buyer-note{margin-top:12px;color:#987d8a;font-size:9px;line-height:1.5}
 @media(max-width:370px){.kuro-buyer-heading{padding:18px 14px}.kuro-buyer-heading h1{font-size:23px}.kuro-buyer-stats{gap:5px}.kuro-buyer-stats article{padding:10px 6px}.kuro-buyer-stats b{font-size:19px}.kuro-buyer-order-top{align-items:flex-start;flex-direction:column}}
+
+/* Keep the search field to one visible outline; global #app input rules must not add a second border. */
+#app .kuro-buyer-search input {
+  margin-top: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}

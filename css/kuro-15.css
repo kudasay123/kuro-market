@@ -1,0 +1,58 @@
+
+/* KURO MARKET 15.0 — Ultimate Evolution */
+.kuro15-page{padding:12px 0 100px}
+.kuro15-hero{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:22px 18px;border:1px solid #a72a58;border-radius:23px;background:radial-gradient(circle at 85% 20%,#6b1236 0,transparent 42%),linear-gradient(145deg,#260d1b,#10070e);box-shadow:0 12px 35px #0007}
+.kuro15-hero small,.kuro15-panel>small{color:#ff6399;font-size:9px;font-weight:900;letter-spacing:1.6px}
+.kuro15-hero h1{margin:10px 0 7px;font-size:32px;font-weight:1000;letter-spacing:-1px}
+.kuro15-hero h1 span{color:#ff286f;text-shadow:0 0 20px #ff075c66}
+.kuro15-hero p{max-width:250px;margin:0;color:#c9aab8;font-size:11px;line-height:1.5}
+.kuro15-hero>button{flex-shrink:0;padding:9px 10px;border:1px solid #7a2949;border-radius:11px;background:#1b0b14;color:#ffeaf1;font-size:10px;font-weight:800}
+.kuro15-welcome{display:flex;align-items:center;gap:12px;margin:13px 0;padding:13px;border:1px solid #63213d;border-radius:17px;background:linear-gradient(120deg,#29101d,#130a10)}
+.kuro15-avatar{display:grid;place-items:center;flex:0 0 44px;height:44px;overflow:hidden;border-radius:14px;background:linear-gradient(145deg,#ff176b,#9d123f);color:#fff;font-size:22px}
+.kuro15-avatar img{width:100%;height:100%;object-fit:cover}
+.kuro15-welcome>div:nth-child(2){display:grid;gap:3px;min-width:0;flex:1}
+.kuro15-welcome small{color:#ff6399;font-size:8px;letter-spacing:1.3px}
+.kuro15-welcome b{color:#fff;font-size:13px}
+.kuro15-welcome span{color:#b99eaa;font-size:10px}
+.kuro15-welcome>strong{padding:7px 10px;border:1px solid #9e2854;border-radius:20px;color:#ff6b9d;font-size:10px}
+.kuro15-tabs{display:flex;gap:7px;overflow-x:auto;padding:3px 1px 10px;scrollbar-width:none}
+.kuro15-tabs button{flex:0 0 auto;padding:10px 13px;border:1px solid #572039;border-radius:20px;background:#170b12;color:#c9aab8;font-size:10px;font-weight:800}
+.kuro15-tabs button.active{border-color:#ff347b;background:linear-gradient(100deg,#6d1235,#300d20);color:#fff;box-shadow:0 0 16px #ff075c26}
+.kuro15-panel{margin:10px 0;padding:18px 15px;border:1px solid #67203d;border-radius:19px;background:linear-gradient(145deg,#24101b,#10090f);box-shadow:0 9px 25px #0005}
+.kuro15-panel h2{margin:8px 0 13px;color:#fff;font-size:21px}
+.kuro15-panel>p{color:#bda5b0;font-size:11px;line-height:1.55}
+.kuro15-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.kuro15-stats article{display:grid;gap:7px;min-width:0;padding:14px;border:1px solid #5b2038;border-radius:14px;background:linear-gradient(145deg,#301222,#170b13)}
+.kuro15-stats small{color:#c4a6b4;font-size:10px}
+.kuro15-stats b{color:#fff;font-size:27px;line-height:1.1}
+.kuro15-rating,.kuro15-collection-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;padding:12px;border:1px solid #572039;border-radius:12px;color:#e7ccd7;font-size:11px}
+.kuro15-rating b{color:#ff679b}
+.kuro15-warning{padding:11px;border:1px solid #80603a;border-radius:11px;background:#2b1c12;color:#f3d09b!important}
+.kuro15-refresh{width:100%;margin-top:13px;padding:12px;border:1px solid #ff4b87;border-radius:12px;background:linear-gradient(100deg,#ed0754,#a90043);color:#fff;font-weight:850}
+.kuro15-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kuro15-actions button{min-height:48px;padding:10px;border:1px solid #70203e;border-radius:12px;background:#1c0c15;color:#f8eaf0;font-size:10px;font-weight:800;text-align:left}
+.kuro15-listing{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;margin:7px 0;padding:12px;border:1px solid #5d2039;border-radius:12px;background:#190b13;color:#fff;text-align:left}
+.kuro15-listing span{display:grid;gap:4px;min-width:0}
+.kuro15-listing b{overflow-wrap:anywhere;font-size:11px}
+.kuro15-listing small{color:#a98b99;font-size:9px}
+.kuro15-listing strong{flex-shrink:0;color:#ff6399;font-size:10px}
+.kuro15-collection-head{margin:17px 0 8px}
+.kuro15-collection-head span{color:#ff6399;font-weight:900}
+.kuro15-empty{padding:14px;border:1px dashed #64304a;border-radius:12px;color:#a98b99;font-size:11px;text-align:center}
+.kuro15-milestones{display:grid;gap:9px;margin-top:14px}
+.kuro15-milestones article{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #592039;border-radius:13px;background:#190b13}
+.kuro15-milestones article.is-done{border-color:#286c50;background:#10251d}
+.kuro15-milestones article>span{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:10px;background:#351020;color:#ff679b;font-weight:900}
+.kuro15-milestones article.is-done>span{background:#16432e;color:#a9ebc3}
+.kuro15-milestones article>div{display:grid;gap:4px;min-width:0;flex:1}
+.kuro15-milestones b{color:#fff;font-size:10px}
+.kuro15-milestones small{color:#b99eaa;font-size:9px;line-height:1.35}
+.kuro15-milestones article>strong{color:#ff679b;font-size:8px;text-align:right}
+.kuro15-milestones article.is-done>strong{color:#a9ebc3}
+.kuro15-security-item{margin:9px 0;padding:13px;border:1px solid #592039;border-radius:13px;background:#190b13}
+.kuro15-security-item b{color:#fff;font-size:11px}
+.kuro15-security-item p{margin:6px 0 0;color:#b99eaa;font-size:10px;line-height:1.5}
+.kuro15-note,.kuro15-disclaimer{color:#967d89!important;font-size:9px!important;line-height:1.5}
+.kuro15-disclaimer{text-align:center;margin:14px 8px}
+.kuro15-loading{padding:28px 12px;color:#c5a5b3;text-align:center;font-size:11px}
+@media(max-width:370px){.kuro15-hero{padding:17px 13px}.kuro15-hero h1{font-size:27px}.kuro15-hero>button{font-size:9px}.kuro15-panel{padding:15px 12px}.kuro15-tabs button{padding:9px 11px}}

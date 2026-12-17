@@ -207,3 +207,41 @@ body{background:radial-gradient(ellipse at 50% 0%,#4b0928 0,transparent 42%),lin
 .kuro-discover-empty small{color:#b99eaa;font-size:11px;line-height:1.5}
 .kuro-discover-empty button{margin-top:5px;padding:10px 14px;border:1px solid #ff4b87;border-radius:12px;background:linear-gradient(100deg,#ff075c,#a90043);color:#fff;font-size:11px;font-weight:800}
 @media(max-width:390px){.kuro-discover-tools{gap:6px}.kuro-discover-tools button{padding:8px 10px;font-size:9px}.category-count{right:8px;top:8px}}
+
+
+/* KURO MEGA UPDATE 5.0 — MEMBER HUB */
+.kuro-hub-page{padding-bottom:105px}
+.kuro-hub-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:12px 0 18px;padding:20px;border:1px solid #762044;border-radius:22px;background:radial-gradient(circle at 90% 10%,#7e123c55,transparent 38%),linear-gradient(145deg,#2b101e,#10090f)}
+.kuro-hub-header small,.kuro-hub-section-title small{color:#ff5b91;font-size:9px;font-weight:900;letter-spacing:1.6px}
+.kuro-hub-header h1{margin:9px 0 5px;color:#fff;font-size:29px;font-weight:950;letter-spacing:-1px}
+.kuro-hub-header h1 span{color:#ff176b}
+.kuro-hub-header p{margin:0;color:#c5a5b3;font-size:11px}
+.kuro-hub-header button{flex-shrink:0;padding:9px 11px;border:1px solid #70203e;border-radius:11px;background:#21101a;color:#ffeaf1;font-size:11px;font-weight:800}
+.kuro-hub-welcome{display:flex;align-items:center;gap:12px;margin:12px 0;padding:16px;border:1px solid #70203e;border-radius:18px;background:linear-gradient(110deg,#351020,#170b13)}
+.kuro-hub-avatar{display:grid;place-items:center;flex:0 0 48px;height:48px;overflow:hidden;border-radius:15px;background:linear-gradient(145deg,#ff176b,#9d123f);color:#fff;font-size:25px;font-weight:900}
+.kuro-hub-avatar img{width:100%;height:100%;object-fit:cover}
+.kuro-hub-welcome>div:nth-child(2){flex:1;min-width:0}
+.kuro-hub-welcome small{color:#ff8bb0;font-size:8px;font-weight:900;letter-spacing:1px}
+.kuro-hub-welcome h2{margin:4px 0;color:#fff;font-size:16px;overflow-wrap:anywhere}
+.kuro-hub-welcome p{margin:0;color:#b99eaa;font-size:10px}
+.kuro-hub-member{padding:6px 8px;border:1px solid #8b2a50;border-radius:20px;color:#ff83aa;font-size:8px;font-weight:900;letter-spacing:1px}
+.kuro-hub-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}
+.kuro-hub-stats article{display:grid;gap:6px;min-width:0;padding:15px;border:1px solid #67203d;border-radius:16px;background:linear-gradient(145deg,#26101c,#10090f)}
+.kuro-hub-stats small{color:#c5a5b3;font-size:10px}.kuro-hub-stats strong{color:#fff;font-size:27px;line-height:1}.kuro-hub-stats span{color:#9f8491;font-size:9px}
+.kuro-hub-section{margin-top:25px}
+.kuro-hub-section-title{margin:0 2px 12px}.kuro-hub-section-title h2{margin:5px 0;color:#fff;font-size:19px}
+.kuro-hub-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.kuro-hub-actions button{display:flex;align-items:center;gap:9px;min-width:0;min-height:58px;padding:10px;border:1px solid #67203d;border-radius:14px;background:linear-gradient(145deg,#24101b,#10090f);color:#fff;text-align:left}
+.kuro-hub-actions button b{display:grid;place-items:center;flex:0 0 32px;height:32px;border-radius:10px;background:#3a1025;color:#ff5b91;font-size:18px}
+.kuro-hub-actions button span{flex:1;font-size:10px;font-weight:800;line-height:1.3}
+.kuro-hub-actions button i{color:#ff5b91;font-size:17px;font-style:normal}
+.kuro-hub-achievements{display:grid;gap:8px}
+.kuro-hub-achievements article{display:flex;align-items:center;gap:11px;padding:13px;border:1px solid #67203d;border-radius:14px;background:linear-gradient(145deg,#24101b,#10090f)}
+.kuro-hub-achievements article>b{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:11px;background:#3a1025;color:#ff5b91;font-size:19px}
+.kuro-hub-achievements article>span{display:grid;gap:4px;flex:1;min-width:0}
+.kuro-hub-achievements strong{color:#fff;font-size:11px}.kuro-hub-achievements small{color:#a98d9a;font-size:9px}
+.kuro-hub-achievements em{color:#ff83aa;font-size:8px;font-style:normal;font-weight:900;letter-spacing:.4px}
+.kuro-hub-note{margin:18px 3px;color:#8f7481;font-size:9px;line-height:1.55}
+.kuro-hub-warning{grid-column:1/-1;padding:10px;border:1px solid #805b32;border-radius:11px;color:#f2cf9c;font-size:10px}
+@media(min-width:600px){.kuro-hub-actions{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:390px){.kuro-hub-header{padding:16px}.kuro-hub-header h1{font-size:25px}.kuro-hub-stats article{padding:12px}.kuro-hub-stats strong{font-size:24px}.kuro-hub-welcome{padding:13px}}

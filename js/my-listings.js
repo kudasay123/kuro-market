@@ -296,7 +296,7 @@ async function publishListing(){
   await showMyListings();
 
  }catch(error){
-  tg.showAlert("Ошибка соединения с сервером.");
+  tg.showAlert(error.message || "Не удалось опубликовать объявление.");
   btn.disabled=false;
   btn.textContent="Опубликовать объявление";
  }

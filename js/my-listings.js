@@ -372,7 +372,7 @@ async function showMyListings(){
   if(!container)return;
   let filter="all";
   const statusLabel=value=>({active:"Активно",hidden:"Скрыто",pending:"На проверке",sold:"Продано",rejected:"Отклонено"}[value]||String(value||"Статус не указан"));
-  const priceValue=item=>{const n=String(item.price||"").replace(",",".").match(/[0-9]+(?:\\.[0-9]+)?/);return n?Number(n[0]):0;};
+  const priceValue=item=>{const n=String(item.price||"").replace(",",".").match(/[0-9]+(?:\.[0-9]+)?/);return n?Number(n[0]):0;};
   function render(){
    const query=(document.getElementById("kuroListingQuery")?.value||"").trim().toLocaleLowerCase("ru");
    const sort=document.getElementById("kuroListingSort")?.value||"newest";

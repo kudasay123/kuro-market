@@ -8,7 +8,7 @@ async function showMyOrders() {
         <div class="page orders-page">
             <header>
                 <div class="logo">KURO<span>.</span>MARKET</div>
-                <button class="profile" onclick="showProfile()">← Назад</button>
+                <button class="profile" onclick="goHome()">← Назад</button>
             </header>
 
             <div class="page-heading">
@@ -166,7 +166,7 @@ async function showSellerOrders() {
         <div class="page orders-page">
             <header>
                 <div class="logo">KURO<span>.</span>MARKET</div>
-                <button class="profile" onclick="showProfile()">← Назад</button>
+                <button class="profile" onclick="goHome()">← Назад</button>
             </header>
             <div class="page-heading">
                 <span class="page-eyebrow">SELLER WORKSPACE</span>

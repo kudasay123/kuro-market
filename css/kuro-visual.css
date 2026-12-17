@@ -353,3 +353,50 @@ body.kuro-ultra-compact .kuro-ultra-grid{gap:6px}body.kuro-ultra-compact .kuro-u
 @media(max-width:390px){.kuro-ultra-hero{padding:15px}.kuro-ultra-hero h1{font-size:24px}}
 
 body.kuro-ultra-no-motion *,body.kuro-ultra-no-motion *::before,body.kuro-ultra-no-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+
+
+/* KURO ULTRA — mobile text and layout stability */
+#app .kuro-ultra-page,
+#app .kuro-ultra-page * { min-width: 0; }
+#app .kuro-ultra-page { width: 100%; max-width: 100%; overflow-wrap: anywhere; }
+.kuro-ultra-hero > div { flex: 1 1 180px; min-width: 0; }
+.kuro-ultra-hero h1,
+.kuro-ultra-hero p,
+.kuro-ultra-panel h2,
+.kuro-ultra-panel h3,
+.kuro-ultra-panel p { overflow-wrap: anywhere; word-break: normal; }
+.kuro-ultra-hero button { flex: 0 0 auto; white-space: nowrap; }
+.kuro-ultra-grid button { min-width: 0; overflow: hidden; }
+.kuro-ultra-grid strong,
+.kuro-ultra-grid small,
+.kuro-ultra-member strong,
+.kuro-ultra-member span { max-width: 100%; overflow-wrap: anywhere; }
+.kuro-ultra-listing { flex-wrap: wrap; min-width: 0; }
+.kuro-ultra-listing span { flex: 1 1 100%; min-width: 0; line-height: 1.4; overflow-wrap: anywhere; }
+.kuro-ultra-listing b { display: block; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.kuro-ultra-setting span,
+.kuro-ultra-check span { min-width: 0; }
+.kuro-ultra-setting input,
+.kuro-ultra-check input { flex: 0 0 18px; }
+.kuro-ultra-shortcuts button,
+.kuro-ultra-action { min-width: 0; white-space: normal; line-height: 1.4; overflow-wrap: anywhere; }
+.kuro-ultra-info,
+.kuro-ultra-metrics article { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 390px) {
+  .kuro-ultra-hero { flex-wrap: wrap; }
+  .kuro-ultra-hero > div { flex-basis: 100%; }
+  .kuro-ultra-hero button { align-self: flex-start; }
+  .kuro-ultra-member { gap: 8px; padding: 11px; }
+  .kuro-ultra-member strong { font-size: 12px; }
+  .kuro-ultra-grid { gap: 7px; }
+  .kuro-ultra-grid button { padding: 11px; }
+  .kuro-ultra-panel { padding: 14px; }
+  .kuro-ultra-panel h2 { font-size: 16px; line-height: 1.3; }
+  .kuro-ultra-listing { gap: 6px; }
+}
+@media (max-width: 340px) {
+  .kuro-ultra-grid strong { font-size: 10px; }
+  .kuro-ultra-grid small { font-size: 8px; line-height: 1.35; }
+  .kuro-ultra-member > b { padding: 5px 6px; font-size: 7px; }
+  .kuro-ultra-metrics article { padding: 10px; }
+}

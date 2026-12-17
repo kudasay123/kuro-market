@@ -99,10 +99,10 @@ function showCreateListing(){
    <label style="display:block;margin:18px 0 10px;color:#aaa;font-size:13px">Выберите категорию</label>
    <input type="hidden" id="sellCategory" value="stars">
    <div class="kuro-sell-categories">
-    <div class="sell-category-card" data-category="stars" onclick="selectSellCategory('stars')" class="sell-category-card is-active">⭐<br>Telegram Stars</div>
-    <div class="sell-category-card" data-category="nft" onclick="selectSellCategory('nft')" class="sell-category-card">💎<br>NFT</div>
-    <div class="sell-category-card" data-category="usernames" onclick="selectSellCategory('usernames')" style="padding:18px 8px;text-align:center;background:#101010;border:1px solid #393939;border-radius:12px;color:white;font-weight:bold;cursor:pointer">＠<br>Юзернеймы</div>
-    <div class="sell-category-card" data-category="numbers" onclick="selectSellCategory('numbers')" style="padding:18px 8px;text-align:center;background:#101010;border:1px solid #393939;border-radius:12px;color:white;font-weight:bold;cursor:pointer">📱<br>Номера</div>
+    <div class="sell-category-card is-active" data-category="stars" onclick="selectSellCategory('stars')">⭐<br>Telegram Stars</div>
+    <div class="sell-category-card" data-category="nft" onclick="selectSellCategory('nft')">💎<br>NFT</div>
+    <div class="sell-category-card" data-category="usernames" onclick="selectSellCategory('usernames')">＠<br>Юзернеймы</div>
+    <div class="sell-category-card" data-category="numbers" onclick="selectSellCategory('numbers')">📱<br>Номера</div>
    </div>
 
    <div id="sellFields"></div>

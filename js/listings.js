@@ -19,6 +19,7 @@ function showProduct(id) {
             </div>
 
             <section class="product-view">
+                ${getListingArtworkHTML(item, true)}
                 <div class="product-category">
                     ${escapeHTML(getSellCategoryLabel(item.category))}
                 </div>

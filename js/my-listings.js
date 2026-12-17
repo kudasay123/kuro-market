@@ -266,6 +266,7 @@ function previewListing(){
  preview.style.display="block";
  preview.innerHTML=`
   <small style="color:#c94a60">ПРЕДПРОСМОТР · ${escapeHTML(getSellCategoryLabel(data.category))}</small>
+  ${getListingArtworkHTML(data)}
   <h3 style="color:white">${escapeHTML(data.title)}</h3>
   <p style="color:#aaa">${escapeHTML(data.description)}</p>
   <strong style="color:#e34b60">${escapeHTML(data.price)}</strong>

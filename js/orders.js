@@ -37,7 +37,13 @@ async function showMyOrders() {
         }
 
         const statuses = {
-            demo: ["Ожидает принятия", "pending"],
+            pending_payment: ["Ожидает оплаты Stars", "pending"],
+            paid: ["Оплачен · ожидает продавца", "success"],
+            refund_pending: ["Возврат Stars обрабатывается", "pending"],
+            refunded: ["Stars возвращены", "neutral"],
+            refund_failed: ["Нужна помощь с возвратом", "danger"],
+            payment_failed: ["Не удалось создать счёт", "danger"],
+            demo: ["Старый заказ без оплаты", "neutral"],
             accepted: ["Принят продавцом", "success"],
             rejected: ["Отклонён", "danger"],
             awaiting_confirmation: ["Ожидает подтверждения", "pending"],
@@ -55,7 +61,11 @@ async function showMyOrders() {
                 : "Дата не указана";
 
             let action = "";
-            if (order.status === "awaiting_confirmation") {
+            if (order.status === "pending_payment" && order.payments_enabled) {
+                action = `<button class="product-open" onclick="payForOrder(${Number(order.id)})">Оплатить ${Number(order.amount_stars) || ""} ⭐</button>`;
+            } else if (order.status === "pending_payment") {
+                action = '<p class="order-date">Оплата временно отключена администратором.</p>';
+            } else if (order.status === "awaiting_confirmation") {
                 action = `<button class="product-open" onclick="confirmBuyerOrder(${Number(order.id)})">Подтвердить завершение</button>`;
             } else if (order.status === "completed" && !order.has_review) {
                 action = `
@@ -83,7 +93,9 @@ async function showMyOrders() {
                     </div>
                     <h3>${escapeHTML(order.item || "Товар")}</h3>
                     <p class="order-date">${escapeHTML(dateLabel)}</p>
-                    <p class="order-date">Оплата через KURO MARKET не производилась.</p>
+                    <p class="order-date">${order.status === "pending_payment" ? "Ожидается оплата в Telegram Stars." :
+                        ["paid", "accepted", "awaiting_confirmation", "completed"].includes(order.status) ? "Оплата Telegram Stars подтверждена сервером." :
+                        order.status === "refunded" ? "Возврат Stars подтверждён." : ""}</p>
                     ${action}
                 </article>`;
         }).join("");

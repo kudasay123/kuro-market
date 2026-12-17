@@ -53,6 +53,11 @@ function initKuroMenu() {
         <div class="kuro-menu-section"><div class="kuro-menu-label">АКТИВНОСТЬ</div><button class="kuro-menu-link kuro-menu-link-featured" type="button" onclick="closeMenu();showKuroActivity()"><span class="kuro-menu-icon">◷</span><span><b>KURO ACTIVITY</b><small>История заказов, продаж и отзывов</small></span><i>›</i></button></div>
 
         <div class="kuro-menu-section">
+            <div class="kuro-menu-label">KURO ULTRA</div>
+            <button class="kuro-menu-link kuro-menu-link-featured" type="button" onclick="closeMenu();showKuroUltra()"><span class="kuro-menu-icon">♛</span><span><b>KURO ULTRA 9.0</b><small>Расширенный центр управления</small></span><i>›</i></button>
+        </div>
+
+        <div class="kuro-menu-section">
             <div class="kuro-menu-label">KURO EXPERIENCE</div>
             <button class="kuro-menu-link kuro-menu-link-featured" type="button" onclick="closeMenu();showKuroHub()"><span class="kuro-menu-icon">✦</span><span><b>KURO HUB</b><small>Обзор аккаунта и достижения</small></span><i>›</i></button>
         </div>

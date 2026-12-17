@@ -37,7 +37,14 @@ async function showMyOrders() {
         }
 
         const statuses = {
-            demo: ["Ожидает принятия", "pending"],
+            pending_payment: ["Ожидает оплаты Stars", "pending"],
+            checkout_pending: ["Открыто окно оплаты", "pending"],
+            paid: ["Оплачен · ожидает продавца", "success"],
+            refund_pending: ["Возврат Stars обрабатывается", "pending"],
+            refunded: ["Stars возвращены", "neutral"],
+            refund_failed: ["Нужна помощь с возвратом", "danger"],
+            payment_failed: ["Не удалось создать счёт", "danger"],
+            demo: ["Старый заказ без оплаты", "neutral"],
             accepted: ["Принят продавцом", "success"],
             rejected: ["Отклонён", "danger"],
             awaiting_confirmation: ["Ожидает подтверждения", "pending"],
@@ -55,7 +62,13 @@ async function showMyOrders() {
                 : "Дата не указана";
 
             let action = "";
-            if (order.status === "awaiting_confirmation") {
+            if (order.status === "pending_payment" && order.payments_enabled) {
+                action = `<button class="product-open" onclick="payForOrder(${Number(order.id)})">Оплатить ${Number(order.amount_stars) || ""} ⭐</button>`;
+            } else if (order.status === "checkout_pending") {
+                action = `<button class="product-open" onclick="cancelCheckoutAttempt(${Number(order.id)})">Отменить попытку оплаты</button>`;
+            } else if (order.status === "pending_payment") {
+                action = '<p class="order-date">Оплата временно отключена администратором.</p>';
+            } else if (order.status === "awaiting_confirmation") {
                 action = `<button class="product-open" onclick="confirmBuyerOrder(${Number(order.id)})">Подтвердить завершение</button>`;
             } else if (order.status === "completed" && !order.has_review) {
                 action = `
@@ -83,7 +96,9 @@ async function showMyOrders() {
                     </div>
                     <h3>${escapeHTML(order.item || "Товар")}</h3>
                     <p class="order-date">${escapeHTML(dateLabel)}</p>
-                    <p class="order-date">Оплата через KURO MARKET не производилась.</p>
+                    <p class="order-date">${order.status === "pending_payment" ? "Ожидается оплата в Telegram Stars." :
+                        ["paid", "accepted", "awaiting_confirmation", "completed"].includes(order.status) ? "Оплата Telegram Stars подтверждена сервером." :
+                        order.status === "refunded" ? "Возврат Stars подтверждён." : ""}</p>
                     ${action}
                 </article>`;
         }).join("");
@@ -97,6 +112,22 @@ async function showMyOrders() {
                     <button onclick="showMyOrders()">Повторить</button>
                 </div>`;
         }
+    }
+}
+
+async function cancelCheckoutAttempt(orderId) {
+    const id = Number(orderId);
+    if (!Number.isInteger(id) || id < 1) return;
+    try {
+        await apiRequest(`/orders/${id}/cancel-checkout`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({})
+        });
+        tg.showAlert("Попытка оплаты отменена. Теперь можно создать новый счёт.");
+        await showMyOrders();
+    } catch (error) {
+        tg.showAlert(error.message || "Не удалось отменить попытку оплаты.");
     }
 }
 
@@ -243,7 +274,14 @@ async function showSellerOrders() {
         }
 
         const statuses = {
-            demo: ["Ожидает принятия", "pending"],
+            pending_payment: ["Ожидает оплаты Stars", "pending"],
+            checkout_pending: ["Открыто окно оплаты", "pending"],
+            paid: ["Оплачен · ожидает обработки", "success"],
+            refund_pending: ["Возврат Stars обрабатывается", "pending"],
+            refunded: ["Stars возвращены", "neutral"],
+            refund_failed: ["Нужна помощь с возвратом", "danger"],
+            payment_failed: ["Ожидает повторной оплаты", "pending"],
+            demo: ["Старый заказ без оплаты", "neutral"],
             accepted: ["Принят вами", "success"],
             rejected: ["Отклонён", "danger"],
             awaiting_confirmation: ["Ждёт подтверждения покупателя", "pending"],
@@ -269,7 +307,7 @@ async function showSellerOrders() {
                     <h3>${escapeHTML(order.item || "Товар")}</h3>
                     <p class="order-date">${escapeHTML(dateLabel)}</p>
                     <p class="order-date">Покупатель ID: ${Number(order.buyer_id) || "—"}</p>
-                    <p class="order-date">Оплата через KURO MARKET не проводилась.</p>
+                    <p class="order-date">${["paid", "accepted", "awaiting_confirmation", "completed"].includes(order.status) ? "Оплата Telegram Stars подтверждена сервером." : order.status === "refunded" ? "Stars возвращены покупателю." : ["pending_payment", "checkout_pending"].includes(order.status) ? "Ожидается оплата покупателя." : ""}</p>
                 </article>
             `;
         }).join("");

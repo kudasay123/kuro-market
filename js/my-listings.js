@@ -61,8 +61,13 @@ function renderSellFields(category){
  }
 
  html+=`
-  <label style="${labelStyle}">Цена за лот</label>
-  <input id="sellPrice" maxlength="50" placeholder="Например: 250 грн" style="${inputStyle}">
+  <label style="${labelStyle}">Основная цена (Telegram Stars)</label>
+  <input id="sellPriceStars" type="number" min="1" max="1000000000" step="1" placeholder="Например: 250" style="${inputStyle}">
+  <p style="color:#888;font-size:12px;margin:6px 0">Для цифровых товаров в Telegram основная цена указывается в Stars.</p>
+  <label style="${labelStyle}">Справочная цена в гривнах (не оплата)</label>
+  <input id="sellPriceUah" type="number" min="0" step="0.01" placeholder="Необязательно" style="${inputStyle}">
+  <label style="${labelStyle}">Справочная цена в TON (не оплата)</label>
+  <input id="sellPriceTon" type="number" min="0" step="0.000001" placeholder="Необязательно" style="${inputStyle}">
  `;
  fields.innerHTML=html;
 
@@ -161,18 +166,33 @@ function editMyListing(id){
   document.getElementById("sellNumber").value=d.number||"";
  }
 
- document.getElementById("sellPrice").value=item.price||"";
+ const pricing=d.pricing||{};
+ document.getElementById("sellPriceStars").value=pricing.stars||"";
+ document.getElementById("sellPriceUah").value=pricing.uah??"";
+ document.getElementById("sellPriceTon").value=pricing.ton??"";
  window.scrollTo(0,0);
 }
 
 function collectListingData(){
  const category=document.getElementById("sellCategory").value;
- const price=document.getElementById("sellPrice")?.value.trim();
+ const starsRaw=document.getElementById("sellPriceStars")?.value.trim();
+ const uahRaw=document.getElementById("sellPriceUah")?.value.trim();
+ const tonRaw=document.getElementById("sellPriceTon")?.value.trim();
+ const priceStars=Number(starsRaw);
+ const priceUah=uahRaw===""?null:Number(uahRaw);
+ const priceTon=tonRaw===""?null:Number(tonRaw);
 
- if(!price){
-  tg.showAlert("Укажите цену за лот.");
+ if(!/^\\d+$/.test(starsRaw)||!Number.isSafeInteger(priceStars)||priceStars<1||priceStars>1000000000){
+  tg.showAlert("Укажите целую цену в Stars (от 1 до 1 000 000 000).");
   return null;
  }
+ if((priceUah!==null&&(!Number.isFinite(priceUah)||priceUah<0))||
+    (priceTon!==null&&(!Number.isFinite(priceTon)||priceTon<0))){
+  tg.showAlert("Проверьте справочные цены UAH и TON.");
+  return null;
+ }
+ const price=priceStars+" ⭐";
+
 
  let title="", description="", quantity=1, details={};
 
@@ -235,6 +255,7 @@ function collectListingData(){
   return null;
  }
 
+ details.pricing={stars:priceStars,uah:priceUah,ton:priceTon};
  return {category,title,description,price,quantity,details};
 }
 
@@ -249,6 +270,8 @@ function previewListing(){
   <h3 style="color:white">${escapeHTML(data.title)}</h3>
   <p style="color:#aaa">${escapeHTML(data.description)}</p>
   <strong style="color:#e34b60">${escapeHTML(data.price)}</strong>
+  <p style="color:#aaa">UAH: ${data.details.pricing.uah===null?"не указана":escapeHTML(String(data.details.pricing.uah)+" ₴")} · TON: ${data.details.pricing.ton===null?"не указана":escapeHTML(String(data.details.pricing.ton)+" TON")}</p>
+  <small style="color:#888">UAH и TON — справочные значения, оплата ими не подключена.</small>
   <p style="color:#aaa">Количество лотов: ${data.quantity}</p>
  `;
 }

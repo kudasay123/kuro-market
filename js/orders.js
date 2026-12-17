@@ -29,7 +29,7 @@ async function showMyOrders() {
 
         if (!container) return;
 
-        if (!result.length) {
+        if (!Array.isArray(result) || !result.length) {
             container.innerHTML = `
                 <div class="empty-state">
                     <span>◈</span>
@@ -51,6 +51,16 @@ async function showMyOrders() {
 
         container.innerHTML = result.map(order => {
             const [label, type] = statuses[order.status] || ["Неизвестен", "neutral"];
+            const date = order.created_at ? new Date(order.created_at) : null;
+            const dateLabel = date && !Number.isNaN(date.getTime())
+                ? date.toLocaleString("ru-RU", {
+                    day: "2-digit",
+                    month: "2-digit",
+                    year: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit"
+                })
+                : "Дата не указана";
 
             return `
                 <article class="order-card">
@@ -58,8 +68,9 @@ async function showMyOrders() {
                         <span class="order-number">ЗАКАЗ №${Number(order.id)}</span>
                         <span class="order-status ${type}">${label}</span>
                     </div>
-                    <h3>${escapeHTML(order.item)}</h3>
-                    <p class="order-date">${escapeHTML(order.created_at)}</p>
+                    <h3>${escapeHTML(order.item || "Товар")}</h3>
+                    <p class="order-date">${escapeHTML(dateLabel)}</p>
+                    <p class="order-date">Оплата не производилась через KURO MARKET.</p>
                 </article>
             `;
         }).join("");
@@ -70,7 +81,8 @@ async function showMyOrders() {
             container.innerHTML = `
                 <div class="empty-state">
                     <h3>Не удалось загрузить заказы</h3>
-                    <p>Проверьте соединение и попробуйте позже.</p>
+                    <p>${escapeHTML(error.message || "Проверьте соединение и попробуйте позже.")}</p>
+                    <button onclick="showMyOrders()">Повторить</button>
                 </div>
             `;
         }

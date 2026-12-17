@@ -261,6 +261,7 @@ async function showSellerOrders() {
 
         const statuses = {
             pending_payment: ["Ожидает оплаты Stars", "pending"],
+            checkout_pending: ["Открыто окно оплаты", "pending"],
             paid: ["Оплачен · ожидает обработки", "success"],
             refund_pending: ["Возврат Stars обрабатывается", "pending"],
             refunded: ["Stars возвращены", "neutral"],
@@ -292,7 +293,7 @@ async function showSellerOrders() {
                     <h3>${escapeHTML(order.item || "Товар")}</h3>
                     <p class="order-date">${escapeHTML(dateLabel)}</p>
                     <p class="order-date">Покупатель ID: ${Number(order.buyer_id) || "—"}</p>
-                    <p class="order-date">${["paid", "accepted", "awaiting_confirmation", "completed"].includes(order.status) ? "Оплата Telegram Stars подтверждена сервером." : order.status === "refunded" ? "Stars возвращены покупателю." : order.status === "pending_payment" ? "Ожидается оплата покупателя." : ""}</p>
+                    <p class="order-date">${["paid", "accepted", "awaiting_confirmation", "completed"].includes(order.status) ? "Оплата Telegram Stars подтверждена сервером." : order.status === "refunded" ? "Stars возвращены покупателю." : ["pending_payment", "checkout_pending"].includes(order.status) ? "Ожидается оплата покупателя." : ""}</p>
                 </article>
             `;
         }).join("");

@@ -98,6 +98,13 @@ async function showFavorites() {
         favorites.includes(Number(item.id))
     );
 
+    const categoryIcons = {
+        stars: "✦",
+        nft: "◇",
+        numbers: "▣",
+        usernames: "＠"
+    };
+
     document.getElementById("app").innerHTML = `
         <div class="page favorites-page">
             <header>
@@ -111,22 +118,32 @@ async function showFavorites() {
             </div>
 
             <div class="products">
-                ${saved.length ? saved.map(item => `
-                    <article class="product kuro-product">
-                        <div class="product-art">
-                            <span>\${item.category === "stars" ? "✦" : item.category === "nft" ? "◇" : item.category === "numbers" ? "▣" : item.category === "usernames" ? "＠" : "♛"}</span>
-                            <small>ЛОТ #\${Number(item.id)}</small>
-                        </div>
-                        <h3>\${escapeHTML(item.title)}</h3>
-                        <p>\${escapeHTML(item.description)}</p>
-                        <div class="price">\${escapeHTML(item.price)}</div>
-                        <div class="product-card-actions">
-                            <button class="product-open" onclick="showProduct(\${Number(item.id)})">Подробнее <span>→</span></button>
-                            <button class="product-favorite" aria-label="Убрать из избранного"
-                                onclick="toggleFavorite(\${Number(item.id)});showFavorites()">♥</button>
-                        </div>
-                    </article>          </article>
-                `).join("") : `
+                ${saved.length ? saved.map(item => {
+                    const itemId = Number(item.id);
+                    const icon = categoryIcons[item.category] || "♛";
+                    const title = escapeHTML(item.title || "Товар без названия");
+                    const description = escapeHTML(item.description || "Описание не указано");
+                    const price = escapeHTML(item.price ?? "Цена не указана");
+
+                    return `
+                        <article class="product kuro-product favorites-product">
+                            <div class="product-art" aria-hidden="true">
+                                <span>${icon}</span>
+                                <small>ЛОТ #${itemId}</small>
+                            </div>
+                            <div class="favorites-product-content">
+                                <h3>${title}</h3>
+                                <p>${description}</p>
+                                <div class="price">${price}</div>
+                            </div>
+                            <div class="product-card-actions">
+                                <button class="product-open" onclick="showProduct(${itemId})">Подробнее <span>→</span></button>
+                                <button class="product-favorite is-favorite" aria-label="Убрать из избранного"
+                                    onclick="toggleFavorite(${itemId});showFavorites()">♥</button>
+                            </div>
+                        </article>
+                    `;
+                }).join("") : `
                     <div class="empty-state">
                         <span>♡</span>
                         <h3>Здесь пока пусто</h3>

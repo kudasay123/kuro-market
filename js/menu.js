@@ -51,6 +51,11 @@ function initKuroMenu() {
             <button class="kuro-menu-link kuro-menu-link-featured" type="button" onclick="closeMenu();showKuroHub()"><span class="kuro-menu-icon">✦</span><span><b>KURO HUB</b><small>Обзор аккаунта и достижения</small></span><i>›</i></button>
         </div>
 
+        <div class="kuro-menu-section">
+            <div class="kuro-menu-label">РЕПУТАЦИЯ</div>
+            <button class="kuro-menu-link kuro-menu-link-featured" type="button" onclick="closeMenu();showKuroTrust()"><span class="kuro-menu-icon">★</span><span><b>KURO TRUST</b><small>Рейтинг и отзывы по сделкам</small></span><i>›</i></button>
+        </div>
+
         <div class="kuro-menu-section kuro-menu-section-last">
             <div class="kuro-menu-label">АККАУНТ</div>
             <button class="kuro-menu-link" type="button" onclick="closeMenu();showProfile()"><span class="kuro-menu-icon">♙</span><span><b>Профиль и рейтинг</b><small>Отзывы и статистика</small></span><i>›</i></button>

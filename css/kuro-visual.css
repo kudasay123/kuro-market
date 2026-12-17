@@ -245,3 +245,32 @@ body{background:radial-gradient(ellipse at 50% 0%,#4b0928 0,transparent 42%),lin
 .kuro-hub-warning{grid-column:1/-1;padding:10px;border:1px solid #805b32;border-radius:11px;color:#f2cf9c;font-size:10px}
 @media(min-width:600px){.kuro-hub-actions{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:390px){.kuro-hub-header{padding:16px}.kuro-hub-header h1{font-size:25px}.kuro-hub-stats article{padding:12px}.kuro-hub-stats strong{font-size:24px}.kuro-hub-welcome{padding:13px}}
+
+
+/* KURO TRUST CENTER */
+.kuro-trust-page{padding-bottom:105px}
+.kuro-trust-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:12px 0 18px;padding:20px;border:1px solid #762044;border-radius:22px;background:radial-gradient(circle at 90% 10%,#7e123c55,transparent 38%),linear-gradient(145deg,#2b101e,#10090f)}
+.kuro-trust-header small,.kuro-trust-section-title small{color:#ff5b91;font-size:9px;font-weight:900;letter-spacing:1.5px}
+.kuro-trust-header h1{margin:9px 0 5px;color:#fff;font-size:28px}.kuro-trust-header h1 span{color:#ff176b}
+.kuro-trust-header p{margin:0;color:#c5a5b3;font-size:11px;line-height:1.5}
+.kuro-trust-header button{flex-shrink:0;padding:9px 11px;border:1px solid #70203e;border-radius:11px;background:#21101a;color:#ffeaf1;font-size:11px;font-weight:800}
+.kuro-trust-intro{display:flex;align-items:center;gap:12px;padding:15px;border:1px solid #70203e;border-radius:17px;background:linear-gradient(110deg,#351020,#170b13)}
+.kuro-trust-avatar{display:grid;place-items:center;flex:0 0 46px;height:46px;overflow:hidden;border-radius:14px;background:linear-gradient(145deg,#ff176b,#9d123f);color:#fff;font-size:23px}
+.kuro-trust-avatar img{width:100%;height:100%;object-fit:cover}
+.kuro-trust-intro>div:last-child{display:grid;gap:4px;min-width:0}
+.kuro-trust-intro small{color:#ff8bb0;font-size:8px;font-weight:900;letter-spacing:1px}
+.kuro-trust-intro strong{color:#fff;font-size:14px}.kuro-trust-intro span{color:#b99eaa;font-size:10px}
+.kuro-trust-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:13px 0}
+.kuro-trust-metrics article{display:grid;gap:6px;padding:15px;border:1px solid #67203d;border-radius:16px;background:linear-gradient(145deg,#26101c,#10090f)}
+.kuro-trust-metrics small{color:#c5a5b3;font-size:10px}.kuro-trust-metrics strong{color:#fff;font-size:27px}.kuro-trust-metrics span{color:#9f8491;font-size:9px}
+.kuro-trust-section{margin-top:24px}.kuro-trust-section-title{margin:0 2px 12px}.kuro-trust-section-title h2{margin:5px 0;color:#fff;font-size:19px}
+.kuro-trust-reviews{display:grid;gap:9px}.kuro-trust-review{padding:14px;border:1px solid #67203d;border-radius:15px;background:linear-gradient(145deg,#24101b,#10090f)}
+.kuro-trust-review-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.kuro-trust-review-top strong{color:#ff5b91;font-size:15px;letter-spacing:1px}.kuro-trust-review-top strong span{color:#6e4a5a}
+.kuro-trust-review-top small{color:#9f8491;font-size:9px}.kuro-trust-review p{margin:10px 0 0;color:#e6d2dc;font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+.kuro-trust-empty{padding:18px;border:1px dashed #762044;border-radius:15px;color:#b99eaa;font-size:11px;line-height:1.5;text-align:center}
+.kuro-trust-empty button{display:block;margin:12px auto 0;padding:10px 14px;border:1px solid #ff4b87;border-radius:11px;background:#a90043;color:#fff;font-weight:800}
+.kuro-trust-guides{display:grid;gap:8px}.kuro-trust-guides article{display:flex;align-items:center;gap:11px;padding:13px;border:1px solid #67203d;border-radius:14px;background:linear-gradient(145deg,#24101b,#10090f)}
+.kuro-trust-guides article>b{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:10px;background:#3a1025;color:#ff5b91;font-size:18px}
+.kuro-trust-guides article span{display:grid;gap:4px}.kuro-trust-guides strong{color:#fff;font-size:11px}.kuro-trust-guides small{color:#a98d9a;font-size:9px;line-height:1.45}
+.kuro-trust-note{margin:18px 3px;color:#8f7481;font-size:9px;line-height:1.55}
+@media(max-width:390px){.kuro-trust-header{padding:16px}.kuro-trust-header h1{font-size:24px}.kuro-trust-metrics article{padding:12px}.kuro-trust-metrics strong{font-size:24px}}

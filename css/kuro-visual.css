@@ -590,3 +590,15 @@ body.kuro-ultra-no-motion *,body.kuro-ultra-no-motion *::before,body.kuro-ultra-
   .category-grid .category h3 { font-size:13px; }
   .category-grid .category p { font-size:10px; }
 }
+
+
+/* Make the illustrated banner's "Разместить объявление" CTA interactive. */
+.kuro-menu-banner { position:relative; }
+.kuro-menu-banner .kuro-banner-sell-cta {
+  position:absolute; left:4.5%; top:78%; width:32%; height:14%;
+  padding:0; border:0; border-radius:999px; background:transparent;
+  cursor:pointer; z-index:2; -webkit-tap-highlight-color:transparent;
+}
+.kuro-menu-banner .kuro-banner-sell-cta:focus-visible {
+  outline:2px solid #fff; outline-offset:2px;
+}

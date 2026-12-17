@@ -112,19 +112,20 @@ async function showFavorites() {
 
             <div class="products">
                 ${saved.length ? saved.map(item => `
-                    <article class="product">
-                        <small class="muted">ЛОТ #${Number(item.id)}</small>
-                        <h3>${escapeHTML(item.title)}</h3>
-                        <p>${escapeHTML(item.description)}</p>
-                        <div class="price">${escapeHTML(item.price)}</div>
-                        <button onclick="showProduct(${Number(item.id)})">
-                            Подробнее
-                        </button>
-                        <button class="favorite-remove"
-                            onclick="toggleFavorite(${Number(item.id)});showFavorites()">
-                            Убрать из избранного
-                        </button>
-                    </article>
+                    <article class="product kuro-product">
+                        <div class="product-art">
+                            <span>\${item.category === "stars" ? "✦" : item.category === "nft" ? "◇" : item.category === "numbers" ? "▣" : item.category === "usernames" ? "＠" : "♛"}</span>
+                            <small>ЛОТ #\${Number(item.id)}</small>
+                        </div>
+                        <h3>\${escapeHTML(item.title)}</h3>
+                        <p>\${escapeHTML(item.description)}</p>
+                        <div class="price">\${escapeHTML(item.price)}</div>
+                        <div class="product-card-actions">
+                            <button class="product-open" onclick="showProduct(\${Number(item.id)})">Подробнее <span>→</span></button>
+                            <button class="product-favorite" aria-label="Убрать из избранного"
+                                onclick="toggleFavorite(\${Number(item.id)});showFavorites()">♥</button>
+                        </div>
+                    </article>          </article>
                 `).join("") : `
                     <div class="empty-state">
                         <span>♡</span>

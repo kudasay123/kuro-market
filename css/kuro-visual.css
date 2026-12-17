@@ -156,3 +156,39 @@ body{background:radial-gradient(ellipse at 50% 0%,#4b0928 0,transparent 42%),lin
 .kuro-listing-preview .product-art{height:auto;aspect-ratio:16/7;margin:12px 0;border:1px solid #762044;border-radius:14px;overflow:hidden}
 .kuro-listing-preview .kuro-generated-art{min-height:0}
 @media(max-width:390px){.product-art-large{aspect-ratio:16/8}}
+
+/* KURO SELLER CONTROL CENTER */
+.kuro-seller-dashboard{padding-bottom:90px}
+.kuro-dashboard-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:12px 0 20px;padding:20px;border:1px solid #762044;border-radius:22px;background:linear-gradient(145deg,#2b101e,#10090f);box-shadow:0 10px 28px #0006}
+.kuro-dashboard-header small,.kuro-dashboard-section-head small{color:#ff5b91;font-size:9px;font-weight:900;letter-spacing:1.5px}
+.kuro-dashboard-header h1{margin:9px 0 6px;color:#fff;font-size:25px}
+.kuro-dashboard-header p{margin:0;color:#b99eaa;font-size:12px;line-height:1.5}
+.kuro-dashboard-back,.kuro-dashboard-toolbar button,.kuro-dashboard-section-head button{flex-shrink:0;padding:9px 11px;border:1px solid #70203e;border-radius:11px;background:#21101a;color:#ffeaf1;font-size:11px;font-weight:800}
+.kuro-dashboard-loading,.kuro-dashboard-error,.kuro-dashboard-empty{padding:22px;border:1px solid #67203d;border-radius:17px;background:linear-gradient(145deg,#24101b,#100a10);color:#c9aab8;text-align:center}
+.kuro-dashboard-error h3{color:#fff}.kuro-dashboard-error button{margin-top:12px;padding:12px 16px;border:1px solid #ff4b87;border-radius:12px;background:#a90043;color:white}
+.kuro-dashboard-toolbar{display:flex;align-items:center;justify-content:space-between;margin:0 2px 12px;color:#d8b9c7;font-size:12px}
+.kuro-dashboard-warning{padding:11px;border:1px solid #805b32;border-radius:12px;background:#2a1c12;color:#f2cf9c;font-size:11px}
+.kuro-dashboard-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kuro-dashboard-stats article{display:grid;gap:6px;min-width:0;padding:15px;border:1px solid #67203d;border-radius:16px;background:linear-gradient(145deg,#26101c,#10090f)}
+.kuro-dashboard-stats small{color:#c5a5b3;font-size:10px}.kuro-dashboard-stats strong{color:#fff;font-size:29px;line-height:1}.kuro-dashboard-stats span{color:#9f8491;font-size:9px}
+.kuro-dashboard-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 24px}
+.kuro-dashboard-shortcuts button{display:grid;justify-items:center;gap:7px;min-width:0;min-height:78px;padding:11px 5px;border:1px solid #752044;border-radius:15px;background:linear-gradient(145deg,#351020,#170b13);color:#fff;font-size:10px;font-weight:800}
+.kuro-dashboard-shortcuts b{color:#ff4b87;font-size:23px}
+.kuro-dashboard-section{margin-top:22px}
+.kuro-dashboard-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.kuro-dashboard-section-head h2{margin:5px 0;color:#fff;font-size:19px}
+.kuro-dashboard-listing,.kuro-dashboard-order{margin:9px 0;padding:15px;border:1px solid #67203d;border-radius:16px;background:linear-gradient(145deg,#24101b,#10090f)}
+.kuro-dashboard-listing-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#ff5b91;font-size:9px;font-weight:900;letter-spacing:1px}
+.kuro-dashboard-pill{padding:5px 9px;border:1px solid #704052;border-radius:20px;background:#24131c;color:#d9b6c5;font-size:9px;letter-spacing:0}
+.kuro-dashboard-pill.is-active{border-color:#286d50;background:#10281d;color:#a7e4c0}
+.kuro-dashboard-listing h3{margin:12px 0 6px;color:#fff;font-size:15px}
+.kuro-dashboard-listing p,.kuro-dashboard-order p{margin:0;color:#b99eaa;font-size:11px;line-height:1.5}
+.kuro-dashboard-actions{display:flex;gap:8px;margin-top:13px}
+.kuro-dashboard-actions button{flex:1;min-height:38px;padding:8px;border:1px solid #752344;border-radius:10px;background:#321222;color:#fff;font-size:11px;font-weight:800}
+.kuro-dashboard-order{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.kuro-dashboard-order>div{display:grid;gap:4px;flex:1;min-width:90px}
+.kuro-dashboard-order b{color:#fff;font-size:12px}.kuro-dashboard-order small{color:#9f8491;font-size:9px}
+.kuro-dashboard-order>span{padding:5px 8px;border-radius:20px;background:#351020;color:#f6c2d4;font-size:9px}
+.kuro-dashboard-order p{flex-basis:100%}
+.kuro-dashboard-note{margin:20px 4px;color:#8f7481;font-size:10px;line-height:1.5}
+@media(max-width:390px){.kuro-dashboard-header{padding:16px}.kuro-dashboard-header h1{font-size:21px}.kuro-dashboard-back{padding:8px;font-size:10px}.kuro-dashboard-stats article{padding:12px}.kuro-dashboard-stats strong{font-size:25px}}

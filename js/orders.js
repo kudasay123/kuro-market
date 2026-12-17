@@ -10,13 +10,11 @@ async function showMyOrders() {
                 <div class="logo">KURO<span>.</span>MARKET</div>
                 <button class="profile" onclick="goHome()">← Назад</button>
             </header>
-
             <div class="page-heading">
                 <span class="page-eyebrow">ВАША АКТИВНОСТЬ</span>
                 <h2>Мои заказы</h2>
-                <p class="muted">История ваших сделок</p>
+                <p class="muted">История заказов и подтверждение завершённых сделок</p>
             </div>
-
             <div id="ordersList" class="orders-list">
                 <p class="muted">Загрузка заказов...</p>
             </div>
@@ -26,18 +24,15 @@ async function showMyOrders() {
     try {
         const result = await apiRequest("/orders");
         const container = document.getElementById("ordersList");
-
         if (!container) return;
 
         if (!Array.isArray(result) || !result.length) {
             container.innerHTML = `
                 <div class="empty-state">
-                    <span>◈</span>
-                    <h3>Заказов пока нет</h3>
+                    <span>◈</span><h3>Заказов пока нет</h3>
                     <p>Ваши сделки будут отображаться здесь.</p>
                     <button onclick="goHome()">Перейти в каталог</button>
-                </div>
-            `;
+                </div>`;
             return;
         }
 
@@ -54,13 +49,31 @@ async function showMyOrders() {
             const date = order.created_at ? new Date(order.created_at) : null;
             const dateLabel = date && !Number.isNaN(date.getTime())
                 ? date.toLocaleString("ru-RU", {
-                    day: "2-digit",
-                    month: "2-digit",
-                    year: "numeric",
-                    hour: "2-digit",
-                    minute: "2-digit"
+                    day: "2-digit", month: "2-digit", year: "numeric",
+                    hour: "2-digit", minute: "2-digit"
                 })
                 : "Дата не указана";
+
+            let action = "";
+            if (order.status === "awaiting_confirmation") {
+                action = `<button class="product-open" onclick="confirmBuyerOrder(${Number(order.id)})">Подтвердить завершение</button>`;
+            } else if (order.status === "completed" && !order.has_review) {
+                action = `
+                    <div class="order-review-form">
+                        <label for="reviewRating${Number(order.id)}">Оценка продавца</label>
+                        <select id="reviewRating${Number(order.id)}">
+                            <option value="5">★★★★★ — Отлично</option>
+                            <option value="4">★★★★ — Хорошо</option>
+                            <option value="3">★★★ — Нормально</option>
+                            <option value="2">★★ — Плохо</option>
+                            <option value="1">★ — Очень плохо</option>
+                        </select>
+                        <textarea id="reviewComment${Number(order.id)}" maxlength="500" placeholder="Комментарий (необязательно)"></textarea>
+                        <button class="product-open" onclick="submitOrderReview(${Number(order.id)})">Оставить отзыв</button>
+                    </div>`;
+            } else if (order.status === "completed" && order.has_review) {
+                action = '<p class="order-date">✓ Вы уже оставили отзыв.</p>';
+            }
 
             return `
                 <article class="order-card">
@@ -70,11 +83,10 @@ async function showMyOrders() {
                     </div>
                     <h3>${escapeHTML(order.item || "Товар")}</h3>
                     <p class="order-date">${escapeHTML(dateLabel)}</p>
-                    <p class="order-date">Оплата не производилась через KURO MARKET.</p>
-                </article>
-            `;
+                    <p class="order-date">Оплата через KURO MARKET не производилась.</p>
+                    ${action}
+                </article>`;
         }).join("");
-
     } catch (error) {
         const container = document.getElementById("ordersList");
         if (container) {
@@ -83,9 +95,43 @@ async function showMyOrders() {
                     <h3>Не удалось загрузить заказы</h3>
                     <p>${escapeHTML(error.message || "Проверьте соединение и попробуйте позже.")}</p>
                     <button onclick="showMyOrders()">Повторить</button>
-                </div>
-            `;
+                </div>`;
         }
+    }
+}
+
+async function confirmBuyerOrder(orderId) {
+    if (!Number.isInteger(Number(orderId)) || Number(orderId) < 1) return;
+    try {
+        await apiRequest(`/orders/${Number(orderId)}/confirm`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({})
+        });
+        tg.showAlert("Сделка подтверждена. Теперь можно оценить продавца.");
+        await showMyOrders();
+    } catch (error) {
+        tg.showAlert(error.message || "Не удалось подтвердить заказ.");
+    }
+}
+
+async function submitOrderReview(orderId) {
+    const rating = Number(document.getElementById(`reviewRating${Number(orderId)}`)?.value);
+    const comment = document.getElementById(`reviewComment${Number(orderId)}`)?.value || "";
+    if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+        tg.showAlert("Выберите оценку от 1 до 5.");
+        return;
+    }
+    try {
+        await apiRequest(`/orders/${Number(orderId)}/review`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ rating, comment })
+        });
+        tg.showAlert("Спасибо! Отзыв опубликован.");
+        await showMyOrders();
+    } catch (error) {
+        tg.showAlert(error.message || "Не удалось отправить отзыв.");
     }
 }
 

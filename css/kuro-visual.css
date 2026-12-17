@@ -351,3 +351,5 @@ body{background:radial-gradient(ellipse at 50% 0%,#4b0928 0,transparent 42%),lin
 body.kuro-ultra-compact .kuro-ultra-grid{gap:6px}body.kuro-ultra-compact .kuro-ultra-grid button{min-height:82px;padding:10px}
 @media(min-width:600px){.kuro-ultra-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.kuro-ultra-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:390px){.kuro-ultra-hero{padding:15px}.kuro-ultra-hero h1{font-size:24px}}
+
+body.kuro-ultra-no-motion *,body.kuro-ultra-no-motion *::before,body.kuro-ultra-no-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}

@@ -332,52 +332,92 @@ async function showMyListings(){
  }
 
  document.getElementById("app").innerHTML=`
-  <header>
-   <div class="logo">KURO<span>.</span>MARKET</div>
-   <button class="profile" onclick="goHome()">← Назад</button>
-  </header>
-  <h2>▣ Мои объявления</h2>
-  <div id="myListingsList" class="kuro-my-listings">Загрузка объявлений...</div>
+  <main class="page kuro-listing-center">
+   <header class="kuro-listing-header">
+    <div><small>KURO MARKET / SELLER WORKSPACE</small><h1>KURO <span>LISTING CENTER</span></h1><p>Управляй своими объявлениями в одном месте.</p></div>
+    <button type="button" onclick="goHome()">← Назад</button>
+   </header>
+   <section class="kuro-listing-summary" id="kuroListingSummary">
+    <article><small>Всего лотов</small><strong>—</strong></article>
+    <article><small>Активные</small><strong>—</strong></article>
+    <article><small>Скрытые</small><strong>—</strong></article>
+   </section>
+   <div class="kuro-listing-toolbar">
+    <label class="kuro-listing-search"><span>⌕</span><input id="kuroListingQuery" type="search" placeholder="Найти объявление..." autocomplete="off"></label>
+    <button type="button" class="kuro-listing-refresh" onclick="showMyListings()">↻ Обновить</button>
+   </div>
+   <div class="kuro-listing-filters" role="group" aria-label="Фильтр объявлений">
+    <button type="button" class="is-active" data-listing-filter="all">Все</button>
+    <button type="button" data-listing-filter="active">Активные</button>
+    <button type="button" data-listing-filter="hidden">Скрытые</button>
+    <button type="button" data-listing-filter="other">Другие</button>
+   </div>
+   <div class="kuro-listing-sort"><label for="kuroListingSort">Сортировка</label><select id="kuroListingSort"><option value="newest">Сначала новые</option><option value="oldest">Сначала старые</option><option value="price-low">Цена: ниже</option><option value="price-high">Цена: выше</option><option value="title">По названию</option></select></div>
+   <div id="myListingsList" class="kuro-my-listings"><div class="kuro-listing-state">Загружаем объявления...</div></div>
+   <button type="button" class="kuro-listing-create" onclick="showCreateListing()">＋ Создать объявление</button>
+   <p class="kuro-listing-note">Фильтры и сортировка работают по загруженным объявлениям. Изменения статуса и удаление отправляются на сервер только после твоего нажатия.</p>
+  </main>
  `;
 
  try{
   const result=await apiRequest("/my-listings");
-  window.myListingsCache = Array.isArray(result) ? result : [];
-  const container=document.getElementById("myListingsList");
-
-
-  if(!result.length){
-   container.textContent="У вас пока нет объявлений.";
-   return;
+  window.myListingsCache=Array.isArray(result)?result:[];
+  const summary=document.getElementById("kuroListingSummary");
+  if(summary){
+   const active=window.myListingsCache.filter(x=>x.status==="active").length;
+   const hidden=window.myListingsCache.filter(x=>x.status==="hidden").length;
+   summary.innerHTML='<article><small>Всего лотов</small><strong>'+window.myListingsCache.length+'</strong></article><article><small>Активные</small><strong>'+active+'</strong></article><article><small>Скрытые</small><strong>'+hidden+'</strong></article>';
   }
-
-  container.innerHTML=result.map(item=>`
-   <section class="kuro-owned-listing">
-    <div class="kuro-owned-top"><small>ЛОТ #${Number(item.id)}</small><span class="kuro-owned-status">${escapeHTML(item.status)}</span></div>
-    <h3 style="color:#fff">${escapeHTML(item.title)}</h3>
-    <p style="color:#aaa">${escapeHTML(item.category)}</p>
-    <p style="color:#ddd">${escapeHTML(item.description)}</p>
-    <p class="kuro-owned-price">${escapeHTML(item.price)}</p>
-    <small style="color:#aaa">Статус: ${escapeHTML(item.status)}</small>
-    ${["active","hidden"].includes(item.status) ? `
-    <button onclick="toggleListingVisibility(${Number(item.id)}, '${item.status === "active" ? "hidden" : "active"}')"
-     class="kuro-owned-action secondary">
-     ${item.status === "active" ? "Скрыть объявление" : "Опубликовать"}
-    </button>` : ""}
-    <button onclick="editMyListing(${Number(item.id)})"
-     class="kuro-owned-action secondary">
-     Редактировать
-    </button>
-    <button onclick="deleteMyListing(${Number(item.id)})"
-     class="kuro-owned-action danger">
-     Удалить объявление
-    </button>
-   </section>
-  `).join("");
-
+  const container=document.getElementById("myListingsList");
+  if(!container)return;
+  let filter="all";
+  const statusLabel=value=>({active:"Активно",hidden:"Скрыто",pending:"На проверке",sold:"Продано",rejected:"Отклонено"}[value]||String(value||"Статус не указан"));
+  const priceValue=item=>{const n=String(item.price||"").replace(",",".").match(/[0-9]+(?:\.[0-9]+)?/);return n?Number(n[0]):0;};
+  function render(){
+   const query=(document.getElementById("kuroListingQuery")?.value||"").trim().toLocaleLowerCase("ru");
+   const sort=document.getElementById("kuroListingSort")?.value||"newest";
+   let items=window.myListingsCache.filter(item=>{
+    const text=[item.title,item.description,item.category,item.id,item.status].join(" ").toLocaleLowerCase("ru");
+    const statusMatch=filter==="all"||(filter==="other"?!["active","hidden"].includes(item.status):item.status===filter);
+    return statusMatch&&text.includes(query);
+   });
+   items.sort((a,b)=>{
+    if(sort==="oldest")return Number(a.id)-Number(b.id);
+    if(sort==="price-low")return priceValue(a)-priceValue(b);
+    if(sort==="price-high")return priceValue(b)-priceValue(a);
+    if(sort==="title")return String(a.title||"").localeCompare(String(b.title||""),"ru");
+    return Number(b.id)-Number(a.id);
+   });
+   if(!items.length){
+    container.innerHTML='<div class="kuro-listing-state"><b>Ничего не найдено</b><span>'+(window.myListingsCache.length?'Измени запрос или фильтр.':'У тебя пока нет объявлений.')+'</span>'+(window.myListingsCache.length?'<button type="button" onclick="document.getElementById(\'kuroListingQuery\').value=\'\';document.querySelector(\'[data-listing-filter=all]\').click()">Сбросить фильтры</button>':'<button type="button" onclick="showCreateListing()">Создать первый лот</button>')+'</div>';
+    return;
+   }
+   container.innerHTML=items.map(item=>`
+    <section class="kuro-owned-listing">
+     <div class="kuro-owned-top"><small>ЛОТ #${Number(item.id)}</small><span class="kuro-owned-status" data-status="${escapeHTML(item.status)}">${escapeHTML(statusLabel(item.status))}</span></div>
+     <h3>${escapeHTML(item.title)}</h3>
+     <p class="kuro-owned-category">${escapeHTML(item.category)}</p>
+     <p class="kuro-owned-description">${escapeHTML(item.description)}</p>
+     <p class="kuro-owned-price">${escapeHTML(item.price)}</p>
+     <div class="kuro-owned-actions">
+      ${["active","hidden"].includes(item.status)?`<button onclick="toggleListingVisibility(${Number(item.id)}, '${item.status==="active"?"hidden":"active"}')" class="kuro-owned-action secondary">${item.status==="active"?"Скрыть объявление":"Опубликовать"}</button>`:""}
+      <button onclick="editMyListing(${Number(item.id)})" class="kuro-owned-action secondary">Редактировать</button>
+      <button onclick="deleteMyListing(${Number(item.id)})" class="kuro-owned-action danger">Удалить объявление</button>
+     </div>
+    </section>
+   `).join("");
+  }
+  document.getElementById("kuroListingQuery")?.addEventListener("input",render);
+  document.getElementById("kuroListingSort")?.addEventListener("change",render);
+  document.querySelectorAll("[data-listing-filter]").forEach(button=>button.addEventListener("click",()=>{
+   filter=button.dataset.listingFilter;
+   document.querySelectorAll("[data-listing-filter]").forEach(x=>x.classList.toggle("is-active",x===button));
+   render();
+  }));
+  render();
  }catch(error){
   const container=document.getElementById("myListingsList");
-  if(container) container.textContent="Ошибка соединения с сервером.";
+  if(container)container.innerHTML='<div class="kuro-listing-state"><b>Не удалось загрузить объявления</b><span>'+escapeHTML(error.message||"Ошибка соединения с сервером.")+'</span><button type="button" onclick="showMyListings()">Повторить</button></div>';
  }
 }
 

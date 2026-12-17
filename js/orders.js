@@ -38,6 +38,7 @@ async function showMyOrders() {
 
         const statuses = {
             pending_payment: ["Ожидает оплаты Stars", "pending"],
+            checkout_pending: ["Открыто окно оплаты", "pending"],
             paid: ["Оплачен · ожидает продавца", "success"],
             refund_pending: ["Возврат Stars обрабатывается", "pending"],
             refunded: ["Stars возвращены", "neutral"],
@@ -61,8 +62,12 @@ async function showMyOrders() {
                 : "Дата не указана";
 
             let action = "";
-            if (order.status === "pending_payment" && order.payments_enabled) {
+            const checkoutExpired = order.status === "checkout_pending" && order.checkout_started_at &&
+                Date.now() - new Date(order.checkout_started_at).getTime() > 10 * 60 * 1000;
+            if ((order.status === "pending_payment" || checkoutExpired) && order.payments_enabled) {
                 action = `<button class="product-open" onclick="payForOrder(${Number(order.id)})">Оплатить ${Number(order.amount_stars) || ""} ⭐</button>`;
+            } else if (order.status === "checkout_pending") {
+                action = '<p class="order-date">Окно оплаты уже открыто. Если вы его закрыли, повторная попытка станет доступна позже.</p>';
             } else if (order.status === "pending_payment") {
                 action = '<p class="order-date">Оплата временно отключена администратором.</p>';
             } else if (order.status === "awaiting_confirmation") {

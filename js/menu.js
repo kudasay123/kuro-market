@@ -51,6 +51,7 @@ function initKuroMenu() {
         <span class="kuro-menu-account-copy"><b>${kuroMenuEscape(displayName)}</b><small>${kuroMenuEscape(subtitle)}</small></span>
         <span class="kuro-menu-arrow">›</span>
       </button>
+      <button class="kuro-menu-15" type="button" onclick="closeMenu();showKuro15()"> <span class="kuro-menu-15-mark">15</span><span><small>ULTIMATE EVOLUTION</small><b>KURO MARKET 15.0</b><em>Новый центр управления маркетом</em></span><strong>ОТКРЫТЬ →</strong></button>
       <button class="kuro-menu-ultra" type="button" onclick="closeMenu();showKuroUltra()">
         <span class="kuro-menu-ultra-mark">♛</span>
         <span><small>MEGA CONTROL CENTER</small><b>KURO ULTRA 10.0</b><em>Все инструменты аккаунта в одном месте</em></span>

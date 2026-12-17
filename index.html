@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="css/components.css">
 <link rel="stylesheet" href="css/pages.css?v=2">
 <link rel="stylesheet" href="css/layout.css?v=2">
+<link rel="stylesheet" href="css/kuro-visual.css?v=1">
 </head>
 <body>
 
@@ -21,13 +22,21 @@
   <button class="top-profile" onclick="showProfile()">♙</button>
 </header>
 
-<section class="welcome-panel">
-  <div class="welcome-label">KURO MARKET · VERSION 3.0</div>
-  <h1>Цифровой рынок.<br><span>Новый уровень.</span></h1>
-  <p>Находи редкое, сохраняй интересное<br>и управляй своими объявлениями.</p>
-  <div class="welcome-decoration">KURO<br><span>MARKET</span></div>
-  <button onclick="showCreateListing()" class="welcome-button">＋ Разместить объявление</button>
+<section class="welcome-panel kuro-hero">
+  <div class="kuro-hero-copy">
+    <div class="welcome-label">♛ KURO MARKET 3.0</div>
+    <h1>KURO<br><span>MARKET</span></h1>
+    <p>Быстро. Выгодно. Надёжно.</p>
+    <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})" class="welcome-button">Перейти в каталог <b>→</b></button>
+  </div>
+  <div class="welcome-decoration" aria-hidden="true">KURO<br><span>MARKET</span></div>
+  <div class="kuro-hero-orbit" aria-hidden="true"><span>♛</span><i>✦</i></div>
 </section>
+<div class="kuro-quick-actions">
+  <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})"><span>🛒</span>Каталог</button>
+  <button onclick="showCreateListing()"><span>＋</span>Создать объявление</button>
+  <button onclick="showSellerOrders()"><span>ϟ</span>Мои продажи</button>
+</div>
 
 <div class="section-heading">
   <div><small>DISCOVER</small><h2>Найти товар</h2></div>

@@ -46,6 +46,7 @@ function initKuroMenu() {
         <div class="logo">KURO<span>.</span>MARKET <small>16.0</small></div>
         <button class="kuro-menu-close" type="button" aria-label="Закрыть меню" onclick="closeMenu()">×</button>
       </div>
+      <div class="kuro-menu-banner" role="img" aria-label="KURO MARKET — баннер"><img src="assets/kuro-banner.svg" alt="KURO MARKET"></div>
       <button class="kuro-menu-account" type="button" onclick="closeMenu();showProfile()">
         <span class="kuro-menu-avatar">${avatar}</span>
         <span class="kuro-menu-account-copy"><b>${kuroMenuEscape(displayName)}</b><small>${kuroMenuEscape(subtitle)}</small></span>

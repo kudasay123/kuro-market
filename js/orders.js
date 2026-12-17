@@ -62,12 +62,10 @@ async function showMyOrders() {
                 : "Дата не указана";
 
             let action = "";
-            const checkoutExpired = order.status === "checkout_pending" && order.checkout_started_at &&
-                Date.now() - new Date(order.checkout_started_at).getTime() > 10 * 60 * 1000;
-            if ((order.status === "pending_payment" || checkoutExpired) && order.payments_enabled) {
+            if (order.status === "pending_payment" && order.payments_enabled) {
                 action = `<button class="product-open" onclick="payForOrder(${Number(order.id)})">Оплатить ${Number(order.amount_stars) || ""} ⭐</button>`;
             } else if (order.status === "checkout_pending") {
-                action = '<p class="order-date">Окно оплаты уже открыто. Если вы его закрыли, повторная попытка станет доступна позже.</p>';
+                action = `<button class="product-open" onclick="cancelCheckoutAttempt(${Number(order.id)})">Отменить попытку оплаты</button>`;
             } else if (order.status === "pending_payment") {
                 action = '<p class="order-date">Оплата временно отключена администратором.</p>';
             } else if (order.status === "awaiting_confirmation") {
@@ -114,6 +112,22 @@ async function showMyOrders() {
                     <button onclick="showMyOrders()">Повторить</button>
                 </div>`;
         }
+    }
+}
+
+async function cancelCheckoutAttempt(orderId) {
+    const id = Number(orderId);
+    if (!Number.isInteger(id) || id < 1) return;
+    try {
+        await apiRequest(`/orders/${id}/cancel-checkout`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({})
+        });
+        tg.showAlert("Попытка оплаты отменена. Теперь можно создать новый счёт.");
+        await showMyOrders();
+    } catch (error) {
+        tg.showAlert(error.message || "Не удалось отменить попытку оплаты.");
     }
 }
 

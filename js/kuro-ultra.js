@@ -4,6 +4,8 @@ function saveKuroUltraPrefs(prefs){localStorage.setItem(KURO_ULTRA_KEY,JSON.stri
 function showKuroUltra(){
  const user=window.Telegram?.WebApp?.initDataUnsafe?.user||{};
  const prefs=getKuroUltraPrefs();
+ document.body.classList.toggle("kuro-ultra-compact",!!prefs.compact);
+ document.body.classList.toggle("kuro-ultra-no-motion",prefs.motion===false);
  const app=document.getElementById("app");
  if(!app)return;
  app.innerHTML=`
@@ -34,9 +36,9 @@ async function showKuroUltraSection(section){
   return;
  }
  if(section==="collections"){
-  const fav=Array.isArray(window.favorites)?window.favorites:[];
+  const fav=typeof favorites!=="undefined"&&Array.isArray(favorites)?favorites:[];
   const recent=typeof getRecentListingIds==="function"?getRecentListingIds():[];
-  const favItems=(window.listings||[]).filter(x=>fav.includes(Number(x.id)));
+  const favItems=(typeof listings!=="undefined"?listings:[]).filter(x=>fav.includes(Number(x.id)));
   const recentItems=(window.listings||[]).filter(x=>recent.includes(Number(x.id)));
   const render=(items)=>items.length?items.map(x=>`<button class="kuro-ultra-listing" onclick="showProduct(${Number(x.id)})"><span>${escapeHTML(x.title||"Объявление")}</span><b>${escapeHTML(x.price||"Цена не указана")} →</b></button>`).join(""):'<p class="kuro-ultra-muted">Пока здесь пусто.</p>';
   root.innerHTML=`<section class="kuro-ultra-panel"><small>YOUR COLLECTIONS</small><h2>Мои подборки</h2><h3>Избранное · ${fav.length}</h3>${render(favItems)}<h3>Недавно просмотренные · ${recent.length}</h3>${render(recentItems)}<p class="kuro-ultra-muted">Список строится из объявлений, доступных в текущем каталоге.</p></section>`;return;
@@ -58,8 +60,8 @@ async function showKuroUltraSection(section){
   const data=results.map(r=>r.status==="fulfilled"?(Array.isArray(r.value)?r.value:(r.value?.items||r.value?.orders||[])):[]);
   const listingCount=data[0].length, salesCount=data[1].length, purchaseCount=data[2].length;
   const errors=results.filter(r=>r.status==="rejected").length;
-  root.innerHTML=`<section class="kuro-ultra-panel"><small>ACCOUNT INSIGHTS</small><h2>Твоя аналитика</h2><div class="kuro-ultra-metrics"><article><small>Мои объявления</small><b>${listingCount}</b></article><article><small>Продажи</small><b>${salesCount}</b></article><article><small>Покупки</small><b>${purchaseCount}</b></article><article><small>Избранное</small><b>${(window.favorites||[]).length}</b></article></div>${errors?`<p class="kuro-ultra-muted">Часть данных недоступна (${errors}/3 запросов). Обнови раздел позже.</p>`:""}<button class="kuro-ultra-action" onclick="showKuroUltraSection('analytics')">Обновить данные</button></section>`;
+  root.innerHTML=`<section class="kuro-ultra-panel"><small>ACCOUNT INSIGHTS</small><h2>Твоя аналитика</h2><div class="kuro-ultra-metrics"><article><small>Мои объявления</small><b>${listingCount}</b></article><article><small>Продажи</small><b>${salesCount}</b></article><article><small>Покупки</small><b>${purchaseCount}</b></article><article><small>Избранное</small><b>${(typeof favorites!=="undefined"&&Array.isArray(favorites)?favorites.length:0)}</b></article></div>${errors?`<p class="kuro-ultra-muted">Часть данных недоступна (${errors}/3 запросов). Обнови раздел позже.</p>`:""}<button class="kuro-ultra-action" onclick="showKuroUltraSection('analytics')">Обновить данные</button></section>`;
  }
 }
-function setKuroUltraPref(key,value){const p=getKuroUltraPrefs();p[key]=value;saveKuroUltraPrefs(p)}
+function setKuroUltraPref(key,value){const p=getKuroUltraPrefs();p[key]=value;saveKuroUltraPrefs(p);document.body.classList.toggle("kuro-ultra-compact",!!p.compact);document.body.classList.toggle("kuro-ultra-no-motion",p.motion===false)}
 function toggleKuroBoostTask(index,checked){const p=getKuroUltraPrefs();const done=Array.isArray(p.boostDone)?p.boostDone:[];p.boostDone=checked?[...new Set([...done,index])]:done.filter(x=>x!==index);saveKuroUltraPrefs(p);showKuroUltraSection("boost")}

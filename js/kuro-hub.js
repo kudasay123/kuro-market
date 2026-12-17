@@ -15,6 +15,10 @@ async function showKuroHub() {
                 <div><small>ДОБРО ПОЖАЛОВАТЬ</small><h2>${escapeHTML(name)}</h2><p>${user?.username ? "@"+escapeHTML(user.username) : "KURO MEMBER"}</p></div>
                 <span class="kuro-hub-member">MEMBER</span>
             </section>
+            <button class="kuro-trust-hub-cta kuro-activity-hub-cta" type="button" onclick="showKuroActivity()">
+                <span class="kuro-trust-hub-icon">◷</span>
+                <span><small>ЗАКАЗЫ И СОБЫТИЯ</small><strong>Открыть KURO ACTIVITY</strong><em>Вся активность аккаунта →</em></span>
+            </button>
             <button class="kuro-trust-hub-cta" type="button" onclick="showKuroTrust()">
                 <span class="kuro-trust-hub-icon">★</span>
                 <span><small>РЕПУТАЦИЯ И ОТЗЫВЫ</small><strong>Открыть KURO TRUST</strong><em>Посмотреть рейтинг и отзывы →</em></span>

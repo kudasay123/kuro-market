@@ -243,3 +243,25 @@
     width: 100%;
     max-width: 280px;
 }
+
+
+/* KURO MARKET 3.0 — unified premium visual system */
+:root { --bg:#0b090e; --surface:#151119; --surface-2:#211720; --border:#382832; --accent:#bd304e; --accent-light:#ed6682; --text:#f7f1f4; --muted:#a0959f; --radius:19px; }
+body { background:radial-gradient(ellipse at 50% -12%,rgba(183,45,78,.2),transparent 48%),radial-gradient(ellipse at 100% 45%,rgba(93,34,62,.09),transparent 40%),#0b090e; }
+.welcome-panel { background:radial-gradient(circle at 90% 10%,rgba(222,70,103,.25),transparent 34%),linear-gradient(135deg,#351522 0%,#1c121b 58%,#100e14 100%);border-color:#633044;box-shadow:0 18px 42px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.035); }
+.welcome-button,.nav-sell { background:linear-gradient(135deg,#df4969,#8e203d);box-shadow:0 7px 22px rgba(189,48,78,.25); }
+.search-wrap,.filter-row input,.filter-row select { background:rgba(24,19,27,.92);border-color:#3b2b37; }
+.category-grid .category,.product,.order-card,.profile-stat-v2,.profile-review-v2 { background:linear-gradient(145deg,rgba(32,24,34,.98),rgba(17,15,21,.98));border-color:#3c2b38;box-shadow:0 9px 24px rgba(0,0,0,.16); }
+.category-grid .category.active { border-color:#d14b6b;box-shadow:0 0 0 1px rgba(237,102,130,.12),0 8px 24px rgba(150,35,65,.12); }
+.catalog-tools { display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-2px 0 13px;color:var(--muted);font-size:11px; }
+.catalog-tools button { padding:7px 10px;border:1px solid #49313e;border-radius:9px;background:#1b151e;color:#e5a0b0;font-size:10px;font-weight:700; }
+.product-card-top { display:flex;align-items:center;justify-content:space-between;gap:8px; }
+.product-category-tag { max-width:75%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:5px 8px;border:1px solid #583044;border-radius:8px;background:#2b1722;color:#ed91a6;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.5px; }
+.product-favorite { margin-bottom:8px;background:#241a25 !important;border:1px solid #493344 !important;color:#e6cbd4 !important; }
+.product-favorite.is-favorite { background:#3a1928 !important;border-color:#8e3452 !important;color:#ff91aa !important; }
+.catalog-empty { grid-column:1/-1; }
+.bottom-nav { background:rgba(23,17,25,.94);border-color:#49313e;box-shadow:0 12px 40px #000b,0 0 22px rgba(139,35,67,.1);backdrop-filter:blur(22px); }
+.side-menu { background:linear-gradient(180deg,#171019,#0e0c12);border-color:#49313e; }
+.menu-user { background:linear-gradient(135deg,#2b1925,#17131b);border-color:#543144; }
+button:focus-visible,input:focus-visible,select:focus-visible { outline:2px solid #e45a78;outline-offset:2px; }
+@media(max-width:380px) { .catalog-tools {align-items:flex-start;flex-direction:column;} .welcome-panel h1 {font-size:26px;} }

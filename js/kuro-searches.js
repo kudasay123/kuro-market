@@ -20,11 +20,11 @@ function saveCurrentKuroSearch(){
 }
 function applyKuroSavedSearch(id){
  const item=getKuroSavedSearches().find(x=>Number(x.id)===Number(id));if(!item)return;
+ goHome();
  const set=(key,value)=>{const el=document.getElementById(key);if(el)el.value=value??"";};
  set("search",item.query);set("minPrice",item.min);set("maxPrice",item.max);set("sortProducts",item.sort||"newest");
  if(typeof selectedCategory!=="undefined")selectedCategory=item.category||"all";
  if(typeof catalogFeed!=="undefined")catalogFeed=item.feed||"all";
- goHome();
  document.querySelectorAll(".category[data-category]").forEach(el=>el.classList.toggle("active",el.dataset.category===(item.category||"all")));
  document.querySelectorAll(".kuro-discover-tools [data-feed]").forEach(el=>el.classList.toggle("is-active",el.dataset.feed===(item.feed||"all")));
  const title=document.getElementById("catalogFeedTitle");if(title)title.textContent=(item.feed==="favorites"?"Избранные объявления":item.feed==="recent"?"Недавно просмотренные":"Свежие объявления");

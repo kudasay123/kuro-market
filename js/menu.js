@@ -53,6 +53,7 @@ function initKuroMenu() {
       </button>
       <button class="kuro-menu-wallet" type="button" onclick="closeMenu();showKuroWallet()"><span>⭐</span><span><small>KURO WALLET</small><b>Мой баланс</b><em>Открыть кошелёк и операции</em></span><strong>—</strong></button>
       <button class="kuro-menu-referral" type="button" onclick="closeMenu();showKuroReferral()"><span>🎁</span><span><small>INVITE & EARN</small><b>KURO REFERRAL</b><em>Приглашай друзей и получай бонусы</em></span><strong>ОТКРЫТЬ →</strong></button>
+      <button class="kuro-menu-points" type="button" onclick="closeMenu();showKuroPointsStore()"><span>✦</span><span><small>REWARDS SHOP</small><b>KURO POINTS STORE</b><em>Трать баллы на награды</em></span><strong>ОТКРЫТЬ →</strong></button>
       <button class="kuro-menu-15" type="button" onclick="closeMenu();showKuro15()"> <span class="kuro-menu-15-mark">15</span><span><small>ULTIMATE EVOLUTION</small><b>KURO MARKET 15.0</b><em>Новый центр управления маркетом</em></span><strong>ОТКРЫТЬ →</strong></button>
       <button class="kuro-menu-ultra" type="button" onclick="closeMenu();showKuroUltra()">
         <span class="kuro-menu-ultra-mark">♛</span>

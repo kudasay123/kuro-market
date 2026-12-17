@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="css/components.css">
 <link rel="stylesheet" href="css/pages.css?v=2">
 <link rel="stylesheet" href="css/layout.css?v=2">
-<link rel="stylesheet" href="css/kuro-visual.css?v=1">
+<link rel="stylesheet" href="css/kuro-visual.css?v=2">
 </head>
 <body>
 
@@ -35,7 +35,7 @@
 <div class="kuro-quick-actions">
   <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})"><span>🛒</span>Каталог</button>
   <button onclick="showCreateListing()"><span>＋</span>Создать объявление</button>
-  <button onclick="showSellerOrders()"><span>ϟ</span>Мои продажи</button>
+  <button onclick="showSellerDashboard()"><span>♛</span>Кабинет продавца</button>
 </div>
 
 <div class="section-heading">
@@ -110,6 +110,7 @@
   </div>
   <div class="menu-label">НАВИГАЦИЯ</div>
   <button class="menu-link" onclick="closeMenu();goHome()">⌂ <span>Главная</span></button>
+  <button class="menu-link" onclick="closeMenu();showSellerDashboard()">♛ <span>Кабинет продавца</span></button>
   <button class="menu-link" onclick="closeMenu();showMyListings()">▣ <span>Мои объявления</span></button>
   <button class="menu-link" onclick="closeMenu();showMyOrders()">▤ <span>Мои заказы</span></button>
   <button class="menu-link" onclick="closeMenu();showFavorites()">♡ <span>Избранное</span></button>
@@ -127,6 +128,7 @@
 <script src="js/listings.js?v=20261217-art1"></script>
 <script src="js/profile.js"></script>
 <script src="js/my-listings.js?v=20261217-art1"></script>
+<script src="js/seller-dashboard.js?v=20261217-1"></script>
 <script src="js/orders.js?v=20261217-2"></script>
 <script src="js/menu.js"></script>
 </body>

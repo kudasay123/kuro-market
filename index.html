@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#130d13">
 <meta name="description" content="KURO MARKET — премиальный цифровой маркетплейс">
-<title>KURO MARKET 3.0</title>
+<title>KURO MARKET 4.0</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/components.css">
 <link rel="stylesheet" href="css/pages.css?v=2">
 <link rel="stylesheet" href="css/layout.css?v=2">
-<link rel="stylesheet" href="css/kuro-visual.css?v=2">
+<link rel="stylesheet" href="css/kuro-visual.css?v=4">
 </head>
 <body>
 
@@ -24,7 +24,7 @@
 
 <section class="welcome-panel kuro-hero">
   <div class="kuro-hero-copy">
-    <div class="welcome-label">♛ KURO MARKET 3.0</div>
+    <div class="welcome-label">♛ KURO MARKET 4.0</div>
     <h1>KURO<br><span>MARKET</span></h1>
     <p>Быстро. Выгодно. Надёжно.</p>
     <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})" class="welcome-button">Перейти в каталог <b>→</b></button>
@@ -57,32 +57,37 @@
     <option value="rating">Рейтинг</option>
   </select>
 </div>
-
+<div class="kuro-discover-tools" aria-label="Фильтры ленты">
+  <button type="button" class="is-active" data-feed="all" onclick="setCatalogFeed('all')">✨ Все</button>
+  <button type="button" data-feed="favorites" onclick="setCatalogFeed('favorites')">♡ Избранное</button>
+  <button type="button" data-feed="recent" onclick="setCatalogFeed('recent')">◷ Недавно смотрели</button>
+  <button type="button" class="kuro-clear-filters" onclick="clearCatalogFilters()">Сбросить</button>
+</div>
 <div class="section-heading">
   <div><small>COLLECTION</small><h2>Категории</h2></div>
-  <span class="section-count">05</span>
+  <span class="section-count" id="catalogTotal">0 товаров</span>
 </div>
 
 <section class="category-grid">
-  <div class="category active" onclick="setCategory('all',this)">
+  <div class="category active" data-category="all" onclick="setCategory('all',this)">
     <span class="category-icon">◈</span><h3>Все товары</h3><p>Весь каталог</p>
   </div>
-  <div class="category" onclick="setCategory('stars',this)">
+  <div class="category" data-category="stars" onclick="setCategory('stars',this)">
     <span class="category-icon">✦</span><h3>Stars</h3><p>Telegram Stars</p>
   </div>
-  <div class="category" onclick="setCategory('nft',this)">
+  <div class="category" data-category="nft" onclick="setCategory('nft',this)">
     <span class="category-icon">◇</span><h3>NFT</h3><p>Коллекции</p>
   </div>
-  <div class="category" onclick="setCategory('usernames',this)">
+  <div class="category" data-category="usernames" onclick="setCategory('usernames',this)">
     <span class="category-icon">＠</span><h3>Юзернеймы</h3><p>Имена Telegram</p>
   </div>
-  <div class="category" onclick="setCategory('numbers',this)">
+  <div class="category" data-category="numbers" onclick="setCategory('numbers',this)">
     <span class="category-icon">▣</span><h3>Номера</h3><p>SIM и eSIM</p>
   </div>
 </section>
 
 <div class="section-heading catalog-heading">
-  <div><small>MARKETPLACE</small><h2>Свежие объявления</h2></div>
+  <div><small>KURO DISCOVER</small><h2 id="catalogFeedTitle">Свежие объявления</h2></div>
 </div>
 
 <div id="products" class="products">
@@ -124,8 +129,8 @@
 <script src="js/core/router.js"></script>
 <script src="js/api.js"></script>
 <script src="js/app.js"></script>
-<script src="js/catalog.js?v=20261217-art1"></script>
-<script src="js/listings.js?v=20261217-art1"></script>
+<script src="js/catalog.js?v=20261217-discover4"></script>
+<script src="js/listings.js?v=20261217-discover4"></script>
 <script src="js/profile.js"></script>
 <script src="js/my-listings.js?v=20261217-art1"></script>
 <script src="js/seller-dashboard.js?v=20261217-1"></script>

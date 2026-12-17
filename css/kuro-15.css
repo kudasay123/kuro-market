@@ -98,3 +98,15 @@
 .kuro-wallet-feature em{color:#ff9fbe;font-size:8px;font-style:normal}
 .kuro-wallet-note{padding:10px;border:1px solid #6c4a2c;border-radius:10px;background:#25190f}
 @media(max-width:370px){.kuro-wallet-top{min-width:62px;padding:5px 6px}.kuro-wallet-top small{font-size:6px}.kuro-wallet-top b{font-size:11px}.kuro-wallet-hero{padding:18px 13px}}
+
+
+/* Mobile header fit + resilient menu banner */
+.topbar{display:flex;align-items:center;gap:7px;min-width:0;}
+.topbar .menu-trigger,.topbar .top-profile{flex:0 0 38px;width:38px;height:38px;}
+.topbar .logo{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(13px,4.2vw,19px);letter-spacing:.4px;}
+.topbar .kuro-wallet-top{flex:0 1 auto;min-width:0;max-width:88px;padding:5px 6px;gap:1px;white-space:nowrap;}
+.topbar .kuro-wallet-top small{font-size:clamp(5px,1.7vw,7px);letter-spacing:.35px;}
+.topbar .kuro-wallet-top b{font-size:11px;}
+.kuro-menu-banner{display:block!important;position:relative;width:100%;min-height:104px;aspect-ratio:2.25/1;max-height:145px;margin:0 0 13px;overflow:hidden;border:1px solid #a52a54;border-radius:16px;background:radial-gradient(circle at 78% 20%,#8d153c 0,transparent 38%),linear-gradient(120deg,#10070d,#3a0b1e 55%,#10070d);box-shadow:0 8px 24px #0008,0 0 18px #e0004c20;}
+.kuro-menu-banner img{display:block;width:100%;height:100%;min-height:104px;object-fit:cover;object-position:center 48%;}
+@media(max-width:360px){.topbar{gap:5px}.topbar .menu-trigger,.topbar .top-profile{flex-basis:34px;width:34px;height:34px}.topbar .kuro-wallet-top{max-width:78px;padding:4px 4px}.topbar .kuro-wallet-top b{font-size:10px}}

@@ -1,0 +1,35 @@
+/* KURO MARKET 19.0 — BUYER CENTER (isolated styles) */
+.kuro-buyer-page{padding-bottom:105px}
+.kuro-buyer-heading{margin:18px 0 16px;padding:21px 17px;border:1px solid #8d2448;border-radius:21px;background:radial-gradient(circle at 90% 0,#8b174955,transparent 42%),linear-gradient(145deg,#2a0d1b,#10090f);box-shadow:0 10px 26px #0006}
+.kuro-buyer-heading small{color:#ff719e;font-size:9px;font-weight:900;letter-spacing:1.4px}
+.kuro-buyer-heading h1{margin:9px 0 7px;color:#fff;font-size:25px;line-height:1.15}
+.kuro-buyer-heading p{margin:0;color:#c5a7b4;font-size:11px;line-height:1.5}
+.kuro-buyer-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.kuro-buyer-stats article{display:grid;gap:8px;min-width:0;padding:12px 9px;border:1px solid #64223c;border-radius:14px;background:linear-gradient(145deg,#25101b,#10090f)}
+.kuro-buyer-stats small{color:#bfa2af;font-size:8px;line-height:1.3}
+.kuro-buyer-stats b{color:#fff;font-size:22px}
+.kuro-buyer-search{display:flex;align-items:center;gap:9px;margin:13px 0;padding:0 12px;border:1px solid #672541;border-radius:13px;background:#170b13;color:#ff78a4}
+.kuro-buyer-search input{width:100%;min-width:0;height:43px;border:0;outline:0;background:transparent;color:#fff;font-size:11px}
+.kuro-buyer-filters{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.kuro-buyer-filters button{flex:0 0 auto;padding:8px 11px;border:1px solid #572039;border-radius:20px;background:#170b13;color:#c9aab8;font-size:9px}
+.kuro-buyer-filters button.is-active{border-color:#ff4b87;background:#451329;color:#fff;box-shadow:0 0 13px #ff075c20}
+.kuro-buyer-list-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0;color:#fff}
+.kuro-buyer-list-head b{font-size:14px}.kuro-buyer-list-head span{color:#b99baa;font-size:9px}
+.kuro-buyer-orders{display:grid;gap:9px}
+.kuro-buyer-order{min-width:0;padding:13px;border:1px solid #592039;border-radius:15px;background:linear-gradient(145deg,#21101a,#10090f)}
+.kuro-buyer-order-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kuro-buyer-order-top>span{color:#c39bab;font-size:8px;font-weight:900;letter-spacing:1px}
+.kuro-buyer-order-top i{padding:5px 7px;border:1px solid #5b3344;border-radius:20px;background:#21121a;color:#d9c1cb;font-size:8px;font-style:normal;font-weight:800;text-align:center}
+.kuro-buyer-order-top i.success{border-color:#28664c;color:#8ce0b5;background:#10251c}
+.kuro-buyer-order-top i.pending{border-color:#79552a;color:#f0c987;background:#251b10}
+.kuro-buyer-order-top i.danger{border-color:#8a3048;color:#ff9bb3;background:#2a1019}
+.kuro-buyer-order h3{margin:11px 0 5px;color:#fff;font-size:13px;overflow-wrap:anywhere}
+.kuro-buyer-order>p{margin:0;color:#a98d9a;font-size:9px}
+.kuro-buyer-order-bottom{display:flex;justify-content:space-between;gap:8px;margin-top:11px;padding-top:9px;border-top:1px solid #482033;color:#b99baa;font-size:8px}
+.kuro-buyer-order-bottom b{color:#ff83aa}
+.kuro-buyer-empty{padding:19px 14px;border:1px dashed #64304a;border-radius:14px;color:#c6a7b5;text-align:center}
+.kuro-buyer-empty b{color:#fff;font-size:12px}.kuro-buyer-empty p{font-size:10px;line-height:1.5}
+.kuro-buyer-empty button{padding:9px 14px;border:1px solid #ff4b87;border-radius:10px;background:#7e1238;color:#fff;font-size:10px}
+.kuro-buyer-manage{width:100%;min-height:43px;margin-top:14px;border:1px solid #a42c56;border-radius:12px;background:linear-gradient(100deg,#8e123d,#4b1028);color:#fff;font-size:10px;font-weight:850}
+.kuro-buyer-note{margin-top:12px;color:#987d8a;font-size:9px;line-height:1.5}
+@media(max-width:370px){.kuro-buyer-heading{padding:18px 14px}.kuro-buyer-heading h1{font-size:23px}.kuro-buyer-stats{gap:5px}.kuro-buyer-stats article{padding:10px 6px}.kuro-buyer-stats b{font-size:19px}.kuro-buyer-order-top{align-items:flex-start;flex-direction:column}}

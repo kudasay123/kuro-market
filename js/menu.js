@@ -43,7 +43,7 @@ function initKuroMenu() {
         : kuroMenuEscape((displayName.trim()[0] || "K").toUpperCase());
     menu.innerHTML = `
       <div class="kuro-menu-head">
-        <div class="logo">KURO<span>.</span>MARKET <small>16.0</small></div>
+        <div class="logo">KURO<span>.</span>MARKET <small>19.0</small></div>
         <button class="kuro-menu-close" type="button" aria-label="Закрыть меню" onclick="closeMenu()">×</button>
       </div>
       <button class="kuro-menu-account" type="button" onclick="closeMenu();showProfile()">
@@ -70,6 +70,7 @@ function initKuroMenu() {
       </div>
       <div class="kuro-menu-section" data-menu-section>
         <div class="kuro-menu-label">ПОКУПКИ</div>
+        <button class="kuro-menu-link kuro-menu-link-featured" onclick="closeMenu();showKuroBuyerCenter()"><span class="kuro-menu-icon">▤</span><span><b>KURO BUYER CENTER</b><small>Поиск и фильтры истории покупок</small></span><i>›</i></button>
         <button class="kuro-menu-link kuro-menu-link-featured" onclick="closeMenu();showKuroReferral()"><span class="kuro-menu-icon">🎁</span><span><b>KURO REFERRAL</b><small>Приглашения и бонусные баллы</small></span><i>›</i></button>
         <button class="kuro-menu-link" onclick="closeMenu();showFavorites()"><span class="kuro-menu-icon">♡</span><span><b>Избранное</b><small>Сохранённые товары</small></span><i>›</i></button>
         <button class="kuro-menu-link" onclick="closeMenu();showMyOrders()"><span class="kuro-menu-icon">▤</span><span><b>Мои заказы</b><small>История покупок</small></span><i>›</i></button>
@@ -88,7 +89,7 @@ function initKuroMenu() {
         <button class="kuro-menu-link" onclick="closeMenu();showKuroActivity()"><span class="kuro-menu-icon">◷</span><span><b>KURO ACTIVITY</b><small>История действий и сделок</small></span><i>›</i></button>
         <button class="kuro-menu-link" onclick="closeMenu();showKuroTrust()"><span class="kuro-menu-icon">★</span><span><b>KURO TRUST</b><small>Рейтинг и отзывы</small></span><i>›</i></button>
       </div>
-      <div class="kuro-menu-footer"><span>KURO MARKET</span><b>ULTIMATE EXPERIENCE 16.0</b><small>ЦИФРОВОЙ МАРКЕТПЛЕЙС</small></div>
+      <div class="kuro-menu-footer"><span>KURO MARKET</span><b>ULTIMATE EXPERIENCE 19.0</b><small>ЦИФРОВОЙ МАРКЕТПЛЕЙС</small></div>
     `;
     document.querySelector(".menu-trigger")?.setAttribute("aria-label", "Открыть меню");
     document.querySelector(".menu-trigger")?.setAttribute("aria-controls", "sideMenu");

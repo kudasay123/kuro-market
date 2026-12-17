@@ -50,8 +50,9 @@ function showProduct(id) {
                     ` : ""}
                 </div>
 
+                <p class="product-safe-note">Оплата цифровых товаров внутри Telegram проводится только в Stars. Перед оплатой ознакомьтесь с правилами через команду /terms.</p>
                 <button id="productOrderButton" class="product-order-button" onclick="createOrder(${Number(item.id)})">
-                    Оформить заказ <span>→</span>
+                    Оформить и оплатить Stars <span>→</span>
                 </button>
                 <div id="orderFeedback" aria-live="polite"></div>
 
@@ -116,32 +117,46 @@ async function payForOrder(orderId) {
     const id = Number(orderId);
     if (!Number.isInteger(id) || id < 1) return;
 
-    try {
-        const result = await apiRequest(`/orders/${id}/invoice`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({})
-        });
-
-        if (!result.invoice_url) throw new Error("Telegram не вернул ссылку на счёт.");
-
-        if (typeof tg.openInvoice === "function") {
-            tg.openInvoice(result.invoice_url, async status => {
-                if (status === "paid") {
-                    tg.showAlert("Telegram сообщил об оплате. Проверяем подтверждение на сервере.");
-                    await showMyOrders();
-                } else if (status === "cancelled") {
-                    tg.showAlert("Оплата отменена. Заказ остался в ожидании оплаты.");
-                } else if (status === "failed") {
-                    tg.showAlert("Платёж не прошёл. Попробуйте ещё раз.");
-                }
+    const openPayment = async () => {
+        try {
+            const result = await apiRequest(`/orders/${id}/invoice`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({})
             });
-        } else if (typeof tg.openLink === "function") {
-            tg.openLink(result.invoice_url);
-        } else {
-            throw new Error("В этой версии Telegram недоступно окно оплаты.");
+
+            if (!result.invoice_url) throw new Error("Telegram не вернул ссылку на счёт.");
+
+            if (typeof tg.openInvoice === "function") {
+                tg.openInvoice(result.invoice_url, async status => {
+                    if (status === "paid") {
+                        tg.showAlert("Telegram сообщил об оплате. Ожидаем серверное подтверждение.");
+                        await showMyOrders();
+                    } else if (status === "cancelled") {
+                        tg.showAlert("Оплата отменена. Заказ остался в ожидании оплаты.");
+                    } else if (status === "failed") {
+                        tg.showAlert("Платёж не прошёл. Попробуйте ещё раз.");
+                    }
+                });
+            } else if (typeof tg.openLink === "function") {
+                tg.openLink(result.invoice_url);
+            } else {
+                throw new Error("В этой версии Telegram недоступно окно оплаты.");
+            }
+        } catch (error) {
+            tg.showAlert(error.message || "Не удалось открыть оплату Stars.");
         }
-    } catch (error) {
-        tg.showAlert(error.message || "Не удалось открыть оплату Stars.");
+    };
+
+    if (typeof tg.showConfirm !== "function") {
+        tg.showAlert("Для подтверждения правил откройте KURO MARKET в актуальной версии Telegram.");
+        return;
     }
+
+    tg.showConfirm(
+        "Подтверждаете, что ознакомились с правилами /terms, проверили описание товара и понимаете, что передача цифрового актива подтверждается отдельно?",
+        confirmed => {
+            if (confirmed) openPayment();
+        }
+    );
 }

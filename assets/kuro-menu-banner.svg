@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" role="img" aria-labelledby="t d">
+<title id="t">KURO MARKET — Digital Marketplace</title><desc id="d">Твой мир цифровых товаров. Покупай, продавай и находи редкое в одном месте.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#090509"/><stop offset=".55" stop-color="#19050d"/><stop offset="1" stop-color="#050407"/></linearGradient>
+ <radialGradient id="moon"><stop stop-color="#ff6576"/><stop offset=".58" stop-color="#c90b32"/><stop offset="1" stop-color="#500817"/></radialGradient>
+ <linearGradient id="red" x2="1"><stop stop-color="#ff254d"/><stop offset="1" stop-color="#9d0629"/></linearGradient>
+ <linearGradient id="logo" y2="1"><stop stop-color="#fff0f0"/><stop offset="1" stop-color="#a68c92"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="24"/></filter>
+</defs>
+<rect width="1600" height="700" fill="url(#bg)"/>
+<path d="M0 80 Q280 -60 520 45T980 40T1600 10V0H0Z" fill="#8e0a29" opacity=".22" filter="url(#soft)"/>
+<circle cx="1330" cy="150" r="150" fill="url(#moon)" opacity=".9"/>
+<circle cx="1330" cy="150" r="163" fill="none" stroke="#ff304f" stroke-width="3" opacity=".35" filter="url(#glow)"/>
+<g fill="#ff244b" opacity=".75"><path d="M40 0q-30 45 5 80q35-35-5-80M110 10q-35 38 0 75q34-36 0-75M180 0q-28 35 4 65q30-32-4-65M1470 560q-30 35 4 66q30-32-4-66M1530 600q-28 35 4 65q30-32-4-65"/></g>
+<g stroke="#e81742" fill="none" opacity=".6"><path d="M0 120Q180 210 330 20M1260 0q-50 100 20 170t170 40M0 650q200-90 370 40M1200 700q90-120 400-80" stroke-width="3"/></g>
+<!-- distant Japanese pagoda -->
+<g transform="translate(1270 265)" fill="#080609" stroke="#7e1830" stroke-width="5">
+ <path d="M-110 45h220l-24 18h-172zM-85 62h170v42h-170zM-130 112h260l-25 18h-210zM-98 130h196v43H-98zM-150 181h300l-30 20h-240zM-112 201h224v52h-224z"/>
+ <path d="M-125 45q125-105 250 0M-145 112q145-120 290 0M-165 181q165-135 330 0" fill="none" stroke-width="12"/>
+ <path d="M-10 45V-8h20v53M-12-8L0-42 12-8" fill="#b30c31"/>
+ <g fill="#ff334f" stroke="none"><rect x="-68" y="77" width="14" height="19"/><rect x="-15" y="77" width="14" height="19"/><rect x="40" y="77" width="14" height="19"/><rect x="-68" y="145" width="14" height="19"/><rect x="-15" y="145" width="14" height="19"/><rect x="40" y="145" width="14" height="19"/><rect x="-70" y="218" width="16" height="22"/><rect x="52" y="218" width="16" height="22"/></g>
+</g>
+<path d="M0 530Q280 470 520 570t480-10 600-30v170H0Z" fill="#09070b"/>
+<path d="M0 0H1600V700H0Z" fill="none" stroke="#fa3156" stroke-width="5" opacity=".95" rx="32"/>
+<rect x="18" y="18" width="1564" height="664" rx="28" fill="none" stroke="#ff6b81" stroke-width="1.5" opacity=".45"/>
+<g font-family="Arial, sans-serif">
+ <text x="78" y="145" fill="#ff536f" font-size="28" letter-spacing="12">DIGITAL MARKETPLACE</text>
+ <path d="M78 174H690" stroke="#a91a39" stroke-width="3"/>
+ <text x="78" y="300" fill="#fff" font-size="78" font-weight="900">Твой мир</text>
+ <text x="78" y="390" fill="#f12a4d" font-size="78" font-weight="900">цифровых товаров.</text>
+ <text x="82" y="458" fill="#c5b4ba" font-size="34">Покупай, продавай и находи редкое</text>
+ <text x="82" y="502" fill="#c5b4ba" font-size="34">в одном месте.</text>
+ <rect x="78" y="555" width="500" height="86" rx="43" fill="url(#red)" stroke="#ff526e" stroke-width="3" filter="url(#glow)"/>
+ <text x="118" y="612" fill="#fff" font-size="38" font-weight="700">＋ Разместить объявление</text>
+</g>
+<g transform="translate(760 0) rotate(-7 400 350)" font-family="Arial Black,Arial,sans-serif" font-weight="900" text-anchor="middle">
+ <text x="430" y="350" font-size="170" fill="url(#logo)" stroke="#13070b" stroke-width="8" paint-order="stroke">KURO</text>
+ <text x="430" y="490" font-size="160" fill="#ef123c" stroke="#24040d" stroke-width="9" paint-order="stroke">MARKET</text>
+ <path d="M130 525Q410 575 730 510" fill="none" stroke="#ef123c" stroke-width="12" opacity=".8"/>
+</g>
+<g fill="#ff4665" opacity=".8"><circle cx="720" cy="90" r="4"/><circle cx="860" cy="620" r="5"/><circle cx="1140" cy="575" r="3"/><circle cx="1510" cy="80" r="5"/></g>
+</svg>

@@ -274,3 +274,8 @@ body{background:radial-gradient(ellipse at 50% 0%,#4b0928 0,transparent 42%),lin
 .kuro-trust-guides article span{display:grid;gap:4px}.kuro-trust-guides strong{color:#fff;font-size:11px}.kuro-trust-guides small{color:#a98d9a;font-size:9px;line-height:1.45}
 .kuro-trust-note{margin:18px 3px;color:#8f7481;font-size:9px;line-height:1.55}
 @media(max-width:390px){.kuro-trust-header{padding:16px}.kuro-trust-header h1{font-size:24px}.kuro-trust-metrics article{padding:12px}.kuro-trust-metrics strong{font-size:24px}}
+
+/* Prominent KURO TRUST shortcut inside KURO HUB */
+.kuro-trust-hub-cta{display:flex;align-items:center;gap:14px;width:100%;margin:16px 0;padding:16px;text-align:left;border:1px solid #a52c5b;border-radius:16px;background:linear-gradient(120deg,#351024,#160d17);color:#fff;box-shadow:0 8px 24px #0005}
+.kuro-trust-hub-icon{display:grid;place-items:center;flex:0 0 46px;height:46px;border-radius:13px;background:#631638;color:#ff77a7;font-size:25px}
+.kuro-trust-hub-cta>span:last-child{display:grid;gap:4px}.kuro-trust-hub-cta small{color:#e58bab;font-size:9px;letter-spacing:1.2px}.kuro-trust-hub-cta strong{font-size:15px}.kuro-trust-hub-cta em{color:#c5a4b4;font-size:10px;font-style:normal}

@@ -6,6 +6,8 @@ function showProduct(id) {
         return;
     }
 
+    if (typeof addViewedListing === "function") addViewedListing(item.id);
+
     document.getElementById("app").innerHTML = `
         <header class="page-header">
             <div class="logo">KURO<span>.</span>MARKET</div>

@@ -1,3 +1,9 @@
+let catalogFeed = "all";
+function getRecentListingIds(){try{const v=JSON.parse(localStorage.getItem("kuro_recently_viewed")||"[]");return Array.isArray(v)?v.map(Number).filter(Number.isFinite):[]}catch(_){return[]}}
+function addViewedListing(id){const next=[Number(id),...getRecentListingIds().filter(x=>x!==Number(id))].slice(0,30);localStorage.setItem("kuro_recently_viewed",JSON.stringify(next))}
+function setCatalogFeed(feed){catalogFeed=["all","favorites","recent"].includes(feed)?feed:"all";document.querySelectorAll(".kuro-discover-tools [data-feed]").forEach(el=>el.classList.toggle("is-active",el.dataset.feed===catalogFeed));const title=document.getElementById("catalogFeedTitle");if(title)title.textContent=catalogFeed==="favorites"?"Избранные объявления":catalogFeed==="recent"?"Недавно просмотренные":"Свежие объявления";renderProducts()}
+function clearCatalogFilters(){const s=document.getElementById("search"),a=document.getElementById("minPrice"),b=document.getElementById("maxPrice"),o=document.getElementById("sortProducts");if(s)s.value="";if(a)a.value="";if(b)b.value="";if(o)o.value="newest";selectedCategory="all";document.querySelectorAll(".category").forEach(el=>el.classList.toggle("active",el.dataset.category==="all"));setCatalogFeed("all")}
+function updateCategoryCounts(){const counts={all:listings.length,stars:0,nft:0,usernames:0,numbers:0};listings.forEach(item=>{if(Object.prototype.hasOwnProperty.call(counts,item.category))counts[item.category]++});document.querySelectorAll(".category[data-category]").forEach(el=>{let badge=el.querySelector(".category-count");if(!badge){badge=document.createElement("span");badge.className="category-count";el.appendChild(badge)}badge.textContent=String(counts[el.dataset.category]??0)});const total=document.getElementById("catalogTotal");if(total)total.textContent=listings.length+" товаров"}
 
 function generateListingArtwork(item, large=false) {
     const category = item.category || "default";
@@ -97,7 +103,8 @@ function getListingDetailsHTML(item) {
 }
 
 function renderProducts() {
-    const query = document.getElementById("search").value.toLowerCase();
+    const query = (document.getElementById("search")?.value || "").toLowerCase();
+    const recentIds = getRecentListingIds();
 
     const filtered = listings.filter(item => {
         const categoryMatch = selectedCategory === "all" || item.category === selectedCategory;
@@ -111,7 +118,8 @@ function renderProducts() {
         const maxInput = document.getElementById("maxPrice")?.value;
         const priceMatch = priceValue >= min && (!maxInput || priceValue <= Number(maxInput));
 
-        return categoryMatch && searchMatch && priceMatch;
+        const feedMatch = catalogFeed === "favorites" ? favorites.includes(Number(item.id)) : catalogFeed === "recent" ? recentIds.includes(Number(item.id)) : true;
+        return categoryMatch && searchMatch && priceMatch && feedMatch;
     });
 
     const sort = document.getElementById("sortProducts")?.value || "newest";
@@ -132,9 +140,11 @@ function renderProducts() {
     });
 
     const container = document.getElementById("products");
-
+    if (!container) return;
+    updateCategoryCounts();
     if (!filtered.length) {
-        container.innerHTML = '<p class="muted">В этой категории пока нет объявлений.</p>';
+        const emptyText = catalogFeed === "favorites" ? "В избранном пока пусто." : catalogFeed === "recent" ? "Вы ещё не открывали объявления." : "По этим фильтрам ничего не найдено.";
+        container.innerHTML = '<div class="kuro-discover-empty"><span>◇</span><b>' + emptyText + '</b><small>Попробуйте изменить поиск или сбросить фильтры.</small><button type="button" onclick="clearCatalogFilters()">Сбросить фильтры</button></div>';
         return;
     }
 
@@ -165,6 +175,7 @@ function renderProducts() {
             </div>
         </article>
     `).join("");
+    updateCategoryCounts();
 }
 
 function escapeHTML(value) {

@@ -192,3 +192,18 @@ body{background:radial-gradient(ellipse at 50% 0%,#4b0928 0,transparent 42%),lin
 .kuro-dashboard-order p{flex-basis:100%}
 .kuro-dashboard-note{margin:20px 4px;color:#8f7481;font-size:10px;line-height:1.5}
 @media(max-width:390px){.kuro-dashboard-header{padding:16px}.kuro-dashboard-header h1{font-size:21px}.kuro-dashboard-back{padding:8px;font-size:10px}.kuro-dashboard-stats article{padding:12px}.kuro-dashboard-stats strong{font-size:25px}}
+
+/* KURO DISCOVER 4.0 */
+.kuro-discover-tools{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;margin:12px 0 5px;scrollbar-width:none}
+.kuro-discover-tools::-webkit-scrollbar{display:none}
+.kuro-discover-tools button{flex:0 0 auto;min-height:37px;padding:8px 12px;border:1px solid #63203b;border-radius:22px;background:linear-gradient(145deg,#21101a,#10090f);color:#d8bdc9;font-size:10px;font-weight:800}
+.kuro-discover-tools button.is-active{border-color:#ff347b;background:linear-gradient(100deg,#54142f,#2a0d1a);color:#fff;box-shadow:0 0 16px #ff075c24}
+.kuro-discover-tools .kuro-clear-filters{margin-left:auto;color:#ff83aa;border-style:dashed}
+.category-grid .category{overflow:hidden}
+.category-count{position:absolute;right:11px;top:11px;display:grid;place-items:center;min-width:23px;height:23px;padding:0 5px;border:1px solid #70203e;border-radius:20px;background:#160811;color:#ff8bb0;font-size:9px;font-weight:900}
+.kuro-discover-empty{grid-column:1/-1;display:grid;justify-items:center;gap:9px;padding:30px 18px;border:1px dashed #762044;border-radius:18px;background:linear-gradient(145deg,#24101b,#10090f);text-align:center}
+.kuro-discover-empty>span{color:#ff4b87;font-size:35px}
+.kuro-discover-empty b{color:#fff;font-size:14px}
+.kuro-discover-empty small{color:#b99eaa;font-size:11px;line-height:1.5}
+.kuro-discover-empty button{margin-top:5px;padding:10px 14px;border:1px solid #ff4b87;border-radius:12px;background:linear-gradient(100deg,#ff075c,#a90043);color:#fff;font-size:11px;font-weight:800}
+@media(max-width:390px){.kuro-discover-tools{gap:6px}.kuro-discover-tools button{padding:8px 10px;font-size:9px}.category-count{right:8px;top:8px}}

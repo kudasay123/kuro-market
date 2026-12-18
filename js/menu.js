@@ -43,7 +43,7 @@ function initKuroMenu() {
         : kuroMenuEscape((displayName.trim()[0] || "K").toUpperCase());
     menu.innerHTML = `
       <div class="kuro-menu-head">
-        <div class="logo">KURO<span>.</span>MARKET <small>22.0</small></div>
+        <div class="logo">KURO<span>.</span>MARKET <small>23.0</small></div>
         <button class="kuro-menu-close" type="button" aria-label="Закрыть меню" onclick="closeMenu()">×</button>
       </div>
       <button class="kuro-menu-account" type="button" onclick="closeMenu();showProfile()">
@@ -55,7 +55,7 @@ function initKuroMenu() {
       <button class="kuro-menu-referral" type="button" onclick="closeMenu();showKuroReferral()"><span>🎁</span><span><small>INVITE & EARN</small><b>KURO REFERRAL</b><em>Приглашай друзей и получай бонусы</em></span><strong>ОТКРЫТЬ →</strong></button>
       <button class="kuro-menu-points" type="button" onclick="closeMenu();showKuroPointsStore()"><span>✦</span><span><small>REWARDS SHOP</small><b>KURO POINTS STORE</b><em>Трать баллы на награды</em></span><strong>ОТКРЫТЬ →</strong></button>
       <button class="kuro-menu-ultra" type="button" onclick="closeMenu();showKuroHub()">
-        <span class="kuro-menu-ultra-mark">22</span>
+        <span class="kuro-menu-ultra-mark">23</span>
         <span><small>KURO CONTROL CENTER</small><b>ЕДИНЫЙ ЦЕНТР АККАУНТА</b><em>Профиль, достижения, статистика и инструменты</em></span>
         <strong>ОТКРЫТЬ →</strong>
       </button>
@@ -93,7 +93,7 @@ function initKuroMenu() {
         <button class="kuro-menu-link" onclick="closeMenu();showKuroActivity()"><span class="kuro-menu-icon">◷</span><span><b>KURO ACTIVITY</b><small>История действий и сделок</small></span><i>›</i></button>
         <button class="kuro-menu-link" onclick="closeMenu();showKuroTrust()"><span class="kuro-menu-icon">★</span><span><b>KURO TRUST</b><small>Рейтинг и отзывы</small></span><i>›</i></button>
       </div>
-      <div class="kuro-menu-footer"><span>KURO MARKET</span><b>PRE-LAUNCH EXPERIENCE 22.0</b><small>ЦИФРОВОЙ МАРКЕТПЛЕЙС</small></div>
+      <div class="kuro-menu-footer"><span>KURO MARKET</span><b>PRE-LAUNCH EXPERIENCE 23.0</b><small>ЦИФРОВОЙ МАРКЕТПЛЕЙС</small></div>
     `;
     document.querySelector(".menu-trigger")?.setAttribute("aria-label", "Открыть меню");
     document.querySelector(".menu-trigger")?.setAttribute("aria-controls", "sideMenu");

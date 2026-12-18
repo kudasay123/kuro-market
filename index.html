@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#130d13">
 <meta name="description" content="KURO MARKET — премиальный цифровой маркетплейс">
-<title>KURO MARKET 21.0</title>
+<title>KURO MARKET 22.0 — PRE-LAUNCH</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/components.css">
@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="css/kuro-sales-center.css?v=18">
 <link rel="stylesheet" href="css/kuro-buyer-center.css?v=20">
 <link rel="stylesheet" href="css/kuro-listing-center.css?v=21">
+<link rel="stylesheet" href="css/kuro-launch.css?v=22">
 </head>
 <body>
 
@@ -28,18 +29,17 @@
 </header>
 
 <div class="kuro-menu-banner" role="img" aria-label="KURO MARKET — баннер"><img src="assets/kuro-menu-banner.svg" alt="KURO MARKET"></div>
-<div class="kuro-quick-actions">
-  <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})"><span>🛒</span>Каталог</button>
-  <button onclick="showKuroBuyerCenter()"><span>▤</span>Центр покупателя</button>
-  <button onclick="showCreateListing()"><span>＋</span>Создать объявление</button>
-  <button onclick="showSellerDashboard()"><span>♛</span>Кабинет продавца</button>
-  <button onclick="showSellerOrders()"><span>↗</span>Центр продаж</button>
-  <button onclick="showKuroHub()"><span>✦</span>KURO HUB</button>
-  <button onclick="showKuroSafeDeal()"><span>🛡</span>SAFE DEAL</button>
-  <button onclick="showKuroActivity()"><span>◷</span>KURO ACTIVITY</button>
-  <button onclick="showKuroSearches()"><span>⌕</span>KURO SEARCH</button>
-  <button onclick="showKuroNotifications()"><span>♧</span>KURO NOTIFICATIONS <i id="kuroNotificationBadge" class="kuro-notification-badge" hidden>0</i></button>
+<section class="kuro-22-intro" aria-label="KURO MARKET">
+  <div><small>KURO MARKET · PRE-LAUNCH 22.0</small><h1>Твой цифровой<br><span>маркетплейс.</span></h1><p>Находи цифровые предложения, изучай репутацию продавцов и управляй своими объявлениями в одном месте.</p></div>
+  <button type="button" onclick="showKuroLaunchCenter()">Как это работает <span>→</span></button>
+</section>
+<div class="kuro-quick-actions kuro-quick-actions-22">
+  <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})"><span>🛒</span>Открыть каталог</button>
+  <button onclick="showKuroBuyerCenter()"><span>▤</span>Покупки</button>
+  <button onclick="showCreateListing()"><span>＋</span>Продать товар</button>
+  <button onclick="showSellerOrders()"><span>↗</span>Мои продажи</button>
 </div>
+<button class="kuro-22-safety-link" type="button" onclick="showKuroLaunchCenter()"><span>🛡</span><span><b>Покупай и продавай осознанно</b><small>Правила, оплата и безопасность KURO MARKET</small></span><strong>Открыть гид →</strong></button>
 
 <div class="section-heading">
   <div><small>DISCOVER</small><h2>Найти товар</h2></div>
@@ -155,6 +155,7 @@
 <script src="js/orders.js?v=20261217-2"></script>
 <script src="js/kuro-sales-center.js?v=18"></script>
 <script src="js/kuro-buyer-center.js?v=20"></script>
-<script src="js/menu.js?v=20261217-version20"></script>
+<script src="js/kuro-launch.js?v=22"></script>
+<script src="js/menu.js?v=20261218-prelaunch22"></script>
 </body>
 </html>

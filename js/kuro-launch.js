@@ -4,12 +4,12 @@ function showKuroLaunchCenter() {
     app.innerHTML = `
       <main class="page kuro-launch-page">
         <header class="kuro-launch-header">
-          <div><small>KURO MARKET / PRE-LAUNCH 23.0</small><h1>LAUNCH <span>CENTER</span></h1><p>Короткий гид перед первой покупкой или продажей.</p></div>
+          <div><small>KURO MARKET / PRE-LAUNCH 24.0</small><h1>LAUNCH <span>CENTER</span></h1><p>Короткий гид перед первой покупкой или продажей.</p></div>
           <button type="button" onclick="goHome()">← Назад</button>
         </header>
         <section class="kuro-launch-status">
           <span class="kuro-launch-status-icon">✦</span>
-          <div><small>ТЕКУЩИЙ ЭТАП</small><strong>Предзапуск · версия 23.0</strong><p>Мы готовим финальную проверку перед открытием общего доступа. Не считай тестовые функции полноценными платёжными сервисами.</p></div>
+          <div><small>ТЕКУЩИЙ ЭТАП</small><strong>Предзапуск · версия 24.0</strong><p>Мы готовим финальную проверку перед открытием общего доступа. Не считай тестовые функции полноценными платёжными сервисами.</p></div>
         </section>
         <section class="kuro-launch-section">
           <div class="kuro-launch-kicker">01 / ПОКУПАТЕЛЮ</div><h2>Как покупать</h2>

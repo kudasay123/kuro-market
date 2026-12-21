@@ -1,36 +1,51 @@
 let catalogFeed = "all";
-function getRecentListingIds(){try{const v=JSON.parse(localStorage.getItem("kuro_recently_viewed")||"[]");return Array.isArray(v)?v.map(Number).filter(Number.isFinite):[]}catch(_){return[]}}
-function addViewedListing(id){const next=[Number(id),...getRecentListingIds().filter(x=>x!==Number(id))].slice(0,30);localStorage.setItem("kuro_recently_viewed",JSON.stringify(next))}
+function getRecentListingIds() {
+    try {
+        const value = JSON.parse(localStorage.getItem("kuro_recently_viewed") || "[]");
+        return Array.isArray(value)
+            ? value.map(Number).filter(id => Number.isSafeInteger(id) && id > 0).slice(0, 30)
+            : [];
+    } catch (_) {
+        return [];
+    }
+}
+function addViewedListing(id) {
+    const numericId = Number(id);
+    if (!Number.isSafeInteger(numericId) || numericId < 1) return;
+    const next = [numericId, ...getRecentListingIds().filter(value => value !== numericId)].slice(0, 30);
+    try { localStorage.setItem("kuro_recently_viewed", JSON.stringify(next)); } catch (_) {}
+}
 function setCatalogFeed(feed){catalogFeed=["all","favorites","recent"].includes(feed)?feed:"all";document.querySelectorAll(".kuro-discover-tools [data-feed]").forEach(el=>el.classList.toggle("is-active",el.dataset.feed===catalogFeed));const title=document.getElementById("catalogFeedTitle");if(title)title.textContent=catalogFeed==="favorites"?"Избранные объявления":catalogFeed==="recent"?"Недавно просмотренные":"Свежие объявления";renderProducts()}
 function clearCatalogFilters(){const s=document.getElementById("search"),a=document.getElementById("minPrice"),b=document.getElementById("maxPrice"),o=document.getElementById("sortProducts");if(s)s.value="";if(a)a.value="";if(b)b.value="";if(o)o.value="newest";selectedCategory="all";document.querySelectorAll(".category").forEach(el=>el.classList.toggle("active",el.dataset.category==="all"));setCatalogFeed("all")}
 function updateCategoryCounts(){const counts={all:listings.length,stars:0,nft:0,usernames:0,numbers:0};listings.forEach(item=>{if(Object.prototype.hasOwnProperty.call(counts,item.category))counts[item.category]++});document.querySelectorAll(".category[data-category]").forEach(el=>{let badge=el.querySelector(".category-count");if(!badge){badge=document.createElement("span");badge.className="category-count";el.appendChild(badge)}badge.textContent=String(counts[el.dataset.category]??0)});const total=document.getElementById("catalogTotal");if(total)total.textContent=listings.length+" товаров"}
 
 function generateListingArtwork(item, large=false) {
-    const category = item.category || "default";
     const themes = {
         stars: { accent:"#f4c45e", soft:"#7b4b16", icon:"✦", label:"TELEGRAM STARS", detail:(item.details?.stars_amount || "STARS") + " PCS" },
         nft: { accent:"#b58cff", soft:"#492a7a", icon:"◇", label:"DIGITAL COLLECTIBLE", detail:item.details?.collection || "NFT COLLECTION" },
         usernames: { accent:"#ff7896", soft:"#762b45", icon:"＠", label:"TELEGRAM USERNAME", detail:item.details?.username || "UNIQUE NAME" },
         numbers: { accent:"#72d8ce", soft:"#205b59", icon:"▣", label:"DIGITAL NUMBER", detail:item.details?.number || "NUMBER" }
     };
+    const category = Object.prototype.hasOwnProperty.call(themes, item.category) ? item.category : "default";
     const theme = themes[category] || { accent:"#d88aa0", soft:"#592b3b", icon:"♛", label:"KURO MARKET", detail:"PREMIUM LOT" };
+    const safeId = Number.isSafeInteger(Number(item.id)) && Number(item.id) > 0 ? Number(item.id) : "new";
     const title = escapeHTML(item.title || "KURO MARKET");
     const detail = escapeHTML(String(theme.detail).slice(0, 38));
     const lot = Number(item.id) > 0 ? "LOT #" + Number(item.id) : "NEW LISTING";
     return `
       <svg class="kuro-generated-art" viewBox="0 0 640 280" role="img" aria-label="${title}" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="kuro-bg-${category}" x1="0" y1="0" x2="1" y2="1">
+          <linearGradient id="kuro-bg-${category}-${safeId}" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stop-color="#24121f"/>
             <stop offset="1" stop-color="#09090d"/>
           </linearGradient>
-          <radialGradient id="kuro-glow-${category}">
+          <radialGradient id="kuro-glow-${category}-${safeId}">
             <stop offset="0" stop-color="${theme.accent}" stop-opacity=".34"/>
             <stop offset="1" stop-color="${theme.accent}" stop-opacity="0"/>
           </radialGradient>
         </defs>
-        <rect width="640" height="280" rx="20" fill="url(#kuro-bg-${category})"/>
-        <circle cx="500" cy="125" r="190" fill="url(#kuro-glow-${category})"/>
+        <rect width="640" height="280" rx="20" fill="url(#kuro-bg-${category}-${safeId})"/>
+        <circle cx="500" cy="125" r="190" fill="url(#kuro-glow-${category}-${safeId})"/>
         <path d="M0 225 L640 40" stroke="${theme.accent}" stroke-opacity=".13" stroke-width="2"/>
         <path d="M0 255 L640 70" stroke="${theme.accent}" stroke-opacity=".08" stroke-width="1"/>
         <circle cx="510" cy="140" r="91" fill="${theme.soft}" fill-opacity=".34" stroke="${theme.accent}" stroke-opacity=".55" stroke-width="2"/>
@@ -70,7 +85,7 @@ function toggleFavorite(id) {
         favorites.push(id);
     }
 
-    localStorage.setItem("kuro_favorites", JSON.stringify(favorites));
+    try { localStorage.setItem("kuro_favorites", JSON.stringify(favorites)); } catch (_) {}
     renderProducts();
 }
 

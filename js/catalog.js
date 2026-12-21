@@ -20,7 +20,6 @@ function clearCatalogFilters(){const s=document.getElementById("search"),a=docum
 function updateCategoryCounts(){const counts={all:listings.length,stars:0,nft:0,usernames:0,numbers:0};listings.forEach(item=>{if(Object.prototype.hasOwnProperty.call(counts,item.category))counts[item.category]++});document.querySelectorAll(".category[data-category]").forEach(el=>{let badge=el.querySelector(".category-count");if(!badge){badge=document.createElement("span");badge.className="category-count";el.appendChild(badge)}badge.textContent=String(counts[el.dataset.category]??0)});const total=document.getElementById("catalogTotal");if(total)total.textContent=listings.length+" товаров"}
 
 function generateListingArtwork(item, large=false) {
-    const category = item.category || "default";
     const themes = {
         stars: { accent:"#f4c45e", soft:"#7b4b16", icon:"✦", label:"TELEGRAM STARS", detail:(item.details?.stars_amount || "STARS") + " PCS" },
         nft: { accent:"#b58cff", soft:"#492a7a", icon:"◇", label:"DIGITAL COLLECTIBLE", detail:item.details?.collection || "NFT COLLECTION" },

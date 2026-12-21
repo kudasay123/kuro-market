@@ -18,7 +18,9 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           find js -type f -name '*.js' -print0 | xargs -0 -r -n1 node --check
-      - name: Run frontend stability regression tests\n        run: node --test tests/*.test.cjs\n      - name: Verify local assets referenced by index.html
+      - name: Run frontend stability regression tests
+        run: node --test tests/*.test.cjs
+      - name: Verify local assets referenced by index.html
         run: |
           python - <<'PY'
           from html.parser import HTMLParser

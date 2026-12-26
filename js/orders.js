@@ -306,7 +306,6 @@ async function showSellerOrders() {
                     </div>
                     <h3>${escapeHTML(order.item || "Товар")}</h3>
                     <p class="order-date">${escapeHTML(dateLabel)}</p>
-                    <p class="order-date">Покупатель ID: ${Number(order.buyer_id) || "—"}</p>
                     <p class="order-date">${["paid", "accepted", "awaiting_confirmation", "completed"].includes(order.status) ? "Оплата Telegram Stars подтверждена сервером." : order.status === "refunded" ? "Stars возвращены покупателю." : ["pending_payment", "checkout_pending"].includes(order.status) ? "Ожидается оплата покупателя." : ""}</p>
                 </article>
             `;
